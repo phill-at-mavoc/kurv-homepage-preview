@@ -211,51 +211,40 @@
       @media (max-width: 920px) { .x-rail > * { flex-basis: calc((100% - 24px) / 2); } }
       @media (max-width: 600px) { .x-rail > * { flex-basis: 85%; } .x-rail { gap: 16px; } }
 
-      /* Services bento */
-      .x-sechead--bento { align-items: flex-end; }
-      .x-sechead--bento > div { text-align: left; }
+      /* Services carousel */
+      .x-sechead--svc { align-items: flex-end; flex-wrap: nowrap; }
+      .x-sechead--svc > div:first-child { text-align: left; }
+      .x-arrows--sm { flex: none; }
+      .x-arrows--sm .x-arrow { width: 44px; height: 44px; background: transparent; }
+      .x-arrows--sm .x-arrow svg { width: 18px; height: 18px; }
+      .x-svcrail { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -ms-overflow-style: none; padding: 6px 0 4px; overscroll-behavior-x: contain; cursor: grab; }
+      .x-svcrail::-webkit-scrollbar { display: none; }
+      .x-svcrail.is-drag { scroll-snap-type: none; scroll-behavior: auto; cursor: grabbing; user-select: none; }
+      .x-svcrail.is-drag a { pointer-events: none; }
+      .x-card { flex: 0 0 calc((100% - 48px) / 3.3); scroll-snap-align: start; display: flex; flex-direction: column; background: #141416; border: 1px solid transparent; border-radius: 20px; padding: 12px; color: #fff; transition: transform .35s var(--x-ease), border-color .35s var(--x-ease); }
+      .x-card:hover, .x-card:focus-visible { transform: translateY(-4px); border-color: rgba(224,33,63,.28); }
+      .x-card:focus-visible { outline: none; }
+      .x-card__img { border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3; background: #1a1a1d; }
+      .x-card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--x-ease); -webkit-user-drag: none; user-select: none; }
+      .x-card:hover .x-card__img img, .x-card:focus-visible .x-card__img img { transform: scale(1.04); }
+      .x-card__body { padding: 16px 8px 8px; display: flex; flex-direction: column; flex: 1; }
+      .x-card__idx { font: 500 12px/1 var(--x-body); letter-spacing: .08em; color: #8e8e96; margin-bottom: 12px; }
+      .x-card h3 { font: 600 18px/1.3 var(--x-head); color: #fff; letter-spacing: -.01em; }
+      .x-card p { margin-top: 8px; font: 400 14px/1.6 var(--x-body); color: #a1a1aa; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+      .x-card__more { margin-top: auto; padding-top: 20px; display: inline-flex; align-items: center; gap: 6px; font: 500 14px/1 var(--x-body); color: #fff; }
+      .x-card__more svg { width: 16px; height: 16px; color: var(--x-red2); transition: transform .25s var(--x-ease); }
+      .x-card:hover .x-card__more svg, .x-card:focus-visible .x-card__more svg { transform: translateX(4px); }
+      .x-svcbar { height: 2px; margin-top: 28px; background: rgba(255,255,255,.1); border-radius: 2px; overflow: hidden; }
+      .x-svcbar span { display: block; height: 100%; width: 100%; background: var(--x-red); transform-origin: left; transform: scaleX(0); transition: transform .15s linear; }
+      @media (max-width: 1023px) { .x-card { flex-basis: calc((100% - 32px) / 2.2); } }
+      @media (max-width: 600px) {
+        .x-card { flex-basis: calc((100% - 16px) / 1.15); }
+        .x-sechead--svc { flex-wrap: wrap; }
+      }
       .x-ghost { min-height: 44px; padding: 0 18px; font-size: 13px; gap: 6px; }
       .x-ghost svg { width: 16px; height: 16px; transition: transform .25s var(--x-ease); }
       .x-ghost:hover { border-color: var(--x-red2); }
       .x-ghost:hover svg { transform: translateX(3px); }
-      .x-bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 250px; gap: 16px; }
-      .x-tile { position: relative; overflow: hidden; border-radius: 20px; border: 1px solid var(--x-line); background: var(--x-card); color: #fff; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; padding: 22px; transition: border-color .35s var(--x-ease), box-shadow .35s var(--x-ease); }
-      .x-tile > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .7s var(--x-ease); }
-      .x-tile::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(5,5,6,.92) 0%, rgba(5,5,6,.6) 38%, rgba(5,5,6,.08) 70%, rgba(5,5,6,.25) 100%); }
-      .x-tile:hover, .x-tile:focus-visible { border-color: var(--x-red2); box-shadow: 0 0 0 1px var(--x-red2), 0 0 36px rgba(200,16,46,.35); }
-      .x-tile:focus-visible { outline: none; }
-      .x-tile:hover > img, .x-tile:focus-visible > img { transform: scale(1.05); }
-      .x-tile__idx { position: absolute; top: 18px; left: 20px; font: 500 12px/1 var(--x-head); letter-spacing: .12em; color: rgba(255,255,255,.85); padding: 7px 10px; border-radius: 999px; background: rgba(11,11,12,.45); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-      .x-tile__go { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: rgba(11,11,12,.45); border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background .3s var(--x-ease), border-color .3s var(--x-ease), transform .3s var(--x-ease); }
-      .x-tile__go svg { width: 18px; height: 18px; transform: rotate(-45deg); transition: transform .3s var(--x-ease); }
-      .x-tile:hover .x-tile__go, .x-tile:focus-visible .x-tile__go { background: var(--x-red); border-color: var(--x-red); }
-      .x-tile:hover .x-tile__go svg, .x-tile:focus-visible .x-tile__go svg { transform: rotate(0); }
-      .x-tile h3 { font-size: 19px; line-height: 1.25; color: #fff; max-width: 26ch; }
-      .x-tile__desc { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .45s var(--x-ease), opacity .35s var(--x-ease), margin-top .45s var(--x-ease); margin-top: 8px; }
-      .x-tile__desc > p { overflow: hidden; min-height: 0; color: rgba(255,255,255,.78); font-size: 14px; line-height: 1.55; max-width: 52ch; }
-      .x-tile--feature { grid-column: span 2; grid-row: span 2; padding: 32px; }
-      .x-tile--feature h3 { font-size: 30px; }
-      .x-tile--feature .x-tile__desc { margin-top: 12px; }
-      .x-tile--feature .x-tile__desc > p { font-size: 15px; }
-      .x-tile--feature .x-tile__idx { top: 24px; left: 26px; }
-      .x-tile--feature .x-tile__go { top: 20px; right: 20px; width: 48px; height: 48px; }
-      .x-tile--wide { grid-column: span 2; }
-      @media (hover: hover) and (min-width: 601px) {
-        .x-tile:not(.x-tile--feature) .x-tile__desc { grid-template-rows: 0fr; opacity: 0; margin-top: 0; }
-        .x-tile:not(.x-tile--feature):hover .x-tile__desc, .x-tile:not(.x-tile--feature):focus-visible .x-tile__desc { grid-template-rows: 1fr; opacity: 1; margin-top: 8px; }
-      }
-      @media (max-width: 1023px) {
-        .x-bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 260px; }
-        .x-tile--seaport { grid-column: span 2; }
-      }
-      @media (max-width: 600px) {
-        .x-bento { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -24px; padding: 4px 24px 8px; scroll-padding: 0 24px; }
-        .x-bento::-webkit-scrollbar { display: none; }
-        .x-tile, .x-tile--feature { flex: 0 0 84%; height: 440px; scroll-snap-align: start; padding: 22px; }
-        .x-tile--feature h3 { font-size: 24px; }
-        .x-tile--feature .x-tile__idx { top: 18px; left: 20px; }
-        .x-tile--feature .x-tile__go { top: 14px; right: 14px; width: 40px; height: 40px; }
-      }
       .x-more { margin-top: auto; padding-top: 8px; font: 500 14px var(--x-body); color: #fff; display: inline-flex; gap: 6px; }
       .x-more span { transition: transform .25s var(--x-ease); color: #f0566b; }
       .x-svc:hover .x-more span, .x-more:hover span { transform: translateX(4px); }
@@ -462,22 +451,26 @@
 
       <section class="x-sec" id="services">
         <div class="x-wrap">
-          <div class="x-sechead x-sechead--bento">
+          <div class="x-sechead x-sechead--svc">
             <div>
               <h2 class="x-h2">Our London Airport Transfer &amp; Minicab Service</h2>
               <p class="x-lead">London airport transfer &amp; minicab service for Heathrow, Gatwick, Stansted, Luton and City. Professional drivers, flight tracking and 24/7 availability. Book now.</p>
             </div>
-            <a class="x-btn x-ghost" href="#book">Book Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <div class="x-arrows x-arrows--sm" data-for="svc-rail">
+              <button class="x-arrow" type="button" data-dir="-1" aria-label="Previous services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+              <button class="x-arrow" type="button" data-dir="1" aria-label="Next services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+            </div>
           </div>
-          <div class="x-bento">
-            <a class="x-tile x-tile--feature" href="#"><img src="airport-transfers-s.jpg" alt="Airport transfer pickup" width="675" height="492" /><span class="x-tile__idx">01</span><span class="x-tile__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h3>Airport Transfers in London</h3><div class="x-tile__desc"><p>Arriving or departing? We provide private airport transfers across all major London airports, Heathrow, Gatwick, Luton, and Stansted. Enjoy complimentary child seats in our MPV and MPV+ cars, and arrive stress-free.</p></div></a>
-            <a class="x-tile x-tile--wide x-tile--seaport" href="#"><img src="seaport-transfers-s.jpg" alt="Seaport transfer to a cruise terminal" width="675" height="492" loading="lazy" /><span class="x-tile__idx">02</span><span class="x-tile__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h3>Seaport Transfers in London</h3><div class="x-tile__desc"><p>Reliable transfers to and from Dover, Southampton, Tilbury and major cruise ports. Spacious MPV and minibus options with professional meet-and-greet service.</p></div></a>
-            <a class="x-tile" href="#"><img src="private-tours-s.jpg" alt="Private tour of London landmarks" width="800" height="583" loading="lazy" /><span class="x-tile__idx">03</span><span class="x-tile__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h3>Private Tours in London</h3><div class="x-tile__desc"><p>Explore iconic London landmarks with a chauffeur-driven private tour. Custom routes, executive vehicles, and guided comfort for families and visitors.</p></div></a>
-            <a class="x-tile" href="#"><img src="local-transfer-s.jpg" alt="Local transfer in London" width="800" height="533" loading="lazy" /><span class="x-tile__idx">04</span><span class="x-tile__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h3>Local Transfers in London</h3><div class="x-tile__desc"><p>Quick, comfortable, and affordable local transfers anywhere in London. Perfect for daily commutes, city rides, meetings, and door-to-door travel.</p></div></a>
-            <a class="x-tile" href="#"><img src="cheuffer-travel-s.jpg" alt="Chauffeur travel in London" width="800" height="533" loading="lazy" /><span class="x-tile__idx">05</span><span class="x-tile__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h3>Chauffeur Travel in London</h3><div class="x-tile__desc"><p>Enjoy elegant, reliable chauffeur travel with our professional drivers. Whether it's a business meeting, hotel pickup, or special event, Kurv London guarantees comfort and confidentiality.</p></div></a>
-            <a class="x-tile" href="#"><img src="day-hire-s.jpg" alt="Car and chauffeur on day hire" width="800" height="533" loading="lazy" /><span class="x-tile__idx">06</span><span class="x-tile__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h3>Day Hire in London</h3><div class="x-tile__desc"><p>Book our chauffeurs and luxury vehicles for hourly or full-day hire. Ideal for corporate meetings, sightseeing tours, or long-distance journeys between cities like Manchester, Oxford, and Cambridge.</p></div></a>
-            <a class="x-tile x-tile--wide" href="#"><img src="festival-transport-s.jpg" alt="Festival transport in London" width="800" height="302" loading="lazy" /><span class="x-tile__idx">07</span><span class="x-tile__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h3>Festival Transport Services in London</h3><div class="x-tile__desc"><p>Safe and reliable festival transport across London with MPV, 12-seater and 16-seater vehicles. Ideal for group travel, flexible pickups, and late-night returns.</p></div></a>
+          <div class="x-svcrail" id="svc-rail">
+            <a class="x-card" href="#"><div class="x-card__img"><img src="airport-transfers-s.jpg" alt="Airport transfer pickup" width="675" height="492" draggable="false" /></div><div class="x-card__body"><span class="x-card__idx">01</span><h3>Airport Transfers in London</h3><p>Arriving or departing? We provide private airport transfers across all major London airports, Heathrow, Gatwick, Luton, and Stansted. Enjoy complimentary child seats in our MPV and MPV+ cars, and arrive stress-free.</p><span class="x-card__more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+            <a class="x-card" href="#"><div class="x-card__img"><img src="seaport-transfers-s.jpg" alt="Seaport transfer to a cruise terminal" width="675" height="492" draggable="false" /></div><div class="x-card__body"><span class="x-card__idx">02</span><h3>Seaport Transfers in London</h3><p>Reliable transfers to and from Dover, Southampton, Tilbury and major cruise ports. Spacious MPV and minibus options with professional meet-and-greet service.</p><span class="x-card__more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+            <a class="x-card" href="#"><div class="x-card__img"><img src="private-tours-s.jpg" alt="Private tour of London landmarks" width="800" height="583" draggable="false" /></div><div class="x-card__body"><span class="x-card__idx">03</span><h3>Private Tours in London</h3><p>Explore iconic London landmarks with a chauffeur-driven private tour. Custom routes, executive vehicles, and guided comfort for families and visitors.</p><span class="x-card__more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+            <a class="x-card" href="#"><div class="x-card__img"><img src="local-transfer-s.jpg" alt="Local transfer in London" width="800" height="533" loading="lazy" draggable="false" /></div><div class="x-card__body"><span class="x-card__idx">04</span><h3>Local Transfers in London</h3><p>Quick, comfortable, and affordable local transfers anywhere in London. Perfect for daily commutes, city rides, meetings, and door-to-door travel.</p><span class="x-card__more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+            <a class="x-card" href="#"><div class="x-card__img"><img src="cheuffer-travel-s.jpg" alt="Chauffeur travel in London" width="800" height="533" loading="lazy" draggable="false" /></div><div class="x-card__body"><span class="x-card__idx">05</span><h3>Chauffeur Travel in London</h3><p>Enjoy elegant, reliable chauffeur travel with our professional drivers. Whether it's a business meeting, hotel pickup, or special event, Kurv London guarantees comfort and confidentiality.</p><span class="x-card__more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+            <a class="x-card" href="#"><div class="x-card__img"><img src="day-hire-s.jpg" alt="Car and chauffeur on day hire" width="800" height="533" loading="lazy" draggable="false" /></div><div class="x-card__body"><span class="x-card__idx">06</span><h3>Day Hire in London</h3><p>Book our chauffeurs and luxury vehicles for hourly or full-day hire. Ideal for corporate meetings, sightseeing tours, or long-distance journeys between cities like Manchester, Oxford, and Cambridge.</p><span class="x-card__more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+            <a class="x-card" href="#"><div class="x-card__img"><img src="festival-transport-s.jpg" alt="Festival transport in London" width="800" height="302" loading="lazy" draggable="false" /></div><div class="x-card__body"><span class="x-card__idx">07</span><h3>Festival Transport Services in London</h3><p>Safe and reliable festival transport across London with MPV, 12-seater and 16-seater vehicles. Ideal for group travel, flexible pickups, and late-night returns.</p><span class="x-card__more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
           </div>
+          <div class="x-svcbar" aria-hidden="true"><span id="svc-bar"></span></div>
         </div>
       </section>
 
@@ -957,6 +950,42 @@
             }, 4000);
           }
         });
+        // services rail: progress bar and mouse drag (touch and trackpad scroll natively)
+        var svc = document.getElementById("svc-rail"), bar = document.getElementById("svc-bar");
+        if (svc && bar) {
+          var paint = function () {
+            var max = svc.scrollWidth - svc.clientWidth;
+            var p = max > 0 ? svc.scrollLeft / max : 1;
+            var vis = svc.clientWidth / svc.scrollWidth;
+            bar.style.transform = "scaleX(" + Math.min(1, vis + (1 - vis) * p) + ")";
+          };
+          svc.addEventListener("scroll", paint, { passive: true });
+          window.addEventListener("resize", paint);
+          paint();
+          var down = false, moved = false, sx = 0, sl = 0;
+          svc.addEventListener("pointerdown", function (e) {
+            if (e.pointerType !== "mouse" || e.button !== 0) return;
+            down = true; moved = false; sx = e.clientX; sl = svc.scrollLeft;
+          });
+          window.addEventListener("pointermove", function (e) {
+            if (!down) return;
+            var dx = e.clientX - sx;
+            if (!moved && Math.abs(dx) > 5) { moved = true; svc.classList.add("is-drag"); }
+            if (moved) { svc.scrollLeft = sl - dx; e.preventDefault(); }
+          });
+          window.addEventListener("pointerup", function () {
+            if (!down) return;
+            down = false;
+            if (moved) {
+              var left = svc.scrollLeft;
+              svc.classList.remove("is-drag");
+              svc.scrollLeft = left;
+              var card = svc.children[0], stepW = card.getBoundingClientRect().width + 16;
+              svc.scrollTo({ left: Math.round(left / stepW) * stepW, behavior: "smooth" });
+            }
+          });
+          svc.addEventListener("click", function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
+        }
       })();
     </script>
   </body>
