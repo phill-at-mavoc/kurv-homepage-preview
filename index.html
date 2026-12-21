@@ -117,6 +117,7 @@
       /* Elfsight reviews */
       .x-elfsight { min-height: 420px; opacity: 0; transition: opacity .4s; }
       .x-elfsight.is-ready { opacity: 1; min-height: 0; }
+      .x-elfsight--banner { min-height: 260px; margin-top: 16px; }
       /* reviews marquee */
       .x-reviews { padding: 24px 0 8px; }
       .x-reviews__label { text-align: center; font-size: 12px; color: var(--x-mute); margin-bottom: 16px; }
@@ -514,6 +515,11 @@
         <ul class="x-trust" aria-label="Why book with us">
           <li>Fixed fares</li><li>Flight tracking</li><li>ULEZ &amp; road charges included</li><li>Free child seats in MPVs</li><li>24/7 bookings</li>
         </ul>
+        <div class="x-elfsight x-elfsight--banner">
+          <!-- Elfsight All-in-One Reviews | Review for Banner -->
+          <script src="https://elfsightcdn.com/platform.js" async></script>
+          <div class="elfsight-app-389c54c0-03d8-4956-9716-74fed1d93f90" data-elfsight-app-lazy></div>
+        </div>
       </section>
 
       <section class="x-sec" id="services">
@@ -987,7 +993,6 @@
         });
         // Elfsight reviews: the widget renders in a shadow root, so theme it from inside
         (function () {
-          var box = document.getElementById("elfsight-reviews");
           var css = [
             ":host, .es-embed-root { --es-font: var(--x-body); }",
             "* { font-family: var(--x-body) !important; }",
@@ -1020,9 +1025,12 @@
             ".es-tabs-slider-navigation, .es-tabs-slider-arrow { background: transparent !important; color: #fff !important; box-shadow: none !important; }",
             ".es-tabs-slider-arrow-left::before { background: linear-gradient(to left, rgba(20,20,22,0), var(--x-card) 50%) !important; }",
             ".es-tabs-slider-arrow-right::before { background: linear-gradient(to right, rgba(20,20,22,0), var(--x-card) 50%) !important; }",
-            ".es-tabs-slider-arrow-icon, .es-tabs-slider-arrow svg { color: #fff !important; fill: currentColor !important; }"
+            ".es-tabs-slider-arrow-icon, .es-tabs-slider-arrow svg { color: #fff !important; fill: currentColor !important; }",
+            ".es-layout-ticker::before { background: linear-gradient(to right, var(--x-bg), rgba(11,11,12,0)) !important; }",
+            ".es-layout-ticker::after { background: linear-gradient(to left, var(--x-bg), rgba(11,11,12,0)) !important; }",
+            ".es-avatar-background::before { background: var(--x-card2) !important; }"
           ].join("\n");
-          function theme() {
+          function theme(box) {
             var root = box.querySelector(".es-embed-root");
             if (!root || !root.shadowRoot) return false;
             if (!root.shadowRoot.getElementById("kurv-es")) {
@@ -1034,9 +1042,11 @@
             box.classList.add("is-ready");
             return true;
           }
-          if (!theme()) {
-            var tries = 0, iv = setInterval(function () { if (theme() || ++tries > 120) clearInterval(iv); }, 250);
-          }
+          // widgets load lazily as they near the viewport, so keep checking until each is themed
+          document.querySelectorAll(".x-elfsight").forEach(function (box) {
+            if (theme(box)) return;
+            var iv = setInterval(function () { if (theme(box)) clearInterval(iv); }, 300);
+          });
         })();
         // route fares: saloon / MPV toggle
         document.querySelectorAll("[data-veh-tab]").forEach(function (b) {
