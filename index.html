@@ -312,6 +312,17 @@
       .x-vtabs button[aria-selected="true"] { background: #fff; color: #0b0b0c; }
       .x-trust { list-style: none; margin: 0 auto 28px; padding: 0 20px; max-width: var(--x-max); display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; color: #d6d6db; font-size: 14px; }
       .x-trust li::before { content: "✓"; color: var(--x-red2); margin-right: 8px; font-weight: 700; }
+      @media (max-width: 700px) {
+        .x-trustwrap { overflow: hidden; margin-bottom: 20px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+        .x-trust { flex-wrap: nowrap; justify-content: flex-start; width: max-content; max-width: none; gap: 8px; padding: 2px 0; margin: 0; animation: x-trustroll 28s linear infinite; }
+        .x-trust li { flex: none; white-space: nowrap; padding: 9px 14px; border: 1px solid var(--x-line2); border-radius: 999px; background: var(--x-card); font-size: 13px; line-height: 1; }
+        .x-trust li::before { margin-right: 6px; }
+        .x-trustwrap:active .x-trust { animation-play-state: paused; }
+      }
+      .x-trust .x-dup { display: none; }
+      @media (max-width: 700px) { .x-trust .x-dup { display: list-item; } }
+      @keyframes x-trustroll { to { transform: translateX(calc(-50% - 4px)); } }
+      @media (prefers-reduced-motion: reduce) { .x-trust { animation: none !important; } }
       .x-rtabs { display: inline-flex; gap: 4px; padding: 4px; margin: 28px 0 20px; background: #111113; border: 1px solid var(--x-line); border-radius: 999px; }
       .x-rtabs button { min-height: 42px; padding: 0 18px; border: 0; border-radius: 999px; background: none; color: var(--x-mute); font: 500 14px/1 var(--x-body); cursor: pointer; }
       .x-rtabs button[aria-selected="true"] { background: #fff; color: #0b0b0c; }
@@ -512,9 +523,11 @@
       </section>
 
       <section class="x-reviews" aria-label="Customer reviews">
+        <div class="x-trustwrap">
         <ul class="x-trust" aria-label="Why book with us">
           <li>Fixed fares</li><li>Flight tracking</li><li>ULEZ &amp; road charges included</li><li>Free child seats in MPVs</li><li>24/7 bookings</li>
         </ul>
+        </div>
         <div class="x-elfsight x-elfsight--banner">
           <!-- Elfsight All-in-One Reviews | Review for Banner -->
           <script src="https://elfsightcdn.com/platform.js" async></script>
@@ -1043,6 +1056,11 @@
             box.classList.add("is-ready");
             return true;
           }
+          // trust strip: duplicate items once so the mobile ticker loops seamlessly
+          (function () {
+            var ul = document.querySelector(".x-trust");
+            Array.prototype.slice.call(ul.children).forEach(function (li) { var k = li.cloneNode(true); k.setAttribute("aria-hidden", "true"); k.classList.add("x-dup"); ul.appendChild(k); });
+          })();
           // widgets load lazily as they near the viewport, so keep checking until each is themed
           document.querySelectorAll(".x-elfsight").forEach(function (box) {
             if (theme(box)) return;
