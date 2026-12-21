@@ -1043,7 +1043,7 @@
             ".es-layout-ticker::after { background: linear-gradient(to left, var(--x-bg), rgba(11,11,12,0)) !important; }",
             ".es-avatar-background::before { background: var(--x-card2) !important; }"
           ].join("\n");
-          var bannerCss = "\n:host, .es-main-container, .es-widget-background-container, .es-main-content, .es-layout-ticker { width: 100% !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; }\n.es-main-container * { --widget-width: 100%; }";
+          var bannerCss = "\n:host, .es-main-container, .es-widget-background-container, .es-main-content, .es-layout-ticker { width: 100% !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; }\n.es-main-container * { --widget-width: 100%; }\n.es-main-container { padding: 0 24px !important; box-sizing: border-box !important; }\n@media (max-width: 700px) { .es-main-container { padding: 0 20px !important; } }";
           function theme(box) {
             var root = box.querySelector(".es-embed-root");
             if (!root || !root.shadowRoot) return false;
