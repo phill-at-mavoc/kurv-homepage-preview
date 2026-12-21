@@ -269,11 +269,38 @@
       @media (max-width: 680px) { .x-bgrid, .x-accts { grid-template-columns: 1fr; } .x-acct { padding: 24px; } }
 
       /* fleet */
-      .x-vtabs { display: flex; gap: 4px; padding: 4px; width: max-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; background: #111113; border: 1px solid var(--x-line); border-radius: 999px; margin-bottom: 20px; scroll-snap-type: x proximity; }
-      .x-vtabs::-webkit-scrollbar { display: none; }
-      .x-vtabs button { flex: none; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: none; color: var(--x-mute); font: 500 14px/1 var(--x-body); cursor: pointer; white-space: nowrap; scroll-snap-align: start; transition: background .25s var(--x-ease), color .25s var(--x-ease); }
+      .x-vtabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; background: #111113; border: 1px solid var(--x-line); border-radius: 22px; margin-bottom: 20px; }
+      .x-vtabs button { flex: none; min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: none; color: var(--x-mute); font: 500 14px/1 var(--x-body); cursor: pointer; white-space: nowrap; transition: background .25s var(--x-ease), color .25s var(--x-ease); }
+      .x-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .x-vselect { display: none; position: relative; margin-bottom: 16px; }
+      .x-vselect select { width: 100%; min-height: 52px; padding: 0 48px 0 18px; appearance: none; -webkit-appearance: none; background: #111113; color: #fff; border: 1px solid var(--x-line2); border-radius: 14px; font: 600 16px/1 var(--x-body); }
+      .x-vselect::after { content: ""; position: absolute; right: 20px; top: 50%; width: 9px; height: 9px; border-right: 2px solid #fff; border-bottom: 2px solid #fff; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+      .x-vnav { position: absolute; top: 20px; right: 20px; z-index: 3; display: flex; align-items: center; gap: 10px; color: var(--x-mute); font: 500 13px/1 var(--x-body); }
+      .x-vnav button { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--x-line2); background: rgba(17,17,19,.8); color: #fff; cursor: pointer; }
+      .x-vnav button:hover { border-color: #fff; }
+      .x-vnav svg { width: 18px; height: 18px; }
+      @media (max-width: 700px) { .x-vtabs { display: none; } .x-vselect { display: block; } .x-vnav { top: 14px; right: 14px; } }
       .x-vtabs button:hover { color: #fff; }
       .x-vtabs button[aria-selected="true"] { background: #fff; color: #0b0b0c; }
+      .x-trust { list-style: none; margin: 0 auto 28px; padding: 0 20px; max-width: var(--x-max); display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; color: #d6d6db; font-size: 14px; }
+      .x-trust li::before { content: "✓"; color: var(--x-red2); margin-right: 8px; font-weight: 700; }
+      .x-routes { border: 1px solid var(--x-line); border-radius: var(--x-r2); background: linear-gradient(160deg, #18181b, #0e0e10); overflow: hidden; }
+      .x-route { display: grid; grid-template-columns: 1.6fr 1fr 1fr auto; gap: 16px; align-items: center; padding: 18px 28px; border-top: 1px solid var(--x-line); }
+      .x-route:first-child { border-top: 0; }
+      .x-route--head { padding-top: 16px; padding-bottom: 16px; color: var(--x-mute); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; background: #111113; }
+      .x-route__name { font: 600 17px/1.3 var(--x-head); }
+      .x-route__name small { display: block; margin-top: 4px; font: 400 13px/1.3 var(--x-body); color: var(--x-mute); }
+      .x-route__p { font: 600 22px/1 var(--x-head); letter-spacing: -.02em; }
+      .x-route__p i { display: none; font-style: normal; font: 400 12px/1 var(--x-body); color: var(--x-mute); margin-right: 6px; text-transform: uppercase; letter-spacing: .08em; }
+      .x-route .x-btn { min-height: 40px; padding: 0 16px; font-size: 14px; }
+      .x-flag { display: inline-block; margin-left: 8px; padding: 3px 8px; border-radius: 999px; background: rgba(200,16,46,.18); color: #ff8a9b; font: 600 11px/1.2 var(--x-body); text-transform: uppercase; letter-spacing: .06em; vertical-align: middle; }
+      .x-routes__note { margin-top: 14px; font-size: 14px; color: var(--x-mute); }
+      @media (max-width: 700px) { .x-route { grid-template-columns: 1fr 1fr auto; gap: 10px 16px; padding: 18px 20px; } .x-route--head { display: none; } .x-route__name { grid-column: 1 / -1; } .x-route__p i { display: inline; } .x-route__p { font-size: 19px; } }
+      .x-incl { margin-top: 24px; padding: 24px 28px; border: 1px solid var(--x-line); border-radius: var(--x-r2); background: #111113; }
+      .x-incl h3 { font-size: 18px; }
+      .x-incl .x-ticks { margin: 14px 0 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      @media (max-width: 920px) { .x-incl .x-ticks { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 560px) { .x-incl .x-ticks { grid-template-columns: 1fr; } }
       .x-vcard { position: relative; display: grid; border-radius: 28px; border: 1px solid var(--x-line); background: radial-gradient(700px 360px at 72% 80%, rgba(255,255,255,.05), transparent 70%), linear-gradient(160deg, #18181b, #0e0e10); overflow: hidden; }
       .x-vpanel { grid-area: 1 / 1; display: grid; grid-template-columns: .85fr 1.15fr; gap: 32px; align-items: center; padding: 48px; visibility: hidden; opacity: 0; transition: opacity .45s var(--x-ease), visibility 0s .45s; }
       .x-vpanel.is-active { visibility: visible; opacity: 1; transition: opacity .45s var(--x-ease), visibility 0s; }
@@ -437,6 +464,9 @@
 
       <section class="x-reviews" aria-label="Customer reviews">
         <p class="x-reviews__label">Sample reviews – replace with live Trustpilot/Google widget</p>
+        <ul class="x-trust" aria-label="Why book with us">
+          <li>Fixed fares</li><li>Flight tracking</li><li>ULEZ &amp; road charges included</li><li>Free child seats in MPVs</li><li>24/7 bookings</li>
+        </ul>
         <div class="x-marquee">
           <div class="x-track" id="track">
             <article class="x-review"><div class="x-review__top"><span class="x-badge">Trustpilot</span><span class="x-stars" aria-label="5 stars">★★★★★</span></div><q>Driver was waiting at arrivals with my name board. Smooth ride home after a long flight.</q><p class="x-review__who"><b>Sarah</b> · Heathrow · March</p><p class="x-review__tag">Sample review</p></article>
@@ -474,6 +504,22 @@
         </div>
       </section>
 
+      <section class="x-sec" id="routes" style="padding-top:0">
+        <div class="x-wrap">
+          <div class="x-why-head"><h2 class="x-h2">Popular Routes, Clear Prices</h2><p class="x-lead">Fixed airport fares with no surprises. ULEZ, road charges and drop-off fees are already included.</p></div>
+          <div class="x-routes">
+            <div class="x-route x-route--head"><div>Airport</div><div>Saloon</div><div>MPV</div><div></div></div>
+            <div class="x-route"><div class="x-route__name">Heathrow Airport (LHR)<span class="x-flag">Fare to confirm</span></div><div class="x-route__p"><i>Saloon</i>£65</div><div class="x-route__p"><i>MPV</i>£100</div><a class="x-btn x-btn--red" href="#book">Book</a></div>
+            <div class="x-route"><div class="x-route__name">London City Airport (LCY)</div><div class="x-route__p"><i>Saloon</i>£65</div><div class="x-route__p"><i>MPV</i>£100</div><a class="x-btn x-btn--red" href="#book">Book</a></div>
+            <div class="x-route"><div class="x-route__name">Gatwick Airport (LGW)</div><div class="x-route__p"><i>Saloon</i>£85</div><div class="x-route__p"><i>MPV</i>£140</div><a class="x-btn x-btn--red" href="#book">Book</a></div>
+            <div class="x-route"><div class="x-route__name">Stansted Airport (STN)</div><div class="x-route__p"><i>Saloon</i>£85</div><div class="x-route__p"><i>MPV</i>£140</div><a class="x-btn x-btn--red" href="#book">Book</a></div>
+            <div class="x-route"><div class="x-route__name">Luton Airport (LTN)</div><div class="x-route__p"><i>Saloon</i>£85</div><div class="x-route__p"><i>MPV</i>£140</div><a class="x-btn x-btn--red" href="#book">Book</a></div>
+            <div class="x-route"><div class="x-route__name">Southend Airport (SEN)</div><div class="x-route__p"><i>Saloon</i>£85</div><div class="x-route__p"><i>MPV</i>£140</div><a class="x-btn x-btn--red" href="#book">Book</a></div>
+          </div>
+          <p class="x-routes__note">Saloon takes 2 large cases, MPV takes 4. Your exact fare is fixed when you book.</p>
+        </div>
+      </section>
+
       <section class="x-sec" style="padding-top:0">
         <div class="x-wrap">
           <div class="x-why-head"><h2 class="x-h2">Why Choose Kurv London</h2><p class="x-lead">At Kurv London, we prioritize your peace of mind on every journey with experienced drivers, transparent pricing, and a trusted, punctual service.</p></div>
@@ -482,6 +528,12 @@
             <div class="x-ben"><span class="x-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3v-5l2-5h11l4 5h1v5h-2"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/></svg></span><div><h3>Premium Fleet Selection</h3><p>From executive saloons to spacious MPVs and minibuses.</p></div></div>
             <div class="x-ben"><span class="x-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M7 21v-5a5 5 0 0 1 10 0v5M5 21h14"/></svg></span><div><h3>Free Child Seats</h3><p>Complimentary child safety seats in MPV and MPV+ vehicles.</p></div></div>
             <div class="x-ben"><span class="x-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><h3>24/7 Availability</h3><p>Ready to serve you anytime, anywhere in London or the UK.</p></div></div>
+          </div>
+          <div class="x-incl">
+            <h3>Already in the price</h3>
+            <ul class="x-ticks">
+              <li>ULEZ &amp; road charges</li><li>Airport drop-off charges</li><li>Flight tracking</li><li>15 min free waiting on local pickups</li><li>Free child seats in MPVs</li><li>Luggage space matched to your car</li>
+            </ul>
           </div>
         </div>
       </section>
@@ -504,7 +556,7 @@
             </div>
           </div>
           <div class="x-accts" style="margin-top:40px">
-            <div class="x-acct x-acct--biz"><h3>Business Account</h3><p>7% discount, monthly billing and priority bookings.</p><a class="x-btn x-btn--red" href="#">Create business account</a></div>
+            <div class="x-acct x-acct--biz"><h3>Business Account</h3><p>7% off every ride and one monthly invoice for your team.</p><a class="x-btn x-btn--red" href="#">Create business account</a></div>
             <div class="x-acct"><h3>Personal Account</h3><p>Book faster and manage your rides.</p><a class="x-btn" href="#">Create personal account</a></div>
           </div>
         </div>
@@ -529,12 +581,14 @@
             <button type="button" role="tab" id="vt-mb12" aria-controls="vp-mb12" aria-selected="false" tabindex="-1">12-Seater Minibuses</button>
             <button type="button" role="tab" id="vt-mb16" aria-controls="vp-mb16" aria-selected="false" tabindex="-1">16-Seater Minibuses</button>
           </div>
+          <label class="x-vselect"><span class="x-sr">Choose a vehicle</span><select id="vselect" aria-label="Choose a vehicle"><option value="vt-saloon">Saloon Cars</option><option value="vt-estate">Estate Cars</option><option value="vt-mpv5">MPV5</option><option value="vt-mpv6">MPV6</option><option value="vt-mpv7">MPV7</option><option value="vt-mpv8">MPV8</option><option value="vt-execmpv">Executive MPV</option><option value="vt-exec">Executive Cars</option><option value="vt-lux">Luxury Cars</option><option value="vt-ev">Electric Cars</option><option value="vt-mb12">12-Seater Minibuses</option><option value="vt-mb16">16-Seater Minibuses</option></select></label>
           <svg width="0" height="0" style="position:absolute" aria-hidden="true">
             <symbol id="i-pax" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
             <symbol id="i-case" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="14" rx="2"/><path d="M9.5 6V3.5h5V6M10 10v6M14 10v6"/></symbol>
             <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2M4 13h16"/></symbol>
           </svg>
           <div class="x-vcard">
+            <div class="x-vnav"><span id="vcount">1 / 12</span><button type="button" id="vprev" aria-label="Previous vehicle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" id="vnext" aria-label="Next vehicle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div>
             <div class="x-vpanel is-active" role="tabpanel" id="vp-saloon" aria-labelledby="vt-saloon" tabindex="0">
               <div class="x-vinfo">
                 <h3>Saloon Cars</h3>
@@ -693,18 +747,6 @@
         </div>
       </section>
 
-      <section class="x-wrap">
-        <div class="x-cta">
-          <p class="x-cta__eyebrow">Open Your Business Account Today!</p>
-          <h2 class="x-cta__title">Avail 7% Discount on Every Ride</h2>
-          <p class="x-cta__p">Corporate travel made effortless. Create a business account with Kurv London and enjoy exclusive 7% discounts, monthly billing options, and priority bookings for your team and clients.</p>
-          <div class="x-cta__btns">
-            <a class="x-btn x-btn--red x-btn--lg" href="#book">Book Now</a>
-            <a class="x-btn x-btn--lg" href="#contact">Contact Us</a>
-          </div>
-        </div>
-      </section>
-
       <section class="x-sec" id="coverage">
         <div class="x-wrap">
           <h2 class="x-h2">Service Areas &amp; Coverage</h2>
@@ -796,6 +838,17 @@
           </div>
           <p class="x-reviews__label" style="text-align:left">Sample reviews – replace with live Trustpilot/Google widget</p>
           <div class="x-rail x-rail--reviews" id="review-rail" data-autoplay></div>
+        </div>
+      </section>
+
+      <section class="x-wrap" style="margin-bottom:96px">
+        <div class="x-cta">
+          <p class="x-cta__eyebrow">Join Our Drivers</p>
+          <h2 class="x-cta__title">Drive with Kurv London</h2>
+          <p class="x-cta__p">Licensed private hire driver in London? Join the Kurv London team for regular airport and local bookings.</p>
+          <div class="x-cta__btns">
+            <a class="x-btn x-btn--red x-btn--lg" href="#">Apply to drive</a><span class="x-flag" style="align-self:center">Link to confirm</span>
+          </div>
         </div>
       </section>
 
@@ -909,8 +962,18 @@
             document.getElementById(t.getAttribute("aria-controls")).classList.toggle("is-active", on);
           });
           if (focus) tab.focus();
-          tab.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+          var idx = vtabs.indexOf(tab);
+          vsel.value = tab.id;
+          vcount.textContent = (idx + 1) + " / " + vtabs.length;
         }
+        var vsel = document.getElementById("vselect"), vcount = document.getElementById("vcount");
+        vsel.addEventListener("change", function () { selectVehicle(document.getElementById(vsel.value), false); });
+        function stepVehicle(d) {
+          var cur = vtabs.findIndex(function (t) { return t.getAttribute("aria-selected") === "true"; });
+          selectVehicle(vtabs[(cur + d + vtabs.length) % vtabs.length], false);
+        }
+        document.getElementById("vprev").addEventListener("click", function () { stepVehicle(-1); });
+        document.getElementById("vnext").addEventListener("click", function () { stepVehicle(1); });
         vtabs.forEach(function (t, i) {
           t.addEventListener("click", function () { selectVehicle(t, false); });
           t.addEventListener("keydown", function (e) {
