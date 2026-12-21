@@ -239,7 +239,7 @@
       .x-card__more { margin-top: auto; padding-top: 20px; display: inline-flex; align-items: center; gap: 6px; font: 500 14px/1 var(--x-body); color: #fff; }
       .x-card__more svg { width: 16px; height: 16px; color: var(--x-red2); transition: transform .25s var(--x-ease); }
       .x-card:hover .x-card__more svg, .x-card:focus-visible .x-card__more svg { transform: translateX(4px); }
-      @media (max-width: 700px) { .x-sechead--svc .x-arrows { display: none; } .x-qa__intro .x-btn { display: none; } .x-qa__intro .x-h2 { margin-bottom: 8px; } .x-sec { padding: 56px 0; } #fleet { padding-bottom: 0; } #faq { padding-bottom: 24px; } .x-foot { margin-top: 0; } }
+      @media (max-width: 700px) { .x-sechead--svc .x-arrows { display: none; } .x-qa__intro .x-btn { display: none; } .x-qa__intro .x-h2 { margin-bottom: 8px; } .x-sec { padding: 56px 0; } #faq { padding-bottom: 24px; } #faq { padding-top: 0; } .x-drivecta { margin-bottom: 56px !important; } .x-foot { margin-top: 0; } }
       .x-svcbar { height: 2px; margin-top: 28px; background: rgba(255,255,255,.1); border-radius: 2px; overflow: hidden; }
       .x-svcbar span { display: block; height: 100%; width: 100%; background: var(--x-red); transform-origin: left; transform: scaleX(0); transition: transform .15s linear; }
       @media (max-width: 1023px) { .x-card { flex-basis: calc((100% - 32px) / 2.2); } }
@@ -797,7 +797,7 @@
         </div>
       </section>
 
-      <section class="x-sec" id="coverage">
+      <section class="x-sec" id="coverage" style="padding-top:0">
         <div class="x-wrap">
           <h2 class="x-h2">Service Areas &amp; Coverage</h2>
           <p class="x-lead" style="max-width:760px">Kurv London offers dependable transport solutions across all London regions, from bustling city centers to business districts and popular travel hubs. Our London transport service ensures you reach your destination reliably, and for larger groups, our minibus hire in London provides extra comfort and space on every journey.</p>
@@ -890,7 +890,7 @@
         </div>
       </section>
 
-      <section class="x-wrap" style="margin-bottom:96px">
+      <section class="x-wrap x-drivecta" style="margin-bottom:96px">
         <div class="x-cta">
           <p class="x-cta__eyebrow">Join Our Drivers</p>
           <h2 class="x-cta__title">Drive with Kurv London</h2>
