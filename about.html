@@ -458,24 +458,33 @@
 
     <style>
       /* About page */
-      .a-hero { padding: 24px 0 0; }
-      .a-banner { position: relative; border-radius: var(--x-r2); overflow: hidden; min-height: 420px; display: flex; align-items: flex-end; border: 1px solid var(--x-line); background: #111; }
-      .a-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transform: scale(1.02); }
-      .a-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,11,12,.92) 0%, rgba(11,11,12,.6) 45%, rgba(11,11,12,.15) 100%), linear-gradient(0deg, rgba(11,11,12,.8), transparent 55%); }
-      .a-banner__in { position: relative; z-index: 1; padding: 56px; }
-      .a-crumb { display: flex; align-items: center; gap: 8px; list-style: none; margin: 0 0 16px; padding: 0; font-size: 13px; color: var(--x-mute); }
+      .a-hero { position: relative; overflow: hidden; min-height: 520px; display: flex; align-items: flex-end; padding: 0 0 72px; border-bottom: 1px solid var(--x-line); }
+      .a-hero__media { position: absolute; inset: 0; }
+      .a-hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; animation: a-kb 18s var(--x-ease) both; }
+      @keyframes a-kb { from { transform: scale(1.08); } to { transform: scale(1); } }
+      .a-hero__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,11,12,.95) 0%, rgba(11,11,12,.7) 38%, rgba(11,11,12,.1) 75%), linear-gradient(0deg, var(--x-bg) 0%, rgba(11,11,12,0) 45%), radial-gradient(700px 400px at 0% 100%, rgba(200,16,46,.22), transparent 70%); }
+      .a-hero__in { position: relative; z-index: 1; width: 100%; }
+      .a-crumb { display: inline-flex; align-items: center; gap: 8px; list-style: none; margin: 0 0 20px; padding: 8px 14px; font-size: 13px; color: var(--x-mute); border: 1px solid var(--x-line2); border-radius: 999px; background: rgba(11,11,12,.5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
       .a-crumb a { color: #d6d6db; transition: color .2s; }
       .a-crumb a:hover { color: #fff; }
       .a-crumb li + li::before { content: "/"; margin-right: 8px; color: #55555c; }
-      .a-hero h1 { font-size: clamp(36px, 5vw, 60px); line-height: 1.05; }
+      .a-hero h1 { font-size: clamp(44px, 7vw, 88px); line-height: 1; letter-spacing: -.035em; }
+      .a-hero__rule { display: block; width: 72px; height: 3px; border-radius: 2px; background: var(--x-red); margin-top: 28px; }
+      @media (prefers-reduced-motion: reduce) { .a-hero__media img { animation: none; } }
       .x-hl { color: var(--x-red2); }
-      .a-intro { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: center; }
+      .x-elfsight { min-height: 420px; opacity: 0; transition: opacity .4s; }
+      .x-elfsight.is-ready { opacity: 1; min-height: 0; }
+      .a-intro { display: grid; grid-template-columns: repeat(12, 1fr); align-items: center; }
+      .a-intro__img { grid-column: 1 / span 6; grid-row: 1; position: relative; border-radius: var(--x-r2); overflow: hidden; aspect-ratio: 4 / 5; border: 1px solid var(--x-line); }
+      .a-intro__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .a-intro__img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 55%, rgba(11,11,12,.55)); }
+      .a-intro__card { grid-column: 6 / span 7; grid-row: 1; position: relative; z-index: 1; padding: 48px; border-radius: var(--x-r2); background: linear-gradient(180deg, rgba(26,26,29,.92), rgba(17,17,19,.96)); border: 1px solid var(--x-line2); box-shadow: 0 30px 80px rgba(0,0,0,.5); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+      .a-intro__card::before { content: ""; position: absolute; left: 48px; top: 0; width: 56px; height: 3px; border-radius: 0 0 2px 2px; background: var(--x-red); }
       .a-media { position: relative; border-radius: var(--x-r2); overflow: hidden; border: 1px solid var(--x-line); background: #111; }
       .a-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--x-ease); }
       .a-media:hover img { transform: scale(1.03); }
       .a-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11,11,12,.35), transparent 40%); pointer-events: none; }
-      .a-intro .a-media { aspect-ratio: 4 / 5; }
-      .a-intro p { color: #c9c9cf; font-size: 16px; line-height: 1.75; margin: 20px 0 32px; }
+      .a-intro__card p { color: #c9c9cf; font-size: 16px; line-height: 1.75; margin: 20px 0 32px; }
       .a-why { display: grid; grid-template-columns: 1.25fr .75fr; gap: 48px; align-items: stretch; }
       .a-why__list { list-style: none; margin: 0; padding: 8px 28px; background: var(--x-card); border: 1px solid var(--x-line); border-radius: var(--x-r2); }
       .a-why__list li { display: flex; gap: 14px; align-items: flex-start; padding: 16px 0; color: #e4e4e7; font-size: 15px; line-height: 1.5; }
@@ -484,29 +493,22 @@
       .a-why .a-media { position: sticky; top: 104px; height: 100%; max-height: 640px; min-height: 420px; }
       .a-why__head { margin-bottom: 32px; }
       .x-cta__title .x-hl { color: var(--x-red2); }
-      .a-tcard { flex: 0 0 calc((100% - 32px) / 3); scroll-snap-align: start; display: flex; flex-direction: column; gap: 20px; padding: 28px; background: var(--x-card); border: 1px solid var(--x-line); border-radius: 20px; transition: border-color .25s, transform .3s var(--x-ease); user-select: none; }
-      .a-tcard:hover { border-color: rgba(224,33,63,.28); transform: translateY(-4px); }
-      .a-tcard svg { width: 28px; height: 28px; color: var(--x-red2); flex: none; }
-      .a-tcard blockquote { margin: 0; color: #e6e6ea; font-size: 15px; line-height: 1.7; flex: 1; }
-      .a-tcard__who { display: flex; align-items: center; gap: 12px; padding-top: 18px; border-top: 1px solid var(--x-line); }
-      .a-tcard__av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #232328; color: #fff; font: 600 14px/1 var(--x-head); flex: none; }
-      .a-tcard__who b { display: block; color: #fff; font-weight: 600; font-size: 15px; }
-      .a-tcard__who span { color: var(--x-mute); font-size: 13px; }
-      @media (max-width: 1000px) { .a-tcard { flex-basis: calc((100% - 16px) / 2); } }
       @media (max-width: 920px) {
-        .a-intro, .a-why { grid-template-columns: 1fr; gap: 32px; }
-        .a-intro .a-media { aspect-ratio: 16 / 11; }
+        .a-why { grid-template-columns: 1fr; gap: 32px; }
+        .a-intro { grid-template-columns: 1fr; }
+        .a-intro__img { grid-column: 1; grid-row: 1; aspect-ratio: 16 / 11; }
+        .a-intro__card { grid-column: 1; grid-row: 2; margin: -64px 16px 0; padding: 32px 28px; }
+        .a-intro__card::before { left: 28px; }
         .a-why .a-media { position: relative; top: 0; min-height: 0; aspect-ratio: 1 / 1; max-height: none; order: -1; }
       }
       @media (max-width: 700px) {
-        .a-hero { padding-top: 16px; }
-        .a-banner { min-height: 300px; }
-        .a-banner__in { padding: 28px 24px; }
-        .a-banner::after { background: linear-gradient(0deg, rgba(11,11,12,.95) 0%, rgba(11,11,12,.55) 55%, rgba(11,11,12,.2) 100%); }
+        .a-hero { min-height: 360px; padding-bottom: 40px; }
+        .a-hero__media::after { background: linear-gradient(0deg, var(--x-bg) 0%, rgba(11,11,12,.7) 45%, rgba(11,11,12,.25) 100%), radial-gradient(400px 300px at 0% 100%, rgba(200,16,46,.22), transparent 70%); }
+        .a-hero__rule { margin-top: 20px; }
+        .a-intro__card { margin: -48px 8px 0; padding: 28px 22px; }
         .a-intro .a-btn { width: 100%; }
         .a-why__list { padding: 4px 20px; }
-        .a-tcard { flex-basis: 86%; padding: 24px; }
-        .x-sechead .x-arrows { display: none; }
+          .x-sechead .x-arrows { display: none; }
       }
     </style>
   </head>
@@ -543,21 +545,18 @@
 
     <main id="top">
       <section class="a-hero">
-        <div class="x-wrap">
-          <div class="a-banner">
-            <img src="about-us-header.jpg" alt="" width="2000" height="756" />
-            <div class="a-banner__in">
-              <ol class="a-crumb" aria-label="Breadcrumb"><li><a href="index.html">Home</a></li><li aria-current="page">About Us</li></ol>
-              <h1>About <span class="x-hl">US</span></h1>
-            </div>
-          </div>
+        <div class="a-hero__media" aria-hidden="true"><img src="about-us-header.jpg" alt="" width="2000" height="756" /></div>
+        <div class="x-wrap a-hero__in">
+          <ol class="a-crumb" aria-label="Breadcrumb"><li><a href="index.html">Home</a></li><li aria-current="page">About Us</li></ol>
+          <h1>About <span class="x-hl">US</span></h1>
+          <span class="a-hero__rule" aria-hidden="true"></span>
         </div>
       </section>
 
       <section class="x-sec">
         <div class="x-wrap a-intro">
-          <div class="a-media"><img src="about-us-car-1.jpg" alt="About Kurv London" width="898" height="1100" loading="lazy" /></div>
-          <div>
+          <div class="a-intro__img"><img src="about-us-car-1.jpg" alt="About Kurv London" width="898" height="1100" loading="lazy" /></div>
+          <div class="a-intro__card">
             <h2 class="x-h2">Your Comfort &amp; Safety, Our Priority</h2>
             <p>We are Kurv London Ltd based in London UB3 1JG. We are providing travel services in and around London. Our mission is to provide comfort and seamless rides to the valuable customers in London. If you are planning trips and from London to any Airport i.e London Heathrow Airport, London Gatwick Airport, London Stansted airport, London Luton Airport, London City Airport, London Southend Airport or any other planning for business trip Seaport from London i.e Southampton, Portsmouth, Dover, Tilbury and Harwich or planning intercity bookings i.e. London to Manchester, London to Birmingham etc or you want local pickup within London from address to address we are available 24/7 to assist you.</p>
             <a class="x-btn x-btn--red x-btn--lg a-btn" href="#" data-toast>Book Now</a>
@@ -588,22 +587,16 @@
         </div>
       </section>
 
-      <section class="x-sec" style="padding-top:0" aria-label="What They Say">
+      <section class="x-sec" style="padding-top:0" id="reviews" aria-label="What They Say">
         <div class="x-wrap">
           <div class="x-sechead">
             <div><h2 class="x-h2">What They Say</h2><p class="x-lead">Our customers trust Kurv London for punctuality, professionalism, and unmatched comfort.</p></div>
-            <div class="x-arrows" data-for="t-rail">
-              <button class="x-arrow" type="button" data-dir="-1" aria-label="Previous slide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
-              <button class="x-arrow" type="button" data-dir="1" aria-label="Next slide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
-            </div>
           </div>
-          <div class="x-svcrail" id="t-rail">
-            <article class="a-tcard"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 6C6.5 7 4.5 9.6 4.5 13v5h6v-6h-3c0-2 1-3.6 2.8-4.4L9.5 6Zm10 0c-3 1-5 3.6-5 7v5h6v-6h-3c0-2 1-3.6 2.8-4.4L19.5 6Z"/></svg><blockquote>"The most reliable chauffeur service I've ever used. Always punctual and professional. Perfect for my business trips to and from airports."</blockquote><div class="a-tcard__who"><span class="a-tcard__av" aria-hidden="true">JW</span><div><b>James Wilson</b><span>Business Executive</span></div></div></article>
-            <article class="a-tcard"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 6C6.5 7 4.5 9.6 4.5 13v5h6v-6h-3c0-2 1-3.6 2.8-4.4L9.5 6Zm10 0c-3 1-5 3.6-5 7v5h6v-6h-3c0-2 1-3.6 2.8-4.4L19.5 6Z"/></svg><blockquote>"Exceptional service! The vehicles are immaculate and the drivers are courteous. My go-to transportation for all London business meetings."</blockquote><div class="a-tcard__who"><span class="a-tcard__av" aria-hidden="true">ET</span><div><b>Emma Thompson</b><span>Corporate Manager</span></div></div></article>
-            <article class="a-tcard"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 6C6.5 7 4.5 9.6 4.5 13v5h6v-6h-3c0-2 1-3.6 2.8-4.4L9.5 6Zm10 0c-3 1-5 3.6-5 7v5h6v-6h-3c0-2 1-3.6 2.8-4.4L19.5 6Z"/></svg><blockquote>"I've been using this service for over 3 years and have never been disappointed. Their airport pickup service is outstanding."</blockquote><div class="a-tcard__who"><span class="a-tcard__av" aria-hidden="true">RJ</span><div><b>Robert Johnson</b><span>Finance Director</span></div></div></article>
-            <article class="a-tcard"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 6C6.5 7 4.5 9.6 4.5 13v5h6v-6h-3c0-2 1-3.6 2.8-4.4L9.5 6Zm10 0c-3 1-5 3.6-5 7v5h6v-6h-3c0-2 1-3.6 2.8-4.4L19.5 6Z"/></svg><blockquote>"The fleet options are perfect for all my client needs. From solo travelers to large groups, they always accommodate with professionalism."</blockquote><div class="a-tcard__who"><span class="a-tcard__av" aria-hidden="true">SC</span><div><b>Sophie Clark</b><span>Event Planner</span></div></div></article>
+          <div class="x-elfsight" id="elfsight-reviews">
+            <!-- Elfsight All-in-One Reviews | All Reviews -->
+            <script src="https://elfsightcdn.com/platform.js" async></script>
+            <div class="elfsight-app-44ac390c-22c5-45c2-b089-bbe64c9de49e" data-elfsight-app-lazy></div>
           </div>
-          <div class="x-svcbar" aria-hidden="true"><span id="t-bar"></span></div>
         </div>
       </section>
     </main>
@@ -674,33 +667,65 @@
             b.setAttribute("aria-expanded", open);
           });
         });
-        // testimonials rail: arrows, progress bar, mouse drag (touch scrolls natively)
-        var rail = document.getElementById("t-rail"), bar = document.getElementById("t-bar");
-        function step() { var c = rail.children[0]; return c.getBoundingClientRect().width + 16; }
-        function paint() {
-          var max = rail.scrollWidth - rail.clientWidth, p = max > 0 ? rail.scrollLeft / max : 1, vis = rail.clientWidth / rail.scrollWidth;
-          bar.style.transform = "scaleX(" + Math.min(1, vis + (1 - vis) * p) + ")";
-          var a = document.querySelectorAll('[data-for="t-rail"] .x-arrow');
-          a[0].disabled = rail.scrollLeft <= 2; a[1].disabled = rail.scrollLeft >= max - 2;
-        }
-        rail.addEventListener("scroll", paint, { passive: true });
-        window.addEventListener("resize", paint);
-        document.querySelectorAll('[data-for="t-rail"] .x-arrow').forEach(function (b) {
-          b.addEventListener("click", function () { rail.scrollBy({ left: step() * +b.dataset.dir, behavior: "smooth" }); });
-        });
-        paint();
-        var down = false, moved = false, sx = 0, sl = 0;
-        rail.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse" || e.button !== 0) return; down = true; moved = false; sx = e.clientX; sl = rail.scrollLeft; });
-        window.addEventListener("pointermove", function (e) {
-          if (!down) return;
-          var dx = e.clientX - sx;
-          if (!moved && Math.abs(dx) > 5) { moved = true; rail.classList.add("is-drag"); }
-          if (moved) { rail.scrollLeft = sl - dx; e.preventDefault(); }
-        });
-        window.addEventListener("pointerup", function () {
-          if (!down) return; down = false;
-          if (moved) { var left = rail.scrollLeft; rail.classList.remove("is-drag"); rail.scrollLeft = left; rail.scrollTo({ left: Math.round(left / step()) * step(), behavior: "smooth" }); }
-        });
+        // Elfsight reviews: the widget renders in a shadow root, so theme it from inside
+        (function () {
+          var css = [
+            ":host, .es-embed-root { --es-font: var(--x-body); }",
+            "* { font-family: var(--x-body) !important; }",
+            ".es-widget-title-container { display: none !important; }",
+            ".es-header-container, .es-tabs-container { background: var(--x-card) !important; border: 1px solid var(--x-line) !important; border-radius: var(--x-r2) !important; box-shadow: none !important; }",
+            ".es-header-container .es-tabs-container { border: 0 !important; border-bottom: 1px solid var(--x-line) !important; border-radius: 0 !important; background: transparent !important; }",
+            ".es-header-heading-text { font-family: var(--x-head) !important; font-weight: 600 !important; color: #fff !important; letter-spacing: -.01em; }",
+            ".es-rating-value { font-family: var(--x-head) !important; color: #fff !important; }",
+            ".es-header-rating-reviews-count, .es-review-info-date, .es-tab-rating { color: var(--x-mute) !important; }",
+            ".es-tab-title { color: var(--x-mute) !important; }",
+            ".es-tabs-slider-item-active .es-tab-title, .es-tabs-slider-item-active .es-tab-rating { color: #fff !important; }",
+            ".es-tabs-slider-item-active::after, .es-tabs-slider-item-active > *::after { background: var(--x-red) !important; }",
+            ".es-header-write-review-button { background: var(--x-red) !important; color: #fff !important; border-radius: 999px !important; font-weight: 500 !important; padding-left: 22px !important; padding-right: 22px !important; transition: background .2s; }",
+            ".es-header-write-review-button:hover { background: var(--x-red2) !important; }",
+            ".es-review-background-container, .es-review-container { background: var(--x-card) !important; border: 1px solid var(--x-line) !important; border-radius: var(--x-r) !important; box-shadow: none !important; transition: border-color .25s; }",
+            ".es-review-container .es-review-background-container { border: 0 !important; background: transparent !important; }",
+            ".es-review-container:hover { border-color: var(--x-line2) !important; }",
+            ".es-review-author-name, .es-review-author-block-author-name { color: #fff !important; font-weight: 600 !important; }",
+            ".es-review-content, .es-review-content-text-container, .es-text-shortener { color: #e6e6ea !important; font-size: 15px !important; line-height: 1.6 !important; }",
+            ".es-text-shortener-control { color: #fff !important; text-decoration: underline; text-underline-offset: 3px; }",
+            ".es-rating-stars-item-filled, .es-rating-item-filled { color: #f5b301 !important; fill: #f5b301 !important; }",
+            ".es-rating-stars-item-unfilled, .es-rating-item-unfilled { color: #3a3a40 !important; fill: #3a3a40 !important; }",
+            ".es-carousel-arrow-control { background: var(--x-card2) !important; border: 1px solid var(--x-line2) !important; color: #fff !important; box-shadow: none !important; }",
+            ".es-carousel-arrow-control:hover { background: #26262b !important; }",
+            ".es-carousel-arrow-control-icon, .es-carousel-arrow-control svg { color: #fff !important; fill: currentColor !important; }",
+            ".es-bullets-control-item { background: rgba(255,255,255,.2) !important; }",
+            ".es-bullets-control-item-active { background: var(--x-red) !important; }",
+            ".es-tabs-container { border-radius: var(--x-r2) var(--x-r2) 0 0 !important; border-bottom: 0 !important; }",
+            ".es-tabs-container + *, .es-header-container { border-top-left-radius: 0 !important; border-top-right-radius: 0 !important; border-bottom-left-radius: var(--x-r2) !important; border-bottom-right-radius: var(--x-r2) !important; }",
+            ".es-tabs-slider-navigation, .es-tabs-slider-arrow { background: transparent !important; color: #fff !important; box-shadow: none !important; }",
+            ".es-tabs-slider-arrow-left::before { background: linear-gradient(to left, rgba(20,20,22,0), var(--x-card) 50%) !important; }",
+            ".es-tabs-slider-arrow-right::before { background: linear-gradient(to right, rgba(20,20,22,0), var(--x-card) 50%) !important; }",
+            ".es-tabs-slider-arrow-icon, .es-tabs-slider-arrow svg { color: #fff !important; fill: currentColor !important; }",
+            ".es-layout-ticker::before { background: linear-gradient(to right, var(--x-bg), rgba(11,11,12,0)) !important; }",
+            ".es-layout-ticker::after { background: linear-gradient(to left, var(--x-bg), rgba(11,11,12,0)) !important; }",
+            ".es-avatar-background::before { background: var(--x-card2) !important; }"
+          ].join("\n");
+          var bannerCss = "\n:host, .es-main-container, .es-widget-background-container, .es-main-content, .es-layout-ticker { width: 100% !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; }\n.es-main-container * { --widget-width: 100%; }\n.es-main-container { padding: 0 24px !important; box-sizing: border-box !important; }\n@media (max-width: 700px) { .es-main-container { padding: 0 20px !important; } }";
+          function theme(box) {
+            var root = box.querySelector(".es-embed-root");
+            if (!root || !root.shadowRoot) return false;
+            if (!root.shadowRoot.getElementById("kurv-es")) {
+              var st = document.createElement("style");
+              st.id = "kurv-es";
+              st.textContent = css + (box.classList.contains("x-elfsight--banner") ? bannerCss : "");
+              root.shadowRoot.appendChild(st);
+            }
+            box.classList.add("is-ready");
+            return true;
+          }
+          // widgets load lazily as they near the viewport, so keep checking until each is themed
+          document.querySelectorAll(".x-elfsight").forEach(function (box) {
+            if (theme(box)) return;
+            var iv = setInterval(function () { if (theme(box)) clearInterval(iv); }, 300);
+          });
+        })();
+
       })();
     </script>
   </body>
