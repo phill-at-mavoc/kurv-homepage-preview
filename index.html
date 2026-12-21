@@ -269,8 +269,20 @@
       @media (max-width: 680px) { .x-bgrid, .x-accts { grid-template-columns: 1fr; } .x-acct { padding: 24px; } }
 
       /* fleet */
-      .x-vtabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; background: #111113; border: 1px solid var(--x-line); border-radius: 22px; margin-bottom: 20px; }
-      .x-vtabs button { flex: none; min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: none; color: var(--x-mute); font: 500 14px/1 var(--x-body); cursor: pointer; white-space: nowrap; transition: background .25s var(--x-ease), color .25s var(--x-ease); }
+      .x-fleet { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 20px; align-items: stretch; }
+      .x-vtabs { display: flex; flex-direction: column; gap: 2px; padding: 8px; background: #111113; border: 1px solid var(--x-line); border-radius: 24px; }
+      .x-vtabs button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 0 16px; border: 0; border-radius: 14px; background: none; color: var(--x-mute); font: 500 15px/1 var(--x-body); text-align: left; cursor: pointer; white-space: nowrap; transition: background .25s var(--x-ease), color .25s var(--x-ease); }
+      .x-vtabs button::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); opacity: 0; transition: opacity .2s; }
+      .x-vtabs button[aria-selected="true"]::after { opacity: 1; }
+      .x-fleet .x-vpanel { grid-template-columns: 1fr; gap: 8px; padding: 40px 44px 44px; }
+      .x-fleet .x-vstage { order: -1; min-height: 290px; padding-bottom: 34px; }
+      .x-fleet .x-vstage img { max-width: 640px; max-height: 260px; }
+      .x-fleet .x-vinfo { display: grid; grid-template-columns: 1fr auto; column-gap: 32px; align-items: end; }
+      .x-fleet .x-vinfo h3, .x-fleet .x-videal { grid-column: 1 / -1; }
+      .x-fleet .x-vspecs { margin-top: 22px; }
+      .x-fleet .x-vbtns { margin-top: 0; }
+      @media (max-width: 1023px) { .x-fleet .x-vinfo { grid-template-columns: 1fr; } .x-fleet .x-vbtns { margin-top: 24px; } }
+      @media (max-width: 700px) { .x-fleet { grid-template-columns: 1fr; gap: 0; } .x-fleet .x-vpanel { padding: 24px; } .x-fleet .x-vstage { min-height: 200px; } .x-fleet .x-vstage img { max-height: 190px; } }
       .x-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
       .x-vselect { display: none; position: relative; margin-bottom: 16px; }
       .x-vselect select { width: 100%; min-height: 52px; padding: 0 48px 0 18px; appearance: none; -webkit-appearance: none; background: #111113; color: #fff; border: 1px solid var(--x-line2); border-radius: 14px; font: 600 16px/1 var(--x-body); }
@@ -284,18 +296,26 @@
       .x-vtabs button[aria-selected="true"] { background: #fff; color: #0b0b0c; }
       .x-trust { list-style: none; margin: 0 auto 28px; padding: 0 20px; max-width: var(--x-max); display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; color: #d6d6db; font-size: 14px; }
       .x-trust li::before { content: "✓"; color: var(--x-red2); margin-right: 8px; font-weight: 700; }
-      .x-routes { border: 1px solid var(--x-line); border-radius: var(--x-r2); background: linear-gradient(160deg, #18181b, #0e0e10); overflow: hidden; }
-      .x-route { display: grid; grid-template-columns: 1.6fr 1fr 1fr auto; gap: 16px; align-items: center; padding: 18px 28px; border-top: 1px solid var(--x-line); }
-      .x-route:first-child { border-top: 0; }
-      .x-route--head { padding-top: 16px; padding-bottom: 16px; color: var(--x-mute); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; background: #111113; }
-      .x-route__name { font: 600 17px/1.3 var(--x-head); }
-      .x-route__name small { display: block; margin-top: 4px; font: 400 13px/1.3 var(--x-body); color: var(--x-mute); }
-      .x-route__p { font: 600 22px/1 var(--x-head); letter-spacing: -.02em; }
-      .x-route__p i { display: none; font-style: normal; font: 400 12px/1 var(--x-body); color: var(--x-mute); margin-right: 6px; text-transform: uppercase; letter-spacing: .08em; }
-      .x-route .x-btn { min-height: 40px; padding: 0 16px; font-size: 14px; }
+      .x-rtabs { display: inline-flex; gap: 4px; padding: 4px; margin: 28px 0 20px; background: #111113; border: 1px solid var(--x-line); border-radius: 999px; }
+      .x-rtabs button { min-height: 42px; padding: 0 18px; border: 0; border-radius: 999px; background: none; color: var(--x-mute); font: 500 14px/1 var(--x-body); cursor: pointer; }
+      .x-rtabs button[aria-selected="true"] { background: #fff; color: #0b0b0c; }
+      .x-rgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+      .x-rcard { border: 1px solid var(--x-line); border-radius: var(--x-r2); background: linear-gradient(160deg, #18181b, #0e0e10); padding: 22px 24px; transition: border-color .25s; }
+      .x-rcard:hover { border-color: var(--x-line2); }
+      .x-rcard__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 16px; border-bottom: 1px solid var(--x-line); font: 600 14px/1.3 var(--x-head); color: #e4e4e7; }
+      .x-rcard__top span { white-space: nowrap; }
+      .x-rcard__top i { flex: none; color: var(--x-red2); }
+      .x-rcard__top svg, .x-rcard__go svg { width: 16px; height: 16px; display: block; }
+      .x-rcard__bot { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding-top: 16px; }
+      .x-rcard__lbl { font-size: 12px; color: var(--x-mute); text-transform: uppercase; letter-spacing: .08em; }
+      .x-rcard__p { margin-top: 6px; font: 700 32px/1 var(--x-head); letter-spacing: -.02em; }
+      .x-rcard__go { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: #d6d6db; text-decoration: none; white-space: nowrap; }
+      .x-rcard__go:hover { color: #fff; }
       .x-flag { display: inline-block; margin-left: 8px; padding: 3px 8px; border-radius: 999px; background: rgba(200,16,46,.18); color: #ff8a9b; font: 600 11px/1.2 var(--x-body); text-transform: uppercase; letter-spacing: .06em; vertical-align: middle; }
-      .x-routes__note { margin-top: 14px; font-size: 14px; color: var(--x-mute); }
-      @media (max-width: 700px) { .x-route { grid-template-columns: 1fr 1fr auto; gap: 10px 16px; padding: 18px 20px; } .x-route--head { display: none; } .x-route__name { grid-column: 1 / -1; } .x-route__p i { display: inline; } .x-route__p { font-size: 19px; } }
+      .x-rcard .x-flag { margin-left: 6px; font-size: 10px; }
+      .x-routes__note { margin-top: 16px; font-size: 14px; color: var(--x-mute); }
+      @media (max-width: 1023px) { .x-rgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 600px) { .x-rgrid { grid-template-columns: 1fr; } .x-rtabs { display: flex; } .x-rtabs button { flex: 1; padding: 0 10px; font-size: 13px; } }
       .x-incl { margin-top: 24px; padding: 24px 28px; border: 1px solid var(--x-line); border-radius: var(--x-r2); background: #111113; }
       .x-incl h3 { font-size: 18px; }
       .x-incl .x-ticks { margin: 14px 0 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -506,17 +526,22 @@
 
       <section class="x-sec" id="routes" style="padding-top:0">
         <div class="x-wrap">
-          <div class="x-why-head"><h2 class="x-h2">Popular Routes, Clear Prices</h2><p class="x-lead">Fixed airport fares with no surprises. ULEZ, road charges and drop-off fees are already included.</p></div>
-          <div class="x-routes">
-            <div class="x-route x-route--head"><div>Airport</div><div>Saloon</div><div>MPV</div><div></div></div>
-            <div class="x-route"><div class="x-route__name">Heathrow Airport (LHR)<span class="x-flag">Fare to confirm</span></div><div class="x-route__p"><i>Saloon</i>£65</div><div class="x-route__p"><i>MPV</i>£100</div><a class="x-btn x-btn--red" href="#book">Book</a></div>
-            <div class="x-route"><div class="x-route__name">London City Airport (LCY)</div><div class="x-route__p"><i>Saloon</i>£65</div><div class="x-route__p"><i>MPV</i>£100</div><a class="x-btn x-btn--red" href="#book">Book</a></div>
-            <div class="x-route"><div class="x-route__name">Gatwick Airport (LGW)</div><div class="x-route__p"><i>Saloon</i>£85</div><div class="x-route__p"><i>MPV</i>£140</div><a class="x-btn x-btn--red" href="#book">Book</a></div>
-            <div class="x-route"><div class="x-route__name">Stansted Airport (STN)</div><div class="x-route__p"><i>Saloon</i>£85</div><div class="x-route__p"><i>MPV</i>£140</div><a class="x-btn x-btn--red" href="#book">Book</a></div>
-            <div class="x-route"><div class="x-route__name">Luton Airport (LTN)</div><div class="x-route__p"><i>Saloon</i>£85</div><div class="x-route__p"><i>MPV</i>£140</div><a class="x-btn x-btn--red" href="#book">Book</a></div>
-            <div class="x-route"><div class="x-route__name">Southend Airport (SEN)</div><div class="x-route__p"><i>Saloon</i>£85</div><div class="x-route__p"><i>MPV</i>£140</div><a class="x-btn x-btn--red" href="#book">Book</a></div>
+          <p class="x-eyebrow"><b>Fixed Fares</b></p>
+          <h2 class="x-h2" style="margin-top:10px">Popular Routes, Clear Prices</h2>
+          <p class="x-lead">The fare you see is the fare you pay. ULEZ, road charges and drop-off fees are already included.</p>
+          <div class="x-rtabs" role="tablist" aria-label="Vehicle">
+            <button type="button" role="tab" aria-selected="true" data-veh-tab="saloon">Saloon · up to 2 cases</button>
+            <button type="button" role="tab" aria-selected="false" data-veh-tab="mpv">MPV · up to 4 cases</button>
           </div>
-          <p class="x-routes__note">Saloon takes 2 large cases, MPV takes 4. Your exact fare is fixed when you book.</p>
+          <div class="x-rgrid">
+            <article class="x-rcard"><div class="x-rcard__top"><span>London</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span>Heathrow (LHR)</span></div><div class="x-rcard__bot"><div><p class="x-rcard__lbl"><span data-veh="saloon">Saloon</span><span data-veh="mpv" hidden>MPV</span> fixed fare</p><p class="x-rcard__p"><span data-veh="saloon">£65</span><span data-veh="mpv" hidden>£100</span><span class="x-flag">To confirm</span></p></div><a class="x-rcard__go" href="#book">Book this route <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+            <article class="x-rcard"><div class="x-rcard__top"><span>London</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span>London City (LCY)</span></div><div class="x-rcard__bot"><div><p class="x-rcard__lbl"><span data-veh="saloon">Saloon</span><span data-veh="mpv" hidden>MPV</span> fixed fare</p><p class="x-rcard__p"><span data-veh="saloon">£65</span><span data-veh="mpv" hidden>£100</span></p></div><a class="x-rcard__go" href="#book">Book this route <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+            <article class="x-rcard"><div class="x-rcard__top"><span>London</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span>Gatwick (LGW)</span></div><div class="x-rcard__bot"><div><p class="x-rcard__lbl"><span data-veh="saloon">Saloon</span><span data-veh="mpv" hidden>MPV</span> fixed fare</p><p class="x-rcard__p"><span data-veh="saloon">£85</span><span data-veh="mpv" hidden>£140</span></p></div><a class="x-rcard__go" href="#book">Book this route <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+            <article class="x-rcard"><div class="x-rcard__top"><span>London</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span>Stansted (STN)</span></div><div class="x-rcard__bot"><div><p class="x-rcard__lbl"><span data-veh="saloon">Saloon</span><span data-veh="mpv" hidden>MPV</span> fixed fare</p><p class="x-rcard__p"><span data-veh="saloon">£85</span><span data-veh="mpv" hidden>£140</span></p></div><a class="x-rcard__go" href="#book">Book this route <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+            <article class="x-rcard"><div class="x-rcard__top"><span>London</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span>Luton (LTN)</span></div><div class="x-rcard__bot"><div><p class="x-rcard__lbl"><span data-veh="saloon">Saloon</span><span data-veh="mpv" hidden>MPV</span> fixed fare</p><p class="x-rcard__p"><span data-veh="saloon">£85</span><span data-veh="mpv" hidden>£140</span></p></div><a class="x-rcard__go" href="#book">Book this route <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+            <article class="x-rcard"><div class="x-rcard__top"><span>London</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span>Southend (SEN)</span></div><div class="x-rcard__bot"><div><p class="x-rcard__lbl"><span data-veh="saloon">Saloon</span><span data-veh="mpv" hidden>MPV</span> fixed fare</p><p class="x-rcard__p"><span data-veh="saloon">£85</span><span data-veh="mpv" hidden>£140</span></p></div><a class="x-rcard__go" href="#book">Book this route <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+          </div>
+          <p class="x-routes__note">Fares are for one-way transfers between central London and the airport. Your exact fare is fixed when you book.</p>
         </div>
       </section>
 
@@ -567,7 +592,8 @@
           <div class="x-sechead">
             <div><h2 class="x-h2">Fleet Highlights</h2><p class="x-eyebrow" style="margin-top:12px"><b>Travel in comfort and style</b></p><p class="x-lead">Choose the perfect vehicle for your journey. Our fleet offers a balance of elegance, comfort, and practicality for every occasion.</p></div>
           </div>
-          <div class="x-vtabs" role="tablist" aria-label="Vehicle type" id="vtabs">
+          <div class="x-fleet">
+          <div class="x-vtabs" role="tablist" aria-label="Vehicle type" id="vtabs" aria-orientation="vertical">
             <button type="button" role="tab" id="vt-saloon" aria-controls="vp-saloon" aria-selected="true">Saloon Cars</button>
             <button type="button" role="tab" id="vt-estate" aria-controls="vp-estate" aria-selected="false" tabindex="-1">Estate Cars</button>
             <button type="button" role="tab" id="vt-mpv5" aria-controls="vp-mpv5" aria-selected="false" tabindex="-1">MPV5</button>
@@ -743,6 +769,7 @@
               </div>
               <div class="x-vstage"><img src="fleet-minibus16-hd.png" alt="16-seater minibus" width="1120" height="423" loading="lazy" /></div>
             </div>
+          </div>
           </div>
         </div>
       </section>
@@ -952,6 +979,14 @@
           k.setAttribute("aria-hidden", "true");
           track.appendChild(k);
         });
+        // route fares: saloon / MPV toggle
+        document.querySelectorAll("[data-veh-tab]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var v = b.dataset.vehTab;
+            document.querySelectorAll("[data-veh-tab]").forEach(function (o) { o.setAttribute("aria-selected", o === b); });
+            document.querySelectorAll("#routes [data-veh]").forEach(function (el) { el.hidden = el.dataset.veh !== v; });
+          });
+        });
         // vehicle selector
         var vtabs = Array.prototype.slice.call(document.querySelectorAll("#vtabs [role=tab]"));
         function selectVehicle(tab, focus) {
@@ -978,8 +1013,8 @@
           t.addEventListener("click", function () { selectVehicle(t, false); });
           t.addEventListener("keydown", function (e) {
             var n = null;
-            if (e.key === "ArrowRight") n = vtabs[(i + 1) % vtabs.length];
-            else if (e.key === "ArrowLeft") n = vtabs[(i - 1 + vtabs.length) % vtabs.length];
+            if (e.key === "ArrowRight" || e.key === "ArrowDown") n = vtabs[(i + 1) % vtabs.length];
+            else if (e.key === "ArrowLeft" || e.key === "ArrowUp") n = vtabs[(i - 1 + vtabs.length) % vtabs.length];
             else if (e.key === "Home") n = vtabs[0];
             else if (e.key === "End") n = vtabs[vtabs.length - 1];
             if (n) { e.preventDefault(); selectVehicle(n, true); }
