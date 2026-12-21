@@ -114,6 +114,9 @@
       .x-toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 24px); background: #fff; color: #0b0b0c; padding: 12px 20px; border-radius: 999px; font: 600 14px var(--x-head); box-shadow: 0 16px 40px rgba(0,0,0,.4); opacity: 0; pointer-events: none; transition: all .3s var(--x-ease); z-index: 100; }
       .x-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 
+      /* Elfsight reviews */
+      .x-elfsight { min-height: 420px; opacity: 0; transition: opacity .4s; }
+      .x-elfsight.is-ready { opacity: 1; min-height: 0; }
       /* reviews marquee */
       .x-reviews { padding: 24px 0 8px; }
       .x-reviews__label { text-align: center; font-size: 12px; color: var(--x-mute); margin-bottom: 16px; }
@@ -508,20 +511,9 @@
       </section>
 
       <section class="x-reviews" aria-label="Customer reviews">
-        <p class="x-reviews__label">Sample reviews – replace with live Trustpilot/Google widget</p>
         <ul class="x-trust" aria-label="Why book with us">
           <li>Fixed fares</li><li>Flight tracking</li><li>ULEZ &amp; road charges included</li><li>Free child seats in MPVs</li><li>24/7 bookings</li>
         </ul>
-        <div class="x-marquee">
-          <div class="x-track" id="track">
-            <article class="x-review"><div class="x-review__top"><span class="x-badge">Trustpilot</span><span class="x-stars" aria-label="5 stars">★★★★★</span></div><q>Driver was waiting at arrivals with my name board. Smooth ride home after a long flight.</q><p class="x-review__who"><b>Sarah</b> · Heathrow · March</p><p class="x-review__tag">Sample review</p></article>
-            <article class="x-review"><div class="x-review__top"><span class="x-badge x-badge--g">Google</span><span class="x-stars" aria-label="5 stars">★★★★★</span></div><q>Flight was 40 minutes late and no extra charge. Exactly the price I was quoted.</q><p class="x-review__who"><b>James</b> · Gatwick · February</p><p class="x-review__tag">Sample review</p></article>
-            <article class="x-review"><div class="x-review__top"><span class="x-badge">Trustpilot</span><span class="x-stars" aria-label="5 stars">★★★★★</span></div><q>Booked the MPV for a family of five with luggage. Spotless car, friendly driver.</q><p class="x-review__who"><b>Priya</b> · Stansted · January</p><p class="x-review__tag">Sample review</p></article>
-            <article class="x-review"><div class="x-review__top"><span class="x-badge x-badge--g">Google</span><span class="x-stars" aria-label="5 stars">★★★★★</span></div><q>4am pickup, on time to the minute. My go-to for early flights now.</q><p class="x-review__who"><b>Tom</b> · Luton · April</p><p class="x-review__tag">Sample review</p></article>
-            <article class="x-review"><div class="x-review__top"><span class="x-badge">Trustpilot</span><span class="x-stars" aria-label="5 stars">★★★★★</span></div><q>Use the business account for the whole team. Monthly invoice makes life easy.</q><p class="x-review__who"><b>Elena</b> · London City · March</p><p class="x-review__tag">Sample review</p></article>
-            <article class="x-review"><div class="x-review__top"><span class="x-badge x-badge--g">Google</span><span class="x-stars" aria-label="5 stars">★★★★★</span></div><q>Quick WhatsApp reply, booked in minutes. Car was clean and the driver helped with bags.</q><p class="x-review__who"><b>Mark</b> · Southend · May</p><p class="x-review__tag">Sample review</p></article>
-          </div>
-        </div>
       </section>
 
       <section class="x-sec" id="services">
@@ -879,17 +871,16 @@
         </div>
       </section>
 
-      <section class="x-sec" style="padding-top:0" aria-label="What They Say">
+      <section class="x-sec" style="padding-top:0" id="reviews" aria-label="What They Say">
         <div class="x-wrap">
           <div class="x-sechead">
             <div><h2 class="x-h2">What They Say</h2><p class="x-lead">Our customers trust Kurv London for punctuality, professionalism, and unmatched comfort.</p></div>
-            <div class="x-arrows" data-for="review-rail">
-              <button class="x-arrow" type="button" data-dir="-1" aria-label="Previous"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
-              <button class="x-arrow" type="button" data-dir="1" aria-label="Next"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
-            </div>
           </div>
-          <p class="x-reviews__label" style="text-align:left">Sample reviews – replace with live Trustpilot/Google widget</p>
-          <div class="x-rail x-rail--reviews" id="review-rail" data-autoplay></div>
+          <div class="x-elfsight" id="elfsight-reviews">
+            <!-- Elfsight All-in-One Reviews | All Reviews -->
+            <script src="https://elfsightcdn.com/platform.js" async></script>
+            <div class="elfsight-app-44ac390c-22c5-45c2-b089-bbe64c9de49e" data-elfsight-app-lazy></div>
+          </div>
         </div>
       </section>
 
@@ -994,15 +985,59 @@
             document.querySelectorAll("[data-hide-hourly]").forEach(function (el) { el.classList.toggle("x-hide", m === "hourly"); });
           });
         });
-        // marquee: duplicate the cards once for a seamless loop
-        var track = document.getElementById("track");
-        var reviewRail = document.getElementById("review-rail");
-        Array.prototype.slice.call(track.children).forEach(function (c) { reviewRail.appendChild(c.cloneNode(true)); });
-        Array.prototype.slice.call(track.children).forEach(function (c) {
-          var k = c.cloneNode(true);
-          k.setAttribute("aria-hidden", "true");
-          track.appendChild(k);
-        });
+        // Elfsight reviews: the widget renders in a shadow root, so theme it from inside
+        (function () {
+          var box = document.getElementById("elfsight-reviews");
+          var css = [
+            ":host, .es-embed-root { --es-font: var(--x-body); }",
+            "* { font-family: var(--x-body) !important; }",
+            ".es-widget-title-container { display: none !important; }",
+            ".es-header-container, .es-tabs-container { background: var(--x-card) !important; border: 1px solid var(--x-line) !important; border-radius: var(--x-r2) !important; box-shadow: none !important; }",
+            ".es-header-container .es-tabs-container { border: 0 !important; border-bottom: 1px solid var(--x-line) !important; border-radius: 0 !important; background: transparent !important; }",
+            ".es-header-heading-text { font-family: var(--x-head) !important; font-weight: 600 !important; color: #fff !important; letter-spacing: -.01em; }",
+            ".es-rating-value { font-family: var(--x-head) !important; color: #fff !important; }",
+            ".es-header-rating-reviews-count, .es-review-info-date, .es-tab-rating { color: var(--x-mute) !important; }",
+            ".es-tab-title { color: var(--x-mute) !important; }",
+            ".es-tabs-slider-item-active .es-tab-title, .es-tabs-slider-item-active .es-tab-rating { color: #fff !important; }",
+            ".es-tabs-slider-item-active::after, .es-tabs-slider-item-active > *::after { background: var(--x-red) !important; }",
+            ".es-header-write-review-button { background: var(--x-red) !important; color: #fff !important; border-radius: 999px !important; font-weight: 500 !important; padding-left: 22px !important; padding-right: 22px !important; transition: background .2s; }",
+            ".es-header-write-review-button:hover { background: var(--x-red2) !important; }",
+            ".es-review-background-container, .es-review-container { background: var(--x-card) !important; border: 1px solid var(--x-line) !important; border-radius: var(--x-r) !important; box-shadow: none !important; transition: border-color .25s; }",
+            ".es-review-container .es-review-background-container { border: 0 !important; background: transparent !important; }",
+            ".es-review-container:hover { border-color: var(--x-line2) !important; }",
+            ".es-review-author-name, .es-review-author-block-author-name { color: #fff !important; font-weight: 600 !important; }",
+            ".es-review-content, .es-review-content-text-container, .es-text-shortener { color: #e6e6ea !important; font-size: 15px !important; line-height: 1.6 !important; }",
+            ".es-text-shortener-control { color: #fff !important; text-decoration: underline; text-underline-offset: 3px; }",
+            ".es-rating-stars-item-filled, .es-rating-item-filled { color: #f5b301 !important; fill: #f5b301 !important; }",
+            ".es-rating-stars-item-unfilled, .es-rating-item-unfilled { color: #3a3a40 !important; fill: #3a3a40 !important; }",
+            ".es-carousel-arrow-control { background: var(--x-card2) !important; border: 1px solid var(--x-line2) !important; color: #fff !important; box-shadow: none !important; }",
+            ".es-carousel-arrow-control:hover { background: #26262b !important; }",
+            ".es-carousel-arrow-control-icon, .es-carousel-arrow-control svg { color: #fff !important; fill: currentColor !important; }",
+            ".es-bullets-control-item { background: rgba(255,255,255,.2) !important; }",
+            ".es-bullets-control-item-active { background: var(--x-red) !important; }",
+            ".es-tabs-container { border-radius: var(--x-r2) var(--x-r2) 0 0 !important; border-bottom: 0 !important; }",
+            ".es-tabs-container + *, .es-header-container { border-top-left-radius: 0 !important; border-top-right-radius: 0 !important; border-bottom-left-radius: var(--x-r2) !important; border-bottom-right-radius: var(--x-r2) !important; }",
+            ".es-tabs-slider-navigation, .es-tabs-slider-arrow { background: transparent !important; color: #fff !important; box-shadow: none !important; }",
+            ".es-tabs-slider-arrow-left::before { background: linear-gradient(to left, rgba(20,20,22,0), var(--x-card) 50%) !important; }",
+            ".es-tabs-slider-arrow-right::before { background: linear-gradient(to right, rgba(20,20,22,0), var(--x-card) 50%) !important; }",
+            ".es-tabs-slider-arrow-icon, .es-tabs-slider-arrow svg { color: #fff !important; fill: currentColor !important; }"
+          ].join("\n");
+          function theme() {
+            var root = box.querySelector(".es-embed-root");
+            if (!root || !root.shadowRoot) return false;
+            if (!root.shadowRoot.getElementById("kurv-es")) {
+              var st = document.createElement("style");
+              st.id = "kurv-es";
+              st.textContent = css;
+              root.shadowRoot.appendChild(st);
+            }
+            box.classList.add("is-ready");
+            return true;
+          }
+          if (!theme()) {
+            var tries = 0, iv = setInterval(function () { if (theme() || ++tries > 120) clearInterval(iv); }, 250);
+          }
+        })();
         // route fares: saloon / MPV toggle
         document.querySelectorAll("[data-veh-tab]").forEach(function (b) {
           b.addEventListener("click", function () {
