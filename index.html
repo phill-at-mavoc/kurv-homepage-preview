@@ -79,7 +79,7 @@
         .x-mnav a { display: block; padding: 12px 0; border-bottom: 1px solid var(--x-line); color: #d6d6db; }
         .x-mnav a.x-sub { padding-left: 16px; color: var(--x-mute); font-size: 15px; }
       }
-      @media (max-width: 480px) { .x-hactions .x-chat { width: 44px; padding: 0; } .x-logo img { height: 22px; } }
+      @media (max-width: 480px) { .x-hactions .x-chat { width: 44px; padding: 0; } .x-logo img { height: 27px; } }
 
       /* hero */
       .x-hero { position: relative; padding: 112px 0 96px; overflow: hidden; background: radial-gradient(900px 600px at 78% 45%, rgba(200,16,46,.06), transparent 70%), radial-gradient(1200px 700px at 30% 0%, #18181b 0%, #0d0d0f 55%, #050506 100%); border-bottom: 1px solid var(--x-line); }
@@ -102,6 +102,7 @@
       .x-field label { font-size: 12px; font-weight: 600; color: var(--x-mute); letter-spacing: .02em; }
       .x-field label em { font-style: normal; font-weight: 400; }
       .x-field input, .x-field select { min-height: 48px; width: 100%; padding: 0 14px; background: #0e0e10; border: 1px solid var(--x-line2); border-radius: 12px; color: #fff; font: 400 15px var(--x-body); color-scheme: dark; transition: border-color .2s; }
+      .x-field select { appearance: none; -webkit-appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 18px; }
       .x-field input::placeholder { color: #6e6e75; }
       .x-field input:focus, .x-field select:focus { outline: none; border-color: rgba(255,255,255,.4); }
       .x-book .x-btn { width: 100%; margin-top: 16px; }
@@ -234,6 +235,7 @@
       .x-card__more { margin-top: auto; padding-top: 20px; display: inline-flex; align-items: center; gap: 6px; font: 500 14px/1 var(--x-body); color: #fff; }
       .x-card__more svg { width: 16px; height: 16px; color: var(--x-red2); transition: transform .25s var(--x-ease); }
       .x-card:hover .x-card__more svg, .x-card:focus-visible .x-card__more svg { transform: translateX(4px); }
+      @media (max-width: 700px) { .x-sechead--svc .x-arrows { display: none; } .x-qa__intro .x-btn { display: none; } .x-qa__intro .x-h2 { margin-bottom: 8px; } .x-sec { padding: 56px 0; } #fleet { padding-bottom: 0; } #faq { padding-bottom: 24px; } .x-foot { margin-top: 0; } }
       .x-svcbar { height: 2px; margin-top: 28px; background: rgba(255,255,255,.1); border-radius: 2px; overflow: hidden; }
       .x-svcbar span { display: block; height: 100%; width: 100%; background: var(--x-red); transform-origin: left; transform: scaleX(0); transition: transform .15s linear; }
       @media (max-width: 1023px) { .x-card { flex-basis: calc((100% - 32px) / 2.2); } }
@@ -282,16 +284,26 @@
       .x-fleet .x-vspecs { margin-top: 22px; }
       .x-fleet .x-vbtns { margin-top: 0; }
       @media (max-width: 1023px) { .x-fleet .x-vinfo { grid-template-columns: 1fr; } .x-fleet .x-vbtns { margin-top: 24px; } }
+      .x-fleetbar { display: none; }
+      @media (max-width: 700px) {
+        .x-fleet .x-vtabs, .x-fleet .x-vnav { display: none; }
+        .x-fleet .x-vcard { display: flex; gap: 16px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; background: none; border: 0; border-radius: 0; overscroll-behavior-x: contain; }
+        .x-fleet .x-vcard::-webkit-scrollbar { display: none; }
+        .x-fleet .x-vpanel { grid-area: auto; flex: 0 0 86%; visibility: visible; opacity: 1; scroll-snap-align: start; border: 1px solid var(--x-line); border-radius: 24px; background: radial-gradient(500px 260px at 70% 30%, rgba(255,255,255,.05), transparent 70%), linear-gradient(160deg, #18181b, #0e0e10); transition: none; }
+        .x-fleet .x-vinfo, .x-fleet .x-vstage img { transform: none; opacity: 1; }
+        .x-fleetbar { display: block; }
+        .x-fleet .x-vpanel .x-vstage { min-height: 150px; padding-bottom: 20px; }
+        .x-fleet .x-vpanel .x-vstage img { max-height: 140px; }
+        .x-fleet .x-vspecs span { font-size: 10px; letter-spacing: .06em; }
+        .x-fleet .x-vbtns { flex-direction: column; align-items: stretch; gap: 4px; }
+        .x-fleet .x-vbtns .x-btn { justify-content: center; }
+      }
       @media (max-width: 700px) { .x-fleet { grid-template-columns: 1fr; gap: 0; } .x-fleet .x-vpanel { padding: 24px; } .x-fleet .x-vstage { min-height: 200px; } .x-fleet .x-vstage img { max-height: 190px; } }
       .x-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-      .x-vselect { display: none; position: relative; margin-bottom: 16px; }
-      .x-vselect select { width: 100%; min-height: 52px; padding: 0 48px 0 18px; appearance: none; -webkit-appearance: none; background: #111113; color: #fff; border: 1px solid var(--x-line2); border-radius: 14px; font: 600 16px/1 var(--x-body); }
-      .x-vselect::after { content: ""; position: absolute; right: 20px; top: 50%; width: 9px; height: 9px; border-right: 2px solid #fff; border-bottom: 2px solid #fff; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
       .x-vnav { position: absolute; top: 20px; right: 20px; z-index: 3; display: flex; align-items: center; gap: 10px; color: var(--x-mute); font: 500 13px/1 var(--x-body); }
       .x-vnav button { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--x-line2); background: rgba(17,17,19,.8); color: #fff; cursor: pointer; }
       .x-vnav button:hover { border-color: #fff; }
       .x-vnav svg { width: 18px; height: 18px; }
-      @media (max-width: 700px) { .x-vtabs { display: none; } .x-vselect { display: block; } .x-vnav { top: 14px; right: 14px; } }
       .x-vtabs button:hover { color: #fff; }
       .x-vtabs button[aria-selected="true"] { background: #fff; color: #0b0b0c; }
       .x-trust { list-style: none; margin: 0 auto 28px; padding: 0 20px; max-width: var(--x-max); display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; color: #d6d6db; font-size: 14px; }
@@ -395,6 +407,19 @@
       .x-social a { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--x-line); display: inline-flex; align-items: center; justify-content: center; color: #d6d6db; transition: all .25s; }
       .x-social a:hover { border-color: var(--x-line2); background: rgba(255,255,255,.05); }
       .x-social svg { width: 18px; height: 18px; }
+      .x-ftog { all: unset; display: flex; width: 100%; align-items: center; justify-content: space-between; cursor: default; }
+      @media (max-width: 700px) {
+        .x-fcol { grid-column: span 2; border-top: 1px solid var(--x-line); }
+        .x-fcol + .x-fcol { margin-top: -32px; }
+        .x-fcol--last { border-bottom: 1px solid var(--x-line); }
+        .x-fcol h3 { margin: 0; }
+        .x-ftog { min-height: 56px; cursor: pointer; font: 600 14px/1 var(--x-body); color: #fff; letter-spacing: .1em; }
+        .x-ftog::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--x-mute); border-bottom: 2px solid var(--x-mute); transform: rotate(45deg); transition: transform .25s; margin-right: 4px; }
+        .x-ftog[aria-expanded="true"]::after { transform: rotate(-135deg); }
+        .x-fcol ul { display: none; padding-bottom: 12px; }
+        .x-fcol.is-open ul { display: grid; }
+        .x-fcol li a { white-space: nowrap; }
+      }
       .x-foot__bar { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--x-line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: #7a7a82; }
       @media (max-width: 1000px) { .x-foot__grid { grid-template-columns: 1fr 1fr; } .x-foot__brand, .x-foot__contact { grid-column: span 2; } }
       @media (max-width: 560px) { .x-foot__grid { grid-template-columns: 1fr 1fr; } .x-foot__brand, .x-foot__contact { grid-column: span 2; } }
@@ -534,7 +559,7 @@
             <button type="button" role="tab" aria-selected="false" data-veh-tab="mpv">MPV · up to 4 cases</button>
           </div>
           <div class="x-rgrid">
-            <article class="x-rcard"><div class="x-rcard__top"><span>London</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span>Heathrow (LHR)</span></div><div class="x-rcard__bot"><div><p class="x-rcard__lbl"><span data-veh="saloon">Saloon</span><span data-veh="mpv" hidden>MPV</span> fixed fare</p><p class="x-rcard__p"><span data-veh="saloon">£65</span><span data-veh="mpv" hidden>£100</span><span class="x-flag">To confirm</span></p></div><a class="x-rcard__go" href="#book">Book this route <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+            <article class="x-rcard"><div class="x-rcard__top"><span>London</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span>Heathrow (LHR)</span></div><div class="x-rcard__bot"><div><p class="x-rcard__lbl"><span data-veh="saloon">Saloon</span><span data-veh="mpv" hidden>MPV</span> fixed fare</p><p class="x-rcard__p"><span data-veh="saloon">£65</span><span data-veh="mpv" hidden>£100</span></p></div><a class="x-rcard__go" href="#book">Book this route <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
             <article class="x-rcard"><div class="x-rcard__top"><span>London</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span>London City (LCY)</span></div><div class="x-rcard__bot"><div><p class="x-rcard__lbl"><span data-veh="saloon">Saloon</span><span data-veh="mpv" hidden>MPV</span> fixed fare</p><p class="x-rcard__p"><span data-veh="saloon">£65</span><span data-veh="mpv" hidden>£100</span></p></div><a class="x-rcard__go" href="#book">Book this route <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
             <article class="x-rcard"><div class="x-rcard__top"><span>London</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span>Gatwick (LGW)</span></div><div class="x-rcard__bot"><div><p class="x-rcard__lbl"><span data-veh="saloon">Saloon</span><span data-veh="mpv" hidden>MPV</span> fixed fare</p><p class="x-rcard__p"><span data-veh="saloon">£85</span><span data-veh="mpv" hidden>£140</span></p></div><a class="x-rcard__go" href="#book">Book this route <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
             <article class="x-rcard"><div class="x-rcard__top"><span>London</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span>Stansted (STN)</span></div><div class="x-rcard__bot"><div><p class="x-rcard__lbl"><span data-veh="saloon">Saloon</span><span data-veh="mpv" hidden>MPV</span> fixed fare</p><p class="x-rcard__p"><span data-veh="saloon">£85</span><span data-veh="mpv" hidden>£140</span></p></div><a class="x-rcard__go" href="#book">Book this route <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
@@ -607,7 +632,6 @@
             <button type="button" role="tab" id="vt-mb12" aria-controls="vp-mb12" aria-selected="false" tabindex="-1">12-Seater Minibuses</button>
             <button type="button" role="tab" id="vt-mb16" aria-controls="vp-mb16" aria-selected="false" tabindex="-1">16-Seater Minibuses</button>
           </div>
-          <label class="x-vselect"><span class="x-sr">Choose a vehicle</span><select id="vselect" aria-label="Choose a vehicle"><option value="vt-saloon">Saloon Cars</option><option value="vt-estate">Estate Cars</option><option value="vt-mpv5">MPV5</option><option value="vt-mpv6">MPV6</option><option value="vt-mpv7">MPV7</option><option value="vt-mpv8">MPV8</option><option value="vt-execmpv">Executive MPV</option><option value="vt-exec">Executive Cars</option><option value="vt-lux">Luxury Cars</option><option value="vt-ev">Electric Cars</option><option value="vt-mb12">12-Seater Minibuses</option><option value="vt-mb16">16-Seater Minibuses</option></select></label>
           <svg width="0" height="0" style="position:absolute" aria-hidden="true">
             <symbol id="i-pax" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
             <symbol id="i-case" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="14" rx="2"/><path d="M9.5 6V3.5h5V6M10 10v6M14 10v6"/></symbol>
@@ -771,6 +795,7 @@
             </div>
           </div>
           </div>
+          <div class="x-svcbar x-fleetbar" aria-hidden="true"><span id="fleet-bar"></span></div>
         </div>
       </section>
 
@@ -907,10 +932,9 @@
               <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.6 2.2-.8 3.4-.3 1 .5 1.8 1.5 1.8 1.8 0 3.2-1.9 3.2-4.7 0-2.4-1.8-4.1-4.3-4.1a4.5 4.5 0 0 0-4.7 4.5c0 .9.3 1.8.8 2.3l.1.4-.3 1.2c0 .2-.2.3-.4.2-1.3-.6-2.1-2.5-2.1-4 0-3.3 2.4-6.3 6.9-6.3 3.6 0 6.4 2.6 6.4 6 0 3.6-2.3 6.5-5.4 6.5-1.1 0-2.1-.6-2.4-1.2l-.7 2.5c-.2 1-.9 2.2-1.3 2.9A10 10 0 1 0 12 2Z"/></svg></a>
             </div>
           </div>
-          <div><h3>Quick Links</h3><ul><li><a href="#top">Home</a></li><li><a href="#">About Us</a></li><li><a href="#">Become a Driver</a></li><li><a href="#">Our Blogs</a></li><li><a href="#fleet">Our Fleet</a></li><li><a href="#contact">Contact Us</a></li></ul></div>
-          <div><h3>Services</h3><ul><li><a href="#">Airport Transfers in London</a></li><li><a href="#">Seaport Transfers in London</a></li><li><a href="#">Private Tours in London</a></li><li><a href="#">Local Transfers in London</a></li><li><a href="#">Chauffeur Travel in London</a></li><li><a href="#">Day Hire in London</a></li><li><a href="#">Festival Transport Services in London</a></li></ul></div>
-          <div class="x-foot__contact"><h3>Customer Care</h3>
-            <h4 style="margin-top:0">Contact Us</h4>
+          <div class="x-fcol"><h3><button type="button" class="x-ftog" aria-expanded="false">Quick Links</button></h3><ul><li><a href="#top">Home</a></li><li><a href="#">About Us</a></li><li><a href="#">Become a Driver</a></li><li><a href="#">Our Blogs</a></li><li><a href="#fleet">Our Fleet</a></li><li><a href="#contact">Contact Us</a></li></ul></div>
+          <div class="x-fcol x-fcol--last"><h3><button type="button" class="x-ftog" aria-expanded="false">Services</button></h3><ul><li><a href="#">Airport Transfers in London</a></li><li><a href="#">Seaport Transfers in London</a></li><li><a href="#">Private Tours in London</a></li><li><a href="#">Local Transfers in London</a></li><li><a href="#">Chauffeur Travel in London</a></li><li><a href="#">Day Hire in London</a></li><li><a href="#">Festival Transport Services in London</a></li></ul></div>
+          <div class="x-foot__contact"><h3>Contact Us</h3>
             <ul>
               <li><a href="tel:02038765544">Phone: 020 3876 5544</a></li>
               <li><a href="mailto:info@kurvlondon.com">Email: info@kurvlondon.com</a></li>
@@ -987,6 +1011,14 @@
             document.querySelectorAll("#routes [data-veh]").forEach(function (el) { el.hidden = el.dataset.veh !== v; });
           });
         });
+        // footer link groups collapse on mobile
+        document.querySelectorAll(".x-ftog").forEach(function (b) {
+          b.addEventListener("click", function () {
+            if (!window.matchMedia("(max-width: 700px)").matches) return;
+            var open = b.closest(".x-fcol").classList.toggle("is-open");
+            b.setAttribute("aria-expanded", open);
+          });
+        });
         // vehicle selector
         var vtabs = Array.prototype.slice.call(document.querySelectorAll("#vtabs [role=tab]"));
         function selectVehicle(tab, focus) {
@@ -998,11 +1030,18 @@
           });
           if (focus) tab.focus();
           var idx = vtabs.indexOf(tab);
-          vsel.value = tab.id;
           vcount.textContent = (idx + 1) + " / " + vtabs.length;
         }
-        var vsel = document.getElementById("vselect"), vcount = document.getElementById("vcount");
-        vsel.addEventListener("change", function () { selectVehicle(document.getElementById(vsel.value), false); });
+        var vcount = document.getElementById("vcount");
+        var vrail = document.querySelector(".x-fleet .x-vcard"), vbar = document.getElementById("fleet-bar");
+        function paintFleet() {
+          var max = vrail.scrollWidth - vrail.clientWidth, vis = vrail.clientWidth / vrail.scrollWidth;
+          var p = max > 0 ? vrail.scrollLeft / max : 1;
+          vbar.style.transform = "scaleX(" + Math.min(1, vis + (1 - vis) * p) + ")";
+        }
+        vrail.addEventListener("scroll", paintFleet, { passive: true });
+        window.addEventListener("resize", paintFleet);
+        paintFleet();
         function stepVehicle(d) {
           var cur = vtabs.findIndex(function (t) { return t.getAttribute("aria-selected") === "true"; });
           selectVehicle(vtabs[(cur + d + vtabs.length) % vtabs.length], false);
