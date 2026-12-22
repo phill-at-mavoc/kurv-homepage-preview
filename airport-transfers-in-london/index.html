@@ -748,8 +748,8 @@
       .x-book .x-btn svg { margin-left: 6px; }
       .x-book h2 .x-hl { color: var(--x-red2); }
       @media (max-width: 480px) { .x-book input[type="date"], .x-book select { padding: 0 10px; font-size: 14px; } .x-book select { padding-right: 30px; background-position: right 10px center; } }
-                  /* Booking form v2 (Get a fixed price + Add via) */
-      .x-book .x-tabs { grid-template-columns: repeat(2, minmax(0,1fr)); }
+                          /* Booking form v2 (Get a fixed price + Add via) */
+      .x-book .x-tabs { grid-template-columns: repeat(3, minmax(0,1fr)); }
       .x-lrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
       .x-addvia { background: none; border: 0; padding: 0; min-height: 24px; color: #f0566b; font: 600 12px/1 var(--x-body); cursor: pointer; letter-spacing: .02em; }
       .x-addvia:hover { color: #fff; }
@@ -994,17 +994,20 @@
             <div class="x-tabs" role="tablist">
               <button type="button" role="tab" aria-selected="true" data-mode="oneway">One way</button>
               <button type="button" role="tab" aria-selected="false" data-mode="return">Return</button>
+              <button type="button" role="tab" aria-selected="false" data-mode="hourly">Hourly</button>
             </div>
+            <input type="hidden" id="f-type" name="booking_type" value="hourly" disabled />
             <input type="checkbox" id="f-return" name="should_return" value="true" hidden />
             <input type="checkbox" id="f-addvia" hidden />
             <div class="x-fields">
               <div class="x-field"><div class="x-lrow"><label for="f-pick">Pickup</label><button type="button" class="x-addvia" id="f-viabtn" aria-controls="f-via-w" aria-expanded="false">+ Add via</button></div><input id="f-pick" name="pickup_location" placeholder="Airport, postcode or address" autocomplete="off" required /></div>
               <div class="x-field x-hide" id="f-via-w" data-show-via><div class="x-lrow"><label for="f-via">Via</label><button type="button" class="x-addvia" id="f-viarm">Remove</button></div><input id="f-via" name="via" placeholder="Stop on the way" autocomplete="off" /></div>
-              <div class="x-field"><label for="f-drop">Drop-off</label><input id="f-drop" name="dropoff_location" placeholder="Airport, postcode or address" autocomplete="off" required /></div>
+              <div class="x-field" data-hide-hourly><label for="f-drop">Drop-off</label><input id="f-drop" name="dropoff_location" placeholder="Airport, postcode or address" autocomplete="off" required /></div>
               <div class="x-field x-field--half"><label for="f-date">Date</label><input id="f-date" name="pickup_date" type="date" required /></div>
               <div class="x-field x-field--half"><label for="f-time">Time</label><select id="f-time" name="pickup_time" required><option value="" disabled selected>Select time</option><option value="00:00">00:00</option><option value="00:30">00:30</option><option value="01:00">01:00</option><option value="01:30">01:30</option><option value="02:00">02:00</option><option value="02:30">02:30</option><option value="03:00">03:00</option><option value="03:30">03:30</option><option value="04:00">04:00</option><option value="04:30">04:30</option><option value="05:00">05:00</option><option value="05:30">05:30</option><option value="06:00">06:00</option><option value="06:30">06:30</option><option value="07:00">07:00</option><option value="07:30">07:30</option><option value="08:00">08:00</option><option value="08:30">08:30</option><option value="09:00">09:00</option><option value="09:30">09:30</option><option value="10:00">10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00">19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option><option value="20:30">20:30</option><option value="21:00">21:00</option><option value="21:30">21:30</option><option value="22:00">22:00</option><option value="22:30">22:30</option><option value="23:00">23:00</option><option value="23:30">23:30</option></select></div>
               <div class="x-field x-field--half x-hide" data-show-return><label for="f-rdate">Return date</label><input id="f-rdate" name="return_date" type="date" /></div>
               <div class="x-field x-field--half x-hide" data-show-return><label for="f-rtime">Return time</label><select id="f-rtime" name="return_time"><option value="" disabled selected>Select time</option><option value="00:00">00:00</option><option value="00:30">00:30</option><option value="01:00">01:00</option><option value="01:30">01:30</option><option value="02:00">02:00</option><option value="02:30">02:30</option><option value="03:00">03:00</option><option value="03:30">03:30</option><option value="04:00">04:00</option><option value="04:30">04:30</option><option value="05:00">05:00</option><option value="05:30">05:30</option><option value="06:00">06:00</option><option value="06:30">06:30</option><option value="07:00">07:00</option><option value="07:30">07:30</option><option value="08:00">08:00</option><option value="08:30">08:30</option><option value="09:00">09:00</option><option value="09:30">09:30</option><option value="10:00">10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00">19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option><option value="20:30">20:30</option><option value="21:00">21:00</option><option value="21:30">21:30</option><option value="22:00">22:00</option><option value="22:30">22:30</option><option value="23:00">23:00</option><option value="23:30">23:30</option></select></div>
+              <div class="x-field x-hide" data-show-hourly><label for="f-hours">Hours</label><select id="f-hours" name="hours" disabled><option value="2">2 hours</option><option value="3">3 hours</option><option value="4">4 hours</option><option value="5">5 hours</option><option value="6">6 hours</option><option value="7">7 hours</option><option value="8">8 hours</option><option value="9">9 hours</option><option value="10">10 hours</option><option value="11">11 hours</option><option value="12">12 hours</option></select></div>
               <div class="x-field x-field--half"><label for="f-flight">Flight number <em>(optional)</em></label><input id="f-flight" name="flight_number" placeholder="e.g. BA117" /></div>
               <div class="x-field x-field--half"><label for="f-pax">Passengers</label><select id="f-pax" name="passengers"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option value="9-12">9–12</option><option value="13-16">13–16</option></select></div>
             </div>
@@ -1019,16 +1022,22 @@
             function filt(dateEl,sel){var min=-1;if(dateEl.value===today){var m=new Date(Date.now()+7200000);min=m.getHours()*60+m.getMinutes();}
               [].forEach.call(sel.options,function(o){if(!o.value)return;var p=o.value.split(":");o.hidden=o.disabled=(+p[0]*60+ +p[1])<min;});if(sel.selectedOptions[0]&&sel.selectedOptions[0].disabled)sel.value="";}
             d.addEventListener("change",function(){filt(d,t);rd.min=d.value||d.min;});rd.addEventListener("change",function(){filt(rd,rt);});
-            function sync(){f.querySelectorAll("[data-show-return]").forEach(function(e){e.classList.toggle("x-hide",!ret.checked);});
-              f.querySelectorAll(".x-tabs button").forEach(function(b){b.setAttribute("aria-selected",(b.dataset.mode==="return")===ret.checked);});
+            var mode=ret.checked?"return":"oneway",ty=f.querySelector("#f-type"),hrs=f.querySelector("#f-hours"),dr=f.querySelector("#f-drop");
+            function sync(){if(ret.checked&&mode!=="return")mode="return";if(!ret.checked&&mode==="return")mode="oneway";
+              f.querySelectorAll("[data-show-return]").forEach(function(e){e.classList.toggle("x-hide",mode!=="return");});
+              f.querySelectorAll("[data-show-hourly]").forEach(function(e){e.classList.toggle("x-hide",mode!=="hourly");});
+              f.querySelectorAll("[data-hide-hourly]").forEach(function(e){e.classList.toggle("x-hide",mode==="hourly");});
+              ty.disabled=hrs.disabled=mode!=="hourly";dr.required=mode!=="hourly";
+              f.querySelectorAll(".x-tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.mode===mode);});
               f.querySelector("[data-show-via]").classList.toggle("x-hide",!via.checked);vb.hidden=via.checked;vb.setAttribute("aria-expanded",via.checked);
               rd.required=rt.required=ret.checked;if(!via.checked)f.querySelector("#f-via").value="";}
-            f.querySelectorAll(".x-tabs button").forEach(function(b){b.addEventListener("click",function(){ret.checked=b.dataset.mode==="return";sync();});});
+            f.querySelectorAll(".x-tabs button").forEach(function(b){b.addEventListener("click",function(){mode=b.dataset.mode;ret.checked=mode==="return";sync();});});
             vb.addEventListener("click",function(){via.checked=true;sync();f.querySelector("#f-via").focus();});
             f.querySelector("#f-viarm").addEventListener("click",function(){via.checked=false;sync();});
             ret.addEventListener("change",sync);via.addEventListener("change",sync);sync();
             f.addEventListener("submit",function(e){if(!f.checkValidity()){e.preventDefault();f.reportValidity();return;}
-              [rd,rt].forEach(function(x){if(!ret.checked)x.disabled=true;});["#f-via","#f-flight"].forEach(function(s){var x=f.querySelector(s);if(!x.value)x.disabled=true;});});
+              [rd,rt].forEach(function(x){if(!ret.checked)x.disabled=true;});["#f-via","#f-flight"].forEach(function(s){var x=f.querySelector(s);if(!x.value)x.disabled=true;});if(mode==="hourly")dr.disabled=true;});
+            if(new URLSearchParams(location.search).get("booking_type")==="hourly"||(f.dataset.default==="hourly"&&!ret.checked)){mode="hourly";sync();}
           })();
           </script>
         </div>
