@@ -833,6 +833,60 @@
       .q-sum__r span { flex: none; white-space: nowrap; }
       .q-card2 textarea { background: #0e0e10; color: #fff; }
       @media (max-width: 700px) { .q-hide-m { display: none; } .q-card2 .q-h { font-size: 19px; } .q-steps__l { white-space: nowrap; } }
+      /* v3: journey strip */
+      .q-trip { display: grid; grid-template-columns: minmax(0,1fr); gap: 24px; padding: 32px 36px; }
+      .q-jr { display: grid; grid-template-columns: minmax(0,1fr) minmax(200px,1.1fr) minmax(0,1fr); gap: 20px; align-items: center; padding: 24px; border-radius: 20px; background: rgba(255,255,255,.025); border: 1px solid var(--x-line); }
+      .q-jr__end { position: relative; padding-left: 26px; min-width: 0; }
+      .q-jr__end p { margin: 0; color: #fafafa; font: 600 18px/1.35 var(--x-head); letter-spacing: -.01em; overflow-wrap: anywhere; }
+      .q-jr__end .q-trip__k { margin-bottom: 6px; }
+      .q-jr__dot { position: absolute; left: 0; top: 1px; width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--x-red2); background: #111113; }
+      .q-jr__end--to .q-jr__dot { background: var(--x-red2); box-shadow: 0 0 0 5px rgba(224,33,63,.18); }
+      .q-jr__mid { display: grid; gap: 12px; justify-items: center; }
+      .q-jr__line { width: 100%; display: flex; align-items: center; gap: 10px; }
+      .q-jr__line i { flex: 1; height: 0; border-top: 2px dashed rgba(224,33,63,.45); }
+      .q-jr__car { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: var(--x-red); box-shadow: 0 8px 24px rgba(200,16,46,.35); }
+      .q-jr__stats { display: flex; gap: 8px; }
+      .q-jr__stats span { display: grid; gap: 2px; text-align: center; padding: 8px 14px; border-radius: 12px; background: #0e0e10; border: 1px solid var(--x-line); }
+      .q-jr__stats small, .q-chip small { font: 600 10px/1 var(--x-body); text-transform: uppercase; letter-spacing: .12em; color: var(--x-mute); }
+      .q-jr__stats b { font: 600 15px/1.2 var(--x-head); color: #fff; white-space: nowrap; }
+      .q-jr__via { font-size: 13px; color: var(--x-mute); text-align: center; }
+      .q-jr__via[hidden] { display: none; }
+      .q-jr__via b { color: #d6d6db; font-weight: 500; }
+      .q-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+      .q-chip { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px 10px 12px; border-radius: 14px; border: 1px solid var(--x-line); background: rgba(255,255,255,.03); }
+      .q-chip[hidden] { display: none; }
+      .q-chip > svg { flex: none; color: var(--x-red2); }
+      .q-chip > span { display: grid; gap: 3px; }
+      .q-chip b { font: 600 14px/1.2 var(--x-head); color: #fff; white-space: nowrap; }
+      .q-meta .q-edit { margin-left: auto; grid-column: auto; }
+      .q-trip__note { margin: -8px 0 0; }
+      .q-email { padding-top: 24px; }
+      /* badge below the title, not on the image */
+      .q-badge { position: static; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; margin: 10px 6px 0; padding: 5px 10px 5px 8px; border-radius: 999px; background: rgba(46,160,90,.12); border: 1px solid rgba(46,160,90,.35); color: #8fd19e; font-size: 12px; font-weight: 600; }
+      .q-cars { min-height: 0; }
+      .q-specs { margin-top: auto; padding-top: 14px; }
+      @media (max-width: 860px) {
+        .q-jr { grid-template-columns: minmax(0,1fr); gap: 14px; padding: 20px; }
+        .q-jr__mid { justify-items: start; padding-left: 26px; position: relative; }
+        .q-jr__line { display: none; }
+        .q-jr__end:first-child::after { content: ""; position: absolute; left: 6px; top: 18px; height: calc(100% + 120px); border-left: 2px dashed rgba(224,33,63,.45); }
+      }
+      @media (max-width: 700px) {
+        .q-trip { padding: 20px 16px; gap: 18px; }
+        .q-jr__end p { font-size: 16px; }
+        .q-meta { gap: 8px; }
+        .q-chip { flex: 1 1 calc(50% - 4px); min-width: 0; }
+        .q-meta .q-edit { margin-left: 0; width: 100%; }
+      }
+      @media (max-width: 860px) {
+        .q-jr__end:first-child::after { top: 18px; bottom: -14px; height: auto; }
+        .q-jr__mid::before { content: ""; position: absolute; left: 6px; top: -14px; bottom: -16px; border-left: 2px dashed rgba(224,33,63,.45); }
+      }
+      @media (max-width: 700px) {
+        .q-chip { flex: 1 1 100%; }
+        .q-jr__stats { width: 100%; }
+        .q-jr__stats span { flex: 1; }
+      }
     </style>
   </head>
   <body>
@@ -922,15 +976,19 @@
           <ol class="q-steps" aria-label="Booking steps"><li class="is-done"><button type="button" data-go="1"><span class="q-steps__n">1</span><span class="q-steps__l"><small>Step 1</small>Journey</span></button></li><li class="is-on" aria-current="step"><span class="q-steps__b"><span class="q-steps__n">2</span><span class="q-steps__l"><small>Step 2</small>Vehicle</span></span></li><li class=""><span class="q-steps__b"><span class="q-steps__n">3</span><span class="q-steps__l"><small>Step 3</small>Details<span class="q-hide-m"> &amp; Payment</span></span></span></li></ol>
           <div class="q-head"><h1 class="x-h2">Quotes and Vehicles</h1><p class="x-lead">Prices are based on per vehicle not per passengers</p></div>
           <div class="q-trip">
-            <div class="q-trip__route">
-              <div class="q-trip__loc"><span class="q-trip__k">From</span><p id="t-from"></p></div>
-              <div class="q-trip__via" id="t-via-w" hidden><span class="q-trip__k">Via</span><p id="t-via"></p></div>
-              <div class="q-trip__loc"><span class="q-trip__k">To</span><p id="t-to"></p></div>
+            <div class="q-jr">
+              <div class="q-jr__end"><span class="q-jr__dot"></span><span class="q-trip__k">From</span><p id="t-from"></p></div>
+              <div class="q-jr__mid" aria-hidden="false">
+                <div class="q-jr__line"><i></i><span class="q-jr__car"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 17h14M3 13l2-5.5A2 2 0 0 1 6.9 6h10.2a2 2 0 0 1 1.9 1.5L21 13v4h-2M5 17H3v-4h18"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/></svg></span><i></i></div>
+                <div class="q-jr__stats"><span><small>Distance</small><b id="t-dist">—</b></span><span><small>Time</small><b id="t-time">—</b></span></div>
+                <div class="q-jr__via" id="t-via-w" hidden>Via <b id="t-via"></b></div>
+              </div>
+              <div class="q-jr__end q-jr__end--to"><span class="q-jr__dot"></span><span class="q-trip__k">To</span><p id="t-to"></p></div>
             </div>
-            <div class="q-trip__stats">
-              <div class="q-trip__stat"><span class="q-trip__k">Distance</span><div class="q-trip__v"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><b id="t-dist">—</b></div></div>
-              <div class="q-trip__stat"><span class="q-trip__k">Time</span><div class="q-trip__v"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><b id="t-time">—</b></div></div>
-              <div class="q-trip__stat"><span class="q-trip__k">Pickup</span><div class="q-trip__v"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><b id="t-when">—</b></div></div>
+            <div class="q-meta">
+              <span class="q-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span><small>Pickup</small><b id="t-when">—</b></span></span>
+              <span class="q-chip" id="t-ret-w" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span><small>Return</small><b id="t-ret">—</b></span></span>
+              <span class="q-chip" id="t-type-w"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg><span><small>Trip</small><b id="t-type">One Way</b></span></span>
               <button type="button" class="x-btn q-edit" data-go="1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Edit journey</button>
             </div>
             <p class="q-trip__note" id="t-airport" hidden>Airport Pickup Charges: £8.00 will be calculated in total fares</p>
@@ -987,8 +1045,8 @@
                 <button type="button" class="x-btn x-btn--red q-book">Book Now <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </article>
               <article class="q-card" data-type="mpv" data-uplift="30" data-extra="0" data-name="MPV" data-cars="Volkswagen Sharan or Similar" data-pax="5" data-lug="4" data-hand="4">
-                <div class="q-card__img"><img src="fleet-mpv-hd.png" alt="MPV" width="800" height="450" loading="lazy" /><span class="q-badge">Baby Seat Available</span></div>
-                <h3>MPV</h3><p class="q-cars">(Volkswagen Sharan or Similar)</p>
+                <div class="q-card__img"><img src="fleet-mpv-hd.png" alt="MPV" width="800" height="450" loading="lazy" /></div>
+                <h3>MPV</h3><p class="q-cars">(Volkswagen Sharan or Similar)</p><span class="q-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Baby Seat Available</span>
                 <ul class="q-specs"><li><span>Passengers:</span><b>05</b></li><li><span>Luggage:</span><b>04</b></li><li><span>Hand Carry:</span><b>04</b></li></ul>
                 <div class="q-price"><div class="q-price__main"><span data-trip>One Way</span>: <b data-p="0">£ 0.00</b></div>
                   <div class="q-price__row"><span>Personal Account:</span><b data-p="5">£ 0.00</b></div>
@@ -996,8 +1054,8 @@
                 <button type="button" class="x-btn x-btn--red q-book">Book Now <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </article>
               <article class="q-card" data-type="mpv" data-uplift="40" data-extra="0" data-name="MPV8 Minibus" data-cars="Ford Touneo or similar" data-pax="8" data-lug="6" data-hand="6">
-                <div class="q-card__img"><img src="fleet-mpv8-hd.png" alt="MPV8 Minibus" width="800" height="450" loading="lazy" /><span class="q-badge">Baby Seat Available</span></div>
-                <h3>MPV8 Minibus</h3><p class="q-cars">(Ford Touneo or similar)</p>
+                <div class="q-card__img"><img src="fleet-mpv8-hd.png" alt="MPV8 Minibus" width="800" height="450" loading="lazy" /></div>
+                <h3>MPV8 Minibus</h3><p class="q-cars">(Ford Touneo or similar)</p><span class="q-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Baby Seat Available</span>
                 <ul class="q-specs"><li><span>Passengers:</span><b>08</b></li><li><span>Luggage:</span><b>06</b></li><li><span>Hand Carry:</span><b>06</b></li></ul>
                 <div class="q-price"><div class="q-price__main"><span data-trip>One Way</span>: <b data-p="0">£ 0.00</b></div>
                   <div class="q-price__row"><span>Personal Account:</span><b data-p="5">£ 0.00</b></div>
@@ -1005,8 +1063,8 @@
                 <button type="button" class="x-btn x-btn--red q-book">Book Now <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </article>
               <article class="q-card" data-type="mpv" data-uplift="90" data-extra="0" data-name="Executive MPV" data-cars="Mercedes Benz Vito or Similar" data-pax="6" data-lug="6" data-hand="6">
-                <div class="q-card__img"><img src="fleet-execmpv-hd.png" alt="Executive MPV" width="800" height="450" loading="lazy" /><span class="q-badge">Baby Seat Available</span></div>
-                <h3>Executive MPV</h3><p class="q-cars">(Mercedes Benz Vito or Similar)</p>
+                <div class="q-card__img"><img src="fleet-execmpv-hd.png" alt="Executive MPV" width="800" height="450" loading="lazy" /></div>
+                <h3>Executive MPV</h3><p class="q-cars">(Mercedes Benz Vito or Similar)</p><span class="q-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Baby Seat Available</span>
                 <ul class="q-specs"><li><span>Passengers:</span><b>06</b></li><li><span>Luggage:</span><b>06</b></li><li><span>Hand Carry:</span><b>06</b></li></ul>
                 <div class="q-price"><div class="q-price__main"><span data-trip>One Way</span>: <b data-p="0">£ 0.00</b></div>
                   <div class="q-price__row"><span>Personal Account:</span><b data-p="5">£ 0.00</b></div>
@@ -1119,7 +1177,7 @@
       var isAir=/airport|heathrow|gatwick|stansted|luton|southend|city airport|\b(lhr|lgw|stn|ltn|lcy|sen)\b/i.test(pick+" "+drop), airPick=/airport|heathrow|gatwick|stansted|luton|southend/i.test(pick);
       var dd=d?new Date(d+"T00:00"):null, dTxt=dd?dd.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):"—", sTxt=dd?dd.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}):"";
       S("t-from").textContent=pick; S("t-to").textContent=drop; S("t-via-w").hidden=!via; if(via)S("t-via").textContent=via;
-      S("t-dist").textContent=(ret?"31.6":"15.8")+" miles"; S("t-time").textContent=ret?"1 hr 30 mins":"45 mins"; S("t-when").textContent=(sTxt?sTxt+", ":"")+(t||""); S("t-airport").hidden=!airPick;
+      S("t-dist").textContent=(ret?"31.6":"15.8")+" miles"; S("t-time").textContent=ret?"1 hr 30 mins":"45 mins"; S("t-when").textContent=(sTxt?sTxt+" · ":"")+(t||""); S("t-type").textContent=ret?"Return":"One Way"; S("t-ret-w").hidden=!ret; if(ret){var rd2=q.get("return_date")?new Date(q.get("return_date")+"T00:00"):null;S("t-ret").textContent=(rd2?rd2.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})+" · ":"")+(q.get("return_time")||"");} S("t-airport").hidden=!airPick;
       var base=65, sur=0.2, f=function(n){return "£ "+n.toFixed(2);};
       document.querySelectorAll(".q-filters button").forEach(function(b){b.addEventListener("click",function(){
         document.querySelectorAll(".q-filters button").forEach(function(x){x.classList.toggle("is-on",x===b);});
