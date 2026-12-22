@@ -674,9 +674,9 @@
       .q-sum__r b { color: #fff; font-weight: 500; text-align: right; }
       .q-sum__t { border-bottom: 0; padding-top: 14px; font-size: 16px; }
       .q-sum__t span, .q-sum__t b { color: #fff; font: 600 18px/1.2 var(--x-head); }
-      .q-col textarea { width: 100%; padding: 14px; background: #0e0e10; border: 1px solid var(--x-line2); border-radius: 12px; color: #fff; font: 400 15px/1.55 var(--x-body); resize: vertical; }
-      .q-col textarea:focus { outline: none; border-color: rgba(255,255,255,.4); }
-      .q-col .x-field input { min-width: 0; }
+      .q-card2 textarea { width: 100%; padding: 14px; background: #0e0e10; border: 1px solid var(--x-line2); border-radius: 12px; color: #fff; font: 400 15px/1.55 var(--x-body); resize: vertical; }
+      .q-card2 textarea:focus { outline: none; border-color: rgba(255,255,255,.4); }
+      .q-card2 .x-field input { min-width: 0; }
       .q-counts { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
       .q-count { padding: 12px; border-radius: 14px; border: 1px solid var(--x-line); background: rgba(255,255,255,.03); display: grid; gap: 10px; }
       .q-count__l { font-size: 12px; font-weight: 600; color: var(--x-mute); }
@@ -720,8 +720,8 @@
         .q-pay > .x-btn { width: 100%; }
         .q-sample { margin: 16px auto 28px; }
       }
-      .q-col .x-field { grid-column: auto; width: 100%; max-width: none; }
-      .q-col .x-field input { width: 100%; max-width: none; }
+      .q-card2 .x-field { grid-column: auto; width: 100%; max-width: none; }
+      .q-card2 .x-field input { width: 100%; max-width: none; }
       .q-terms em { font-style: normal; }
       .q-count__c { gap: 14px; }
       .q-count__c output { min-width: 20px; text-align: center; }
@@ -729,6 +729,110 @@
       .q-terms span::before { flex: 0 0 18px; margin-top: 2px; }
       .q-terms em { flex: 1; }
       @media (max-width: 700px) { .q-pay__row .q-pay__l { width: 100%; } }
+      /* v2: stepper, summary sidebar, filters */
+      .q-steps { list-style: none; margin: 0 auto 40px; padding: 0; display: flex; justify-content: center; gap: 0; max-width: 760px; counter-reset: s; }
+      .q-steps li { flex: 1; position: relative; display: flex; justify-content: center; }
+      .q-steps li + li::before { content: ""; position: absolute; top: 20px; right: calc(50% + 28px); left: calc(-50% + 28px); height: 2px; border-radius: 2px; background: var(--x-line2); }
+      .q-steps li.is-done + li::before, .q-steps li.is-on:not(:first-child)::before { background: linear-gradient(90deg, var(--x-red), var(--x-red2)); }
+      .q-steps button, .q-steps__b { display: flex; flex-direction: column; align-items: center; gap: 10px; background: none; border: 0; padding: 0; color: inherit; font: inherit; text-align: center; }
+      .q-steps button { cursor: pointer; }
+      .q-steps__n { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 600 15px/1 var(--x-head); color: var(--x-mute); background: #141416; border: 1px solid var(--x-line2); transition: all .3s var(--x-ease); }
+      .q-steps__l { display: flex; flex-direction: column; gap: 2px; font: 600 14px/1.2 var(--x-head); color: var(--x-mute); }
+      .q-steps__l small { font: 500 11px/1 var(--x-body); text-transform: uppercase; letter-spacing: .12em; color: #6e6e75; }
+      .q-steps .is-on .q-steps__n { background: var(--x-red); border-color: var(--x-red); color: #fff; box-shadow: 0 0 0 6px rgba(200,16,46,.18); }
+      .q-steps .is-on .q-steps__l { color: #fff; }
+      .q-steps .is-done .q-steps__n { background: rgba(200,16,46,.15); border-color: rgba(224,33,63,.5); color: transparent; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e0213f' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: center; background-size: 16px; }
+      .q-steps .is-done .q-steps__l { color: #d6d6db; }
+      .q-steps button:hover .q-steps__n { border-color: var(--x-red2); }
+      .q-steps button:hover .q-steps__l { color: #fff; }
+      .q-how { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 12px; }
+      .q-how li { display: flex; align-items: center; gap: 14px; color: #d6d6db; font-size: 15px; }
+      .q-how b { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font: 600 13px/1 var(--x-head); color: #f0566b; background: rgba(200,16,46,.1); border: 1px solid rgba(200,16,46,.3); }
+      /* trip card v2 */
+      .q-trip { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); align-items: start; }
+      .q-trip__route { display: grid; gap: 18px; position: relative; padding-left: 26px; }
+      .q-trip__route::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 30px; border-left: 2px dashed rgba(224,33,63,.45); }
+      .q-trip__route > div { position: relative; }
+      .q-trip__route > div::before { content: ""; position: absolute; left: -26px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #0b0b0c; border: 3px solid var(--x-red2); }
+      .q-trip__route > div:last-child::before { background: var(--x-red2); }
+      .q-trip__route > div[hidden] { display: none; }
+      .q-trip__via p { color: #d6d6db; margin: 0; font-size: 15px; }
+      .q-trip__stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+      .q-trip__stat { padding: 14px; border-radius: 14px; background: rgba(255,255,255,.03); border: 1px solid var(--x-line); }
+      .q-trip__stat .q-trip__k { margin-bottom: 8px; font-size: 11px; }
+      .q-trip__v { display: flex; align-items: center; gap: 8px; color: var(--x-red2); }
+      .q-trip__v b { color: #fff; font: 600 15px/1.25 var(--x-head); }
+      .q-edit { grid-column: 1 / -1; justify-self: start; gap: 8px; min-height: 40px; }
+      .q-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 40px 0 24px; }
+      .q-bar .q-sample { margin: 0; text-align: right; }
+      .q-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+      .q-filters button { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--x-line2); background: transparent; color: #d6d6db; font: 500 14px var(--x-body); cursor: pointer; transition: all .2s; white-space: nowrap; }
+      .q-filters button:hover { color: #fff; border-color: rgba(255,255,255,.3); }
+      .q-filters button.is-on { background: #fff; border-color: #fff; color: #0b0b0c; }
+      .q-card[hidden] { display: none; }
+      .q-card.is-sel { border-color: var(--x-red2); box-shadow: 0 0 0 1px var(--x-red2) inset; }
+      .q-book { gap: 6px; }
+      /* step 3 layout */
+      .q-final { grid-template-columns: minmax(0,1fr) 380px; gap: 24px; align-items: start; }
+      .q-main { display: grid; gap: 20px; }
+      .q-card2 { padding: 28px 32px; border-radius: var(--x-r2); border: 1px solid var(--x-line); background: linear-gradient(180deg, #17171a, #111113); display: grid; gap: 16px; }
+      .q-card2__h { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .q-card2 .q-h { display: flex; align-items: center; gap: 12px; margin: 0; }
+      .q-card2 .q-h::after { display: none; }
+      .q-h__n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 600 13px/1 var(--x-head); background: var(--x-red); color: #fff; }
+      .q-link { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; color: #d6d6db; font: 500 14px var(--x-body); cursor: pointer; padding: 8px 4px; min-height: 36px; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(255,255,255,.25); }
+      .q-link:hover { color: #fff; text-decoration-color: var(--x-red2); }
+      .q-secure { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #8fd19e; }
+      .q-side { position: sticky; top: 96px; }
+      .q-sumcard { padding: 20px; border-radius: var(--x-r2); border: 1px solid rgba(224,33,63,.25); background: radial-gradient(420px 260px at 50% 0%, rgba(200,16,46,.18), transparent 70%), linear-gradient(180deg, #18181b, #111113); display: grid; gap: 14px; box-shadow: 0 30px 60px rgba(0,0,0,.35); }
+      .q-sumcard__img { aspect-ratio: 16 / 8; display: grid; place-items: center; }
+      .q-sumcard__img img { width: 86%; height: 100%; object-fit: contain; }
+      .q-sumcard__veh { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; }
+      .q-sumcard__veh b { font: 600 18px/1.2 var(--x-head); color: #fff; }
+      .q-sumcard__veh span { grid-column: 1; color: var(--x-mute); font-size: 13px; }
+      .q-sumcard__veh .q-link { grid-column: 2; grid-row: 1 / span 2; }
+      .q-route { list-style: none; margin: 0; padding: 14px 14px 14px 36px; border-radius: 14px; background: rgba(255,255,255,.03); border: 1px solid var(--x-line); display: grid; gap: 10px; position: relative; font-size: 14px; color: #e4e4e7; line-height: 1.45; }
+      .q-route::before { content: ""; position: absolute; left: 19px; top: 22px; bottom: 24px; border-left: 2px dashed rgba(224,33,63,.45); }
+      .q-route li { position: relative; }
+      .q-route li[hidden] { display: none; }
+      .q-route i { position: absolute; left: -22px; top: 4px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--x-red2); background: #111113; }
+      .q-route li:last-child i { background: var(--x-red2); }
+      .q-when { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: 14px; color: #d6d6db; }
+      .q-when svg { flex: none; color: var(--x-red2); margin-top: 2px; }
+      .q-sumcard .q-h3 { margin: 4px 0 0; }
+      .q-sumcard .q-sum { padding: 14px 16px; }
+      .q-proceed { width: 100%; gap: 8px; }
+      .q-fine { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0; font-size: 12px; color: var(--x-mute); }
+      .q-mbar { display: none; }
+      @media (max-width: 1000px) {
+        .q-final { grid-template-columns: minmax(0,1fr); }
+        .q-side { position: static; }
+        .q-trip { grid-template-columns: minmax(0,1fr); }
+      }
+      @media (max-width: 700px) {
+        .q-steps { margin-bottom: 28px; }
+        .q-steps__l { font-size: 12px; }
+        .q-steps__l small { display: none; }
+        .q-steps__n { width: 34px; height: 34px; font-size: 13px; }
+        .q-steps li + li::before { top: 17px; right: calc(50% + 24px); left: calc(-50% + 24px); }
+        .q-how { display: none; }
+        .q-trip__stats { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+        .q-trip__stats .q-trip__stat:nth-child(3) { grid-column: 1 / -1; }
+        .q-bar { margin: 28px 0 16px; }
+        .q-bar .q-sample { text-align: left; }
+        .q-filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -24px; padding: 0 24px; width: calc(100% + 48px); }
+        .q-filters::-webkit-scrollbar { display: none; }
+        .q-card2 { padding: 22px 18px; }
+        body.q-on3 { padding-bottom: 84px; }
+        body.q-on3 .q-mbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(12,12,14,.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--x-line2); }
+        .q-mbar small { display: block; font-size: 11px; color: var(--x-mute); text-transform: uppercase; letter-spacing: .1em; }
+        .q-mbar b { font: 600 20px/1.1 var(--x-head); color: #fff; }
+        .q-mbar .x-btn { gap: 6px; }
+      }
+      .q-trip__v svg { flex: none; }
+      .q-sum__r span { flex: none; white-space: nowrap; }
+      .q-card2 textarea { background: #0e0e10; color: #fff; }
+      @media (max-width: 700px) { .q-hide-m { display: none; } .q-card2 .q-h { font-size: 19px; } .q-steps__l { white-space: nowrap; } }
     </style>
   </head>
   <body>
@@ -761,13 +865,19 @@
     </header>
 
     <main id="top">
-      <!-- Step 1: no route yet (live: Book a Ride card) -->
+      <!-- Step 1: Journey (live: Book a Ride card) -->
       <section class="x-sec q-step" id="step-start">
         <div class="x-wrap">
+          <ol class="q-steps" aria-label="Booking steps"><li class="is-on" aria-current="step"><span class="q-steps__b"><span class="q-steps__n">1</span><span class="q-steps__l"><small>Step 1</small>Journey</span></span></li><li class=""><span class="q-steps__b"><span class="q-steps__n">2</span><span class="q-steps__l"><small>Step 2</small>Vehicle</span></span></li><li class=""><span class="q-steps__b"><span class="q-steps__n">3</span><span class="q-steps__l"><small>Step 3</small>Details<span class="q-hide-m"> &amp; Payment</span></span></span></li></ol>
           <div class="q-start">
             <div class="q-start__intro">
               <h1 class="x-h2">Book a <span class="x-hl">Ride</span></h1>
               <p>At Kurv London, we are committed to providing a high-quality, reliable, and professional service.</p>
+              <ul class="q-how">
+                <li><b>1</b><span>Tell us where and when</span></li>
+                <li><b>2</b><span>Compare fixed prices for every vehicle</span></li>
+                <li><b>3</b><span>Add your details and pay securely</span></li>
+              </ul>
             </div>
             <form class="x-book" id="book" action="book-a-ride.html" method="get" aria-label="Book Now" novalidate>
             <h2 style="margin-bottom:16px">Book <span class="x-hl">Now</span></h2>
@@ -809,12 +919,20 @@
       <!-- Step 2: Quotes and Vehicles -->
       <section class="x-sec q-step" id="step-quotes" hidden>
         <div class="x-wrap">
+          <ol class="q-steps" aria-label="Booking steps"><li class="is-done"><button type="button" data-go="1"><span class="q-steps__n">1</span><span class="q-steps__l"><small>Step 1</small>Journey</span></button></li><li class="is-on" aria-current="step"><span class="q-steps__b"><span class="q-steps__n">2</span><span class="q-steps__l"><small>Step 2</small>Vehicle</span></span></li><li class=""><span class="q-steps__b"><span class="q-steps__n">3</span><span class="q-steps__l"><small>Step 3</small>Details<span class="q-hide-m"> &amp; Payment</span></span></span></li></ol>
           <div class="q-head"><h1 class="x-h2">Quotes and Vehicles</h1><p class="x-lead">Prices are based on per vehicle not per passengers</p></div>
           <div class="q-trip">
-            <div class="q-trip__stat"><span class="q-trip__k">Distance</span><div class="q-trip__line"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><i></i><b id="t-dist">—</b><i></i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div></div>
-            <div class="q-trip__stat"><span class="q-trip__k">Time</span><div class="q-trip__time"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><b id="t-time">—</b></div></div>
-            <div class="q-trip__loc"><span class="q-trip__k">From</span><p id="t-from"></p></div>
-            <div class="q-trip__loc"><span class="q-trip__k">To</span><p id="t-to"></p></div>
+            <div class="q-trip__route">
+              <div class="q-trip__loc"><span class="q-trip__k">From</span><p id="t-from"></p></div>
+              <div class="q-trip__via" id="t-via-w" hidden><span class="q-trip__k">Via</span><p id="t-via"></p></div>
+              <div class="q-trip__loc"><span class="q-trip__k">To</span><p id="t-to"></p></div>
+            </div>
+            <div class="q-trip__stats">
+              <div class="q-trip__stat"><span class="q-trip__k">Distance</span><div class="q-trip__v"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><b id="t-dist">—</b></div></div>
+              <div class="q-trip__stat"><span class="q-trip__k">Time</span><div class="q-trip__v"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><b id="t-time">—</b></div></div>
+              <div class="q-trip__stat"><span class="q-trip__k">Pickup</span><div class="q-trip__v"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><b id="t-when">—</b></div></div>
+              <button type="button" class="x-btn q-edit" data-go="1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Edit journey</button>
+            </div>
             <p class="q-trip__note" id="t-airport" hidden>Airport Pickup Charges: £8.00 will be calculated in total fares</p>
             <form class="q-email" onsubmit="event.preventDefault();" aria-label="Email this Quote">
               <span class="q-email__t">Email this Quote</span>
@@ -822,88 +940,96 @@
               <button class="x-btn x-btn--red" type="submit" data-toast>Send <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             </form>
           </div>
-          <p class="q-sample">Preview only: fares on this mockup are examples. The live site prices each route from the distance and your fixed fares.</p>
+          <div class="q-bar">
+            <div class="q-filters" role="tablist" aria-label="Filter vehicles">
+              <button type="button" class="is-on" data-f="all">All vehicles</button>
+              <button type="button" data-f="saloon">Saloons</button>
+              <button type="button" data-f="mpv">MPVs</button>
+              <button type="button" data-f="bus">Minibuses</button>
+            </div>
+            <p class="q-sample">Preview only: fares on this mockup are examples.</p>
+          </div>
           <div class="q-grid">
-              <article class="q-card" data-uplift="0" data-extra="0" data-name="Saloon Car" data-cars="Toyota Prius or Similar" data-pax="3" data-lug="2" data-hand="2">
+              <article class="q-card" data-type="saloon" data-uplift="0" data-extra="0" data-name="Saloon Car" data-cars="Toyota Prius or Similar" data-pax="3" data-lug="2" data-hand="2">
                 <div class="q-card__img"><img src="fleet-saloon-hd.png" alt="Saloon Car" width="800" height="450" loading="lazy" /></div>
                 <h3>Saloon Car</h3><p class="q-cars">(Toyota Prius or Similar)</p>
                 <ul class="q-specs"><li><span>Passengers:</span><b>03</b></li><li><span>Luggage:</span><b>02</b></li><li><span>Hand Carry:</span><b>02</b></li></ul>
                 <div class="q-price"><div class="q-price__main"><span data-trip>One Way</span>: <b data-p="0">£ 0.00</b></div>
                   <div class="q-price__row"><span>Personal Account:</span><b data-p="5">£ 0.00</b></div>
                   <div class="q-price__row"><span>Business Account:</span><b data-p="7">£ 0.00</b></div></div>
-                <button type="button" class="x-btn x-btn--red q-book">Book Now</button>
+                <button type="button" class="x-btn x-btn--red q-book">Book Now <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </article>
-              <article class="q-card" data-uplift="10" data-extra="0" data-name="Electric Saloon" data-cars="Tesla, Kia Niro, Kia EV6" data-pax="3" data-lug="2" data-hand="2">
+              <article class="q-card" data-type="saloon" data-uplift="10" data-extra="0" data-name="Electric Saloon" data-cars="Tesla, Kia Niro, Kia EV6" data-pax="3" data-lug="2" data-hand="2">
                 <div class="q-card__img"><img src="fleet-electric-hd.png" alt="Electric Saloon" width="800" height="450" loading="lazy" /></div>
                 <h3>Electric Saloon</h3><p class="q-cars">(Tesla, Kia Niro, Kia EV6)</p>
                 <ul class="q-specs"><li><span>Passengers:</span><b>03</b></li><li><span>Luggage:</span><b>02</b></li><li><span>Hand Carry:</span><b>02</b></li></ul>
                 <div class="q-price"><div class="q-price__main"><span data-trip>One Way</span>: <b data-p="0">£ 0.00</b></div>
                   <div class="q-price__row"><span>Personal Account:</span><b data-p="5">£ 0.00</b></div>
                   <div class="q-price__row"><span>Business Account:</span><b data-p="7">£ 0.00</b></div></div>
-                <button type="button" class="x-btn x-btn--red q-book">Book Now</button>
+                <button type="button" class="x-btn x-btn--red q-book">Book Now <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </article>
-              <article class="q-card" data-uplift="30" data-extra="0" data-name="Executive Saloon" data-cars="Mercedes-Benz E-Class, BMW 5 Series" data-pax="3" data-lug="2" data-hand="2">
+              <article class="q-card" data-type="saloon" data-uplift="30" data-extra="0" data-name="Executive Saloon" data-cars="Mercedes-Benz E-Class, BMW 5 Series" data-pax="3" data-lug="2" data-hand="2">
                 <div class="q-card__img"><img src="fleet-executive-hd.png" alt="Executive Saloon" width="800" height="450" loading="lazy" /></div>
                 <h3>Executive Saloon</h3><p class="q-cars">(Mercedes-Benz E-Class, BMW 5 Series)</p>
                 <ul class="q-specs"><li><span>Passengers:</span><b>03</b></li><li><span>Luggage:</span><b>02</b></li><li><span>Hand Carry:</span><b>02</b></li></ul>
                 <div class="q-price"><div class="q-price__main"><span data-trip>One Way</span>: <b data-p="0">£ 0.00</b></div>
                   <div class="q-price__row"><span>Personal Account:</span><b data-p="5">£ 0.00</b></div>
                   <div class="q-price__row"><span>Business Account:</span><b data-p="7">£ 0.00</b></div></div>
-                <button type="button" class="x-btn x-btn--red q-book">Book Now</button>
+                <button type="button" class="x-btn x-btn--red q-book">Book Now <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </article>
-              <article class="q-card" data-uplift="100" data-extra="0" data-name="Luxury Saloon" data-cars="Mercedes-Benz S-Class" data-pax="3" data-lug="2" data-hand="2">
+              <article class="q-card" data-type="saloon" data-uplift="100" data-extra="0" data-name="Luxury Saloon" data-cars="Mercedes-Benz S-Class" data-pax="3" data-lug="2" data-hand="2">
                 <div class="q-card__img"><img src="fleet-luxury-hd.png" alt="Luxury Saloon" width="800" height="450" loading="lazy" /></div>
                 <h3>Luxury Saloon</h3><p class="q-cars">(Mercedes-Benz S-Class)</p>
                 <ul class="q-specs"><li><span>Passengers:</span><b>03</b></li><li><span>Luggage:</span><b>02</b></li><li><span>Hand Carry:</span><b>02</b></li></ul>
                 <div class="q-price"><div class="q-price__main"><span data-trip>One Way</span>: <b data-p="0">£ 0.00</b></div>
                   <div class="q-price__row"><span>Personal Account:</span><b data-p="5">£ 0.00</b></div>
                   <div class="q-price__row"><span>Business Account:</span><b data-p="7">£ 0.00</b></div></div>
-                <button type="button" class="x-btn x-btn--red q-book">Book Now</button>
+                <button type="button" class="x-btn x-btn--red q-book">Book Now <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </article>
-              <article class="q-card" data-uplift="30" data-extra="0" data-name="MPV" data-cars="Volkswagen Sharan or Similar" data-pax="5" data-lug="4" data-hand="4">
+              <article class="q-card" data-type="mpv" data-uplift="30" data-extra="0" data-name="MPV" data-cars="Volkswagen Sharan or Similar" data-pax="5" data-lug="4" data-hand="4">
                 <div class="q-card__img"><img src="fleet-mpv-hd.png" alt="MPV" width="800" height="450" loading="lazy" /><span class="q-badge">Baby Seat Available</span></div>
                 <h3>MPV</h3><p class="q-cars">(Volkswagen Sharan or Similar)</p>
                 <ul class="q-specs"><li><span>Passengers:</span><b>05</b></li><li><span>Luggage:</span><b>04</b></li><li><span>Hand Carry:</span><b>04</b></li></ul>
                 <div class="q-price"><div class="q-price__main"><span data-trip>One Way</span>: <b data-p="0">£ 0.00</b></div>
                   <div class="q-price__row"><span>Personal Account:</span><b data-p="5">£ 0.00</b></div>
                   <div class="q-price__row"><span>Business Account:</span><b data-p="7">£ 0.00</b></div></div>
-                <button type="button" class="x-btn x-btn--red q-book">Book Now</button>
+                <button type="button" class="x-btn x-btn--red q-book">Book Now <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </article>
-              <article class="q-card" data-uplift="40" data-extra="0" data-name="MPV8 Minibus" data-cars="Ford Touneo or similar" data-pax="8" data-lug="6" data-hand="6">
+              <article class="q-card" data-type="mpv" data-uplift="40" data-extra="0" data-name="MPV8 Minibus" data-cars="Ford Touneo or similar" data-pax="8" data-lug="6" data-hand="6">
                 <div class="q-card__img"><img src="fleet-mpv8-hd.png" alt="MPV8 Minibus" width="800" height="450" loading="lazy" /><span class="q-badge">Baby Seat Available</span></div>
                 <h3>MPV8 Minibus</h3><p class="q-cars">(Ford Touneo or similar)</p>
                 <ul class="q-specs"><li><span>Passengers:</span><b>08</b></li><li><span>Luggage:</span><b>06</b></li><li><span>Hand Carry:</span><b>06</b></li></ul>
                 <div class="q-price"><div class="q-price__main"><span data-trip>One Way</span>: <b data-p="0">£ 0.00</b></div>
                   <div class="q-price__row"><span>Personal Account:</span><b data-p="5">£ 0.00</b></div>
                   <div class="q-price__row"><span>Business Account:</span><b data-p="7">£ 0.00</b></div></div>
-                <button type="button" class="x-btn x-btn--red q-book">Book Now</button>
+                <button type="button" class="x-btn x-btn--red q-book">Book Now <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </article>
-              <article class="q-card" data-uplift="90" data-extra="0" data-name="Executive MPV" data-cars="Mercedes Benz Vito or Similar" data-pax="6" data-lug="6" data-hand="6">
+              <article class="q-card" data-type="mpv" data-uplift="90" data-extra="0" data-name="Executive MPV" data-cars="Mercedes Benz Vito or Similar" data-pax="6" data-lug="6" data-hand="6">
                 <div class="q-card__img"><img src="fleet-execmpv-hd.png" alt="Executive MPV" width="800" height="450" loading="lazy" /><span class="q-badge">Baby Seat Available</span></div>
                 <h3>Executive MPV</h3><p class="q-cars">(Mercedes Benz Vito or Similar)</p>
                 <ul class="q-specs"><li><span>Passengers:</span><b>06</b></li><li><span>Luggage:</span><b>06</b></li><li><span>Hand Carry:</span><b>06</b></li></ul>
                 <div class="q-price"><div class="q-price__main"><span data-trip>One Way</span>: <b data-p="0">£ 0.00</b></div>
                   <div class="q-price__row"><span>Personal Account:</span><b data-p="5">£ 0.00</b></div>
                   <div class="q-price__row"><span>Business Account:</span><b data-p="7">£ 0.00</b></div></div>
-                <button type="button" class="x-btn x-btn--red q-book">Book Now</button>
+                <button type="button" class="x-btn x-btn--red q-book">Book Now <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </article>
-              <article class="q-card" data-uplift="20" data-extra="1" data-name="12-Seater Minibuses" data-cars="Group airport transfers, tours, weddings" data-pax="12" data-lug="0" data-hand="0">
+              <article class="q-card" data-type="bus" data-uplift="20" data-extra="1" data-name="12-Seater Minibuses" data-cars="Group airport transfers, tours, weddings" data-pax="12" data-lug="0" data-hand="0">
                 <div class="q-card__img"><img src="fleet-minibus12-hd.png" alt="12-Seater Minibuses" width="800" height="450" loading="lazy" /></div>
                 <h3>12-Seater Minibuses</h3><p class="q-cars">(Group airport transfers, tours, weddings)</p>
                 <ul class="q-specs"><li><span>Passengers:</span><b>12</b></li><li><span>Luggage:</span><b>Ample luggage space</b></li></ul>
                 <div class="q-price"><div class="q-price__main"><span data-trip>One Way</span>: <b data-p="0">£ 0.00</b></div>
                   <div class="q-price__row"><span>Personal Account:</span><b data-p="5">£ 0.00</b></div>
                   <div class="q-price__row"><span>Business Account:</span><b data-p="7">£ 0.00</b></div></div>
-                <button type="button" class="x-btn x-btn--red q-book">Book Now</button>
+                <button type="button" class="x-btn x-btn--red q-book">Book Now <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </article>
-              <article class="q-card" data-uplift="50" data-extra="1" data-name="16-Seater Minibuses" data-cars="Group transfers, conferences, long-distance trips" data-pax="16" data-lug="0" data-hand="0">
+              <article class="q-card" data-type="bus" data-uplift="50" data-extra="1" data-name="16-Seater Minibuses" data-cars="Group transfers, conferences, long-distance trips" data-pax="16" data-lug="0" data-hand="0">
                 <div class="q-card__img"><img src="fleet-minibus16-hd.png" alt="16-Seater Minibuses" width="800" height="450" loading="lazy" /></div>
                 <h3>16-Seater Minibuses</h3><p class="q-cars">(Group transfers, conferences, long-distance trips)</p>
                 <ul class="q-specs"><li><span>Passengers:</span><b>16</b></li><li><span>Luggage:</span><b>Large luggage capacity</b></li></ul>
                 <div class="q-price"><div class="q-price__main"><span data-trip>One Way</span>: <b data-p="0">£ 0.00</b></div>
                   <div class="q-price__row"><span>Personal Account:</span><b data-p="5">£ 0.00</b></div>
                   <div class="q-price__row"><span>Business Account:</span><b data-p="7">£ 0.00</b></div></div>
-                <button type="button" class="x-btn x-btn--red q-book">Book Now</button>
+                <button type="button" class="x-btn x-btn--red q-book">Book Now <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </article>
               
           </div>
@@ -913,16 +1039,46 @@
       <!-- Step 3: Booking Form -->
       <section class="x-sec q-step" id="step-form" hidden>
         <div class="x-wrap">
+          <ol class="q-steps" aria-label="Booking steps"><li class="is-done"><button type="button" data-go="1"><span class="q-steps__n">1</span><span class="q-steps__l"><small>Step 1</small>Journey</span></button></li><li class="is-done"><button type="button" data-go="2"><span class="q-steps__n">2</span><span class="q-steps__l"><small>Step 2</small>Vehicle</span></button></li><li class="is-on" aria-current="step"><span class="q-steps__b"><span class="q-steps__n">3</span><span class="q-steps__l"><small>Step 3</small>Details<span class="q-hide-m"> &amp; Payment</span></span></span></li></ol>
           <div class="q-head"><h1 class="x-h2">Booking Form</h1><p class="x-lead">Prices are based on per vehicle not per passengers</p></div>
-          <form class="q-final" onsubmit="event.preventDefault();" novalidate>
-            <div class="q-panel">
-              <div class="q-col">
-                <h2 class="q-h">Ride Information</h2>
+          <form class="q-final" id="q-final" onsubmit="event.preventDefault();" novalidate>
+            <div class="q-main">
+              <div class="q-card2">
+                <div class="q-card2__h"><h2 class="q-h"><span class="q-h__n">1</span>Ride Information</h2><button type="button" class="q-link" data-go="1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Edit</button></div>
                 <div class="q-ro"><label>Pick Up Location</label><div id="r-from"></div></div>
                 <div class="q-ro" id="r-via-w" hidden><label>Coming From</label><div id="r-via"></div></div>
                 <div class="q-ro"><label>Dropoff Location</label><div id="r-to"></div></div>
                 <div class="q-ro2"><div class="q-ro"><label>Pickup Date</label><div id="r-date"></div></div><div class="q-ro"><label>Pickup Time</label><div id="r-time"></div></div></div>
                 <div class="q-ro2" id="r-ret-w" hidden><div class="q-ro"><label>Return Date</label><div id="r-rdate"></div></div><div class="q-ro"><label>Return Time</label><div id="r-rtime"></div></div></div>
+              </div>
+              <div class="q-card2">
+                <div class="q-card2__h"><h2 class="q-h"><span class="q-h__n">2</span>Passenger Details</h2></div>
+                <div class="x-field"><label for="p-name">Name</label><input id="p-name" placeholder="Enter your name" autocomplete="name" required /></div>
+                <div class="x-field"><label for="p-email">Email</label><input id="p-email" type="email" placeholder="Enter your email" autocomplete="email" required /></div>
+                <div class="q-two">
+                  <div class="x-field"><label for="p-mob">Mobile Number</label><input id="p-mob" type="tel" placeholder="Enter your Mobile Number" autocomplete="tel" required /></div>
+                  <div class="x-field"><label for="p-ph">Phone Number</label><input id="p-ph" type="tel" placeholder="Enter your Phone number" /></div>
+                </div>
+                <div class="x-field" id="p-flight-w" hidden><label for="p-flight">Flight Number</label><input id="p-flight" placeholder="Enter your flight number" /></div>
+                <div class="q-counts"><div class="q-count"><span class="q-count__l">Passengers</span><div class="q-count__c"><button type="button" aria-label="Decrease Passengers" data-dec="c-pax">−</button><output id="c-pax">1</output><button type="button" aria-label="Increase Passengers" data-inc="c-pax">+</button></div></div><div class="q-count"><span class="q-count__l">Hand Luggage</span><div class="q-count__c"><button type="button" aria-label="Decrease Hand Luggage" data-dec="c-hand">−</button><output id="c-hand">0</output><button type="button" aria-label="Increase Hand Luggage" data-inc="c-hand">+</button></div></div><div class="q-count"><span class="q-count__l">Luggage</span><div class="q-count__c"><button type="button" aria-label="Decrease Luggage" data-dec="c-lug">−</button><output id="c-lug">0</output><button type="button" aria-label="Increase Luggage" data-inc="c-lug">+</button></div></div></div>
+                <div class="x-field"><label for="p-note">Driver Note</label><textarea id="p-note" rows="4"></textarea></div>
+              </div>
+              <div class="q-card2">
+                <div class="q-card2__h"><h2 class="q-h"><span class="q-h__n">3</span>Payment</h2><span class="q-secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Secure checkout</span></div>
+                <div class="q-pay__row">
+                  <span class="q-pay__l">Payment Method:</span>
+                  <label class="q-radio"><input type="radio" name="pm" value="stripe" checked /><span>Credit/Debit Card (Stripe)</span></label>
+                  <label class="q-radio is-off"><input type="radio" name="pm" value="paypal" disabled /><span>PayPal</span></label>
+                </div>
+                <label class="x-check q-terms"><input type="checkbox" id="p-terms" required /><span><em>I accept the <a href="#" data-toast>terms and conditions</a> &amp; <a href="#" data-toast>privacy policy</a></em></span></label>
+              </div>
+            </div>
+            <aside class="q-side" aria-label="Your booking">
+              <div class="q-sumcard">
+                <div class="q-sumcard__img"><img id="s-img" src="fleet-saloon-hd.png" alt="" width="800" height="450" /></div>
+                <div class="q-sumcard__veh"><b id="s-name"></b><span id="s-cars"></span><button type="button" class="q-link" data-go="2">Change</button></div>
+                <ul class="q-route"><li><i></i><span id="s-from"></span></li><li id="s-via-w" hidden><i></i><span id="s-via"></span></li><li><i></i><span id="s-to"></span></li></ul>
+                <p class="q-when"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span id="s-when"></span></p>
                 <h3 class="q-h3">Promotional Code</h3>
                 <div class="q-promo"><input type="text" placeholder="Enter code" aria-label="Promotional Code" oninput="this.value=this.value.toUpperCase()" /><button type="button" class="x-btn" data-toast>Apply</button></div>
                 <div class="q-sum">
@@ -933,61 +1089,62 @@
                   <div class="q-sum__r" id="s-air-w" hidden><span>Airport Pickup Fee</span><b>£ 8.00</b></div>
                   <div class="q-sum__r q-sum__t"><span>Total</span><b id="s-total"></b></div>
                 </div>
+                <button type="submit" class="x-btn x-btn--red x-btn--lg q-proceed">Proceed to Payment <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                <p class="q-fine"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Fixed price. No hidden charges.</p>
               </div>
-              <div class="q-col">
-                <h2 class="q-h">Passenger Details</h2>
-                <div class="x-field"><label for="p-name">Name</label><input id="p-name" placeholder="Enter your name" autocomplete="name" required /></div>
-                <div class="x-field"><label for="p-email">Email</label><input id="p-email" type="email" placeholder="Enter your email" autocomplete="email" required /></div>
-                <div class="q-two">
-                  <div class="x-field"><label for="p-mob">Mobile Number</label><input id="p-mob" type="tel" placeholder="Enter your Mobile Number" autocomplete="tel" required /></div>
-                  <div class="x-field"><label for="p-ph">Phone Number</label><input id="p-ph" type="tel" placeholder="Enter your Phone number" /></div>
-                </div>
-                <div class="x-field" id="p-flight-w" hidden><label for="p-flight">Flight Number</label><input id="p-flight" placeholder="Enter your flight number" /></div>
-                <div class="q-counts"><div class="q-count"><span class="q-count__l">Passengers</span><div class="q-count__c"><button type="button" aria-label="Decrease Passengers" data-dec="c-pax">−</button><output id="c-pax">1</output><button type="button" aria-label="Increase Passengers" data-inc="c-pax">+</button></div></div><div class="q-count"><span class="q-count__l">Hand Luggage</span><div class="q-count__c"><button type="button" aria-label="Decrease Hand Luggage" data-dec="c-hand">−</button><output id="c-hand">0</output><button type="button" aria-label="Increase Hand Luggage" data-inc="c-hand">+</button></div></div><div class="q-count"><span class="q-count__l">Luggage</span><div class="q-count__c"><button type="button" aria-label="Decrease Luggage" data-dec="c-lug">−</button><output id="c-lug">0</output><button type="button" aria-label="Increase Luggage" data-inc="c-lug">+</button></div></div></div>
-                <div class="x-field"><label for="p-note">Driver Note</label><textarea id="p-note" rows="5"></textarea></div>
-              </div>
-            </div>
-            <div class="q-pay">
-              <h2 class="q-h">Payment</h2>
-              <div class="q-pay__row">
-                <span class="q-pay__l">Payment Method:</span>
-                <label class="q-radio"><input type="radio" name="pm" value="stripe" checked /><span>Credit/Debit Card (Stripe)</span></label>
-                <label class="q-radio is-off"><input type="radio" name="pm" value="paypal" disabled /><span>PayPal</span></label>
-              </div>
-              <label class="x-check q-terms"><input type="checkbox" required /><span><em>I accept the <a href="#" data-toast>terms and conditions</a> &amp; <a href="#" data-toast>privacy policy</a></em></span></label>
-              <button type="submit" class="x-btn x-btn--red x-btn--lg" data-toast>Proceed to Payment <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-            </div>
+            </aside>
           </form>
+          <div class="q-mbar" id="q-mbar"><div><small>Total</small><b id="m-total"></b></div><button type="button" class="x-btn x-btn--red" onclick="document.querySelector('.q-proceed').click()">Proceed to Payment <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
         </div>
       </section>
     </main>
     <script>
     (function(){
-      var q=new URLSearchParams(location.search), pick=q.get("pickup_location"), drop=q.get("dropoff_location");
       var S=function(id){return document.getElementById(id);};
-      function show(id){["step-start","step-quotes","step-form"].forEach(function(x){S(x).hidden=x!==id;});window.scrollTo({top:0,behavior:"smooth"});}
-      if(!(pick&&drop)){show("step-start");return;}
+      var q=new URLSearchParams(location.search), pick=q.get("pickup_location"), drop=q.get("dropoff_location");
+      var steps={1:"step-start",2:"step-quotes",3:"step-form"}, cur=1, chosen=null;
+      function show(n,push){n=+n;if(n===3&&!chosen)n=2;if(n>=2&&!(pick&&drop))n=1;cur=n;
+        Object.keys(steps).forEach(function(k){S(steps[k]).hidden=+k!==n;});
+        document.body.classList.toggle("q-on3",n===3);
+        if(push)history.pushState({s:n},"","#step-"+n); window.scrollTo({top:0,behavior:"smooth"});}
+      window.addEventListener("popstate",function(e){show(e.state&&e.state.s||((location.hash.match(/step-(\d)/)||[])[1])||(pick&&drop?2:1),false);});
+      document.addEventListener("click",function(e){var g=e.target.closest("[data-go]");if(g){e.preventDefault();show(g.dataset.go,true);}});
+      // prefill step 1 from the URL so "Edit journey" keeps what was entered
+      ["pickup_location:f-pick","dropoff_location:f-drop","via:f-via","pickup_date:f-date","return_date:f-rdate"].forEach(function(m){m=m.split(":");var v=q.get(m[0]);if(v&&S(m[1]))S(m[1]).value=v;});
+      ["pickup_time:f-time","return_time:f-rtime"].forEach(function(m){m=m.split(":");var v=q.get(m[0]);if(v&&S(m[1]))S(m[1]).value=v;});
+      if(q.get("should_return")==="true"&&S("f-return")){S("f-return").checked=true;S("f-return").dispatchEvent(new Event("change"));}
+      if(q.get("via")&&S("f-addvia")){S("f-addvia").checked=true;S("f-addvia").dispatchEvent(new Event("change"));}
+      if(!(pick&&drop)){show(1,false);return;}
       var ret=q.get("should_return")==="true", via=q.get("via"), d=q.get("pickup_date"), t=q.get("pickup_time");
       var isAir=/airport|heathrow|gatwick|stansted|luton|southend|city airport|\b(lhr|lgw|stn|ltn|lcy|sen)\b/i.test(pick+" "+drop), airPick=/airport|heathrow|gatwick|stansted|luton|southend/i.test(pick);
-      S("t-from").textContent=pick; S("t-to").textContent=drop; S("t-dist").textContent=(ret?"31.6":"15.8")+" miles"; S("t-time").textContent=ret?"1 hr 30 mins":"45 mins"; S("t-airport").hidden=!airPick;
+      var dd=d?new Date(d+"T00:00"):null, dTxt=dd?dd.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):"—", sTxt=dd?dd.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}):"";
+      S("t-from").textContent=pick; S("t-to").textContent=drop; S("t-via-w").hidden=!via; if(via)S("t-via").textContent=via;
+      S("t-dist").textContent=(ret?"31.6":"15.8")+" miles"; S("t-time").textContent=ret?"1 hr 30 mins":"45 mins"; S("t-when").textContent=(sTxt?sTxt+", ":"")+(t||""); S("t-airport").hidden=!airPick;
       var base=65, sur=0.2, f=function(n){return "£ "+n.toFixed(2);};
+      document.querySelectorAll(".q-filters button").forEach(function(b){b.addEventListener("click",function(){
+        document.querySelectorAll(".q-filters button").forEach(function(x){x.classList.toggle("is-on",x===b);});
+        document.querySelectorAll(".q-card").forEach(function(c){c.hidden=b.dataset.f!=="all"&&c.dataset.type!==b.dataset.f;});});});
       document.querySelectorAll(".q-card").forEach(function(c){
-        var p=base+(+c.dataset.uplift); if(+c.dataset.extra) p+=p*(+c.dataset.extra); p+=p*sur; if(ret)p*=2; c.dataset.price=p;
+        var p=base+(+c.dataset.uplift); if(+c.dataset.extra) p+=p*(+c.dataset.extra); p+=p*sur; if(ret)p*=2;
         c.querySelector("[data-trip]").textContent=ret?"Round Trip":"One Way";
         c.querySelectorAll("[data-p]").forEach(function(b){b.textContent=f(p-p*(+b.dataset.p)/100);});
         c.querySelector(".q-book").addEventListener("click",function(){
+          chosen=c; document.querySelectorAll(".q-card").forEach(function(x){x.classList.toggle("is-sel",x===c);});
           S("r-from").textContent=pick; S("r-to").textContent=drop; S("r-via-w").hidden=!via; if(via)S("r-via").textContent=via;
-          var dd=d?new Date(d+"T00:00"):null; S("r-date").textContent=dd?dd.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):"—"; S("r-time").textContent=t||"—";
+          S("r-date").textContent=dTxt; S("r-time").textContent=t||"—";
           S("r-ret-w").hidden=!ret; if(ret){S("r-rdate").textContent=q.get("return_date")||"—";S("r-rtime").textContent=q.get("return_time")||"—";}
-          S("s-veh").textContent=c.dataset.name+" ("+c.dataset.cars+")"; S("s-fare").textContent=f(p); S("s-air-w").hidden=!airPick; S("s-total").textContent=f(p+(airPick?8:0));
+          S("s-img").src=c.querySelector("img").getAttribute("src"); S("s-img").alt=c.dataset.name; S("s-name").textContent=c.dataset.name; S("s-cars").textContent=c.dataset.cars;
+          S("s-from").textContent=pick; S("s-to").textContent=drop; S("s-via-w").hidden=!via; if(via)S("s-via").textContent=via;
+          S("s-when").textContent=dTxt+(t?" at "+t:"")+(ret?" · Return "+(q.get("return_date")||"")+" "+(q.get("return_time")||""):"");
+          S("s-veh").textContent=c.dataset.name+" ("+c.dataset.cars+")"; S("s-fare").textContent=f(p); S("s-air-w").hidden=!airPick; S("s-total").textContent=S("m-total").textContent=f(p+(airPick?8:0));
           S("p-flight-w").hidden=!isAir;
           var mx={"c-pax":+c.dataset.pax,"c-hand":+c.dataset.hand||+c.dataset.pax,"c-lug":+c.dataset.lug||+c.dataset.pax};
           document.querySelectorAll("[data-inc],[data-dec]").forEach(function(btn){btn.onclick=function(){var id=btn.dataset.inc||btn.dataset.dec,o=S(id),v=+o.textContent+(btn.dataset.inc?1:-1),mn=id==="c-pax"?1:0;o.textContent=Math.max(mn,Math.min(mx[id],v));};});
           S("c-pax").textContent=1;S("c-hand").textContent=0;S("c-lug").textContent=0;
-          show("step-form");
+          show(3,true);
         });
       });
-      show("step-quotes");
+      var h=(location.hash.match(/step-(\d)/)||[])[1]; show(h==="1"?1:2,false); history.replaceState({s:cur},"","#step-"+cur);
     })();
     </script>
 
