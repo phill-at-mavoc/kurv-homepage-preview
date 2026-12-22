@@ -1346,5 +1346,20 @@
       })();
     </script>
   <script>(function(){var m=document.querySelector(".x-mx");if(!m)return;var on=function(k){m.querySelectorAll("[data-pane]").forEach(function(e){e.classList.toggle("is-on",e.getAttribute("data-pane")===k);});};m.querySelectorAll(".x-mx__tab").forEach(function(t){t.addEventListener("mouseenter",function(){on(t.dataset.pane);});t.addEventListener("focus",function(){on(t.dataset.pane);});});})();</script>
+<script>/* kurv-ticker: desktop only. Turns the Elfsight banner carousel into a continuous ticker; mobile keeps Elfsight's own carousel. */
+(function(){var mq=window.matchMedia("(min-width: 1024px)"),still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var box=document.querySelector(".x-elfsight--banner");if(!box||still)return;var SPEED=40;
+function start(){if(!mq.matches)return true;var root=box.querySelector(".es-embed-root"),sr=root&&root.shadowRoot;if(!sr)return false;
+var sw=sr.querySelector(".swiper"),wrap=sr.querySelector(".swiper-wrapper");if(!sw||!wrap||wrap.children.length<2)return false;
+if(wrap.dataset.kTicker)return true;wrap.dataset.kTicker="1";
+try{if(sw.swiper)sw.swiper.destroy(false,false);}catch(e){}
+var orig=[].slice.call(wrap.children);orig.forEach(function(s){var c=s.cloneNode(true);c.setAttribute("aria-hidden","true");wrap.appendChild(c);});
+wrap.style.transition="none";sw.style.webkitMaskImage=sw.style.maskImage="linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)";wrap.style.willChange="transform";var x=0,last=0,paused=false,vis=true;
+sw.addEventListener("mouseenter",function(){paused=true});sw.addEventListener("mouseleave",function(){paused=false});
+if("IntersectionObserver"in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(box);
+function loopW(){return orig[orig.length-1].offsetLeft+orig[orig.length-1].offsetWidth-orig[0].offsetLeft+(parseFloat(getComputedStyle(orig[0]).marginRight)||0);}
+function tick(t){if(last&&!paused&&vis&&!document.hidden){x+=SPEED*Math.min(t-last,64)/1000;var w=loopW();if(w>0&&x>=w)x-=w;wrap.style.transform="translate3d("+(-x)+"px,0,0)";}last=t;requestAnimationFrame(tick);}
+requestAnimationFrame(tick);return true;}
+if(start())return;var n=0,iv=setInterval(function(){if(start()||++n>200)clearInterval(iv);},300);})();</script>
 </body>
 </html>
