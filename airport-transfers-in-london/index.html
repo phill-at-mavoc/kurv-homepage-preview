@@ -628,8 +628,8 @@
       }
       /* Seaport page additions */
       .s-ap__code svg { width: 24px; height: 24px; color: #f0566b; }
-      .s-link { color: #fff; text-decoration: underline; text-decoration-color: var(--x-red); text-underline-offset: 3px; }
-      .s-link:hover { color: var(--x-red2); }
+      .s-link { color: #fff; font-weight: 600; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color .2s, text-decoration-color .2s; }
+      .s-link:hover { color: #fff; text-decoration-color: rgba(255,255,255,.55); }
       .s-steps--5 { grid-template-columns: repeat(6, minmax(0,1fr)); }
       .s-steps--5 .s-step { grid-column: span 2; }
       .s-steps--5 .s-step:nth-child(4), .s-steps--5 .s-step:nth-child(5) { grid-column: span 3; }
@@ -641,8 +641,8 @@
       @media (max-width: 700px) { #faq.s-faq-sec { padding-bottom: 56px; } .s-cta { padding-bottom: 24px; } .s-bul li { font-size: 14px; } .s-ideal__card .s-bul + .x-btn { margin-top: 24px; } }
 
       /* Heathrow airport subpage additions */
-      .s-hero__p a, .k-copy a, .s-panel__copy p a, .x-cta__p a, .x-faq details p a { color: #fff; text-decoration: underline; text-decoration-color: var(--x-red); text-underline-offset: 3px; }
-      .s-hero__p a:hover, .k-copy a:hover, .s-panel__copy p a:hover, .x-cta__p a:hover { color: var(--x-red2); }
+      .s-hero__p a, .k-copy a, .s-panel__copy p a, .x-cta__p a, .x-faq details p a { color: #fff; font-weight: 600; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color .2s, text-decoration-color .2s; }
+      .s-hero__p a:hover, .k-copy a:hover, .s-panel__copy p a:hover, .x-cta__p a:hover, .x-faq details p a:hover { color: #fff; text-decoration-color: rgba(255,255,255,.55); }
       .s-hero__p + .s-hero__p { margin-top: 10px; }
       .k-from { display: inline-block; line-height: 1.5; margin-top: 22px; padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(224,33,63,.45); background: rgba(200,16,46,.12); color: #e4e4e7; font-size: 15px; }
       .k-from strong { font: 600 22px/1 var(--x-head); color: #fff; }
@@ -675,13 +675,15 @@
       .s-step--plain::before { margin-bottom: 14px; }
       .s-step--plain p { color: #d6d6db; }
       .k-help { margin-top: 28px; color: #d6d6db; text-align: center; }
-      .k-help a { color: #fff; font-weight: 600; text-decoration: underline; text-decoration-color: var(--x-red); text-underline-offset: 3px; white-space: nowrap; }
+      .k-help a { color: #fff; font-weight: 600; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color .2s, text-decoration-color .2s; white-space: nowrap; }
+      .k-help a:hover { color: #fff; text-decoration-color: rgba(255,255,255,.55); }
       .k-veh-grid { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,.8fr); gap: 24px; align-items: stretch; }
       .k-veh-grid .s-media { min-height: 0; }
       .k-card { padding: clamp(28px, 4.5vw, 48px); border-radius: var(--x-r2); border: 1px solid var(--x-line); background: radial-gradient(620px 320px at 100% 0%, rgba(200,16,46,.16), transparent 70%), linear-gradient(160deg, #18181b 0%, #0f0f11 100%); }
       .k-card .x-h2 { margin: 0 0 16px; }
       .k-card p { color: #c4c4cb; line-height: 1.75; max-width: 820px; }
-      .k-card p a { color: #fff; text-decoration: underline; text-decoration-color: var(--x-red); text-underline-offset: 3px; }
+      .k-card p a { color: #fff; font-weight: 600; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color .2s, text-decoration-color .2s; }
+      .k-card p a:hover { color: #fff; text-decoration-color: rgba(255,255,255,.55); }
       .s-ap { color: inherit; }
       a.s-ap:hover p { color: #fff; }
       .s-ap--hub .s-ap__code { background: var(--x-red); border-color: var(--x-red); }
@@ -704,9 +706,8 @@
       .k-terms--3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
       .k-term h3 a { color: #fff; text-decoration: none; background-image: linear-gradient(var(--x-red), var(--x-red)); background-size: 0 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .3s var(--x-ease), color .2s; }
       .k-term h3 a::after { content: " →"; color: #f0566b; }
-      .k-term h3 a:hover { color: var(--x-red2); }
-      .k-tbl td a { color: #fff; text-decoration: underline; text-decoration-color: var(--x-red); text-underline-offset: 3px; white-space: nowrap; }
-      .k-tbl td a:hover { color: var(--x-red2); }
+      .k-tbl td a { color: #fff; font-weight: 600; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color .2s, text-decoration-color .2s; white-space: nowrap; }
+      .k-tbl td a:hover { color: #fff; text-decoration-color: rgba(255,255,255,.55); }
       .k-tbl td strong { color: #fff; font-weight: 600; }
       .k-steps3 .s-step h3 { font-size: 19px; }
       .k-steps3 .s-step { background: radial-gradient(420px 240px at 0% 0%, rgba(200,16,46,.12), transparent 70%), linear-gradient(160deg, #18181b 0%, #0f0f11 100%); border-color: var(--x-line); }
