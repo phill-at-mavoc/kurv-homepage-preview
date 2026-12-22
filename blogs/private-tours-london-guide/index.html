@@ -73,6 +73,8 @@
       .x-dd { position: relative; }
       .x-dd__menu { position: absolute; top: calc(100% + 8px); left: 0; min-width: 220px; padding: 8px; background: rgba(20,20,22,.96); border: 1px solid var(--x-line); border-radius: var(--x-r); box-shadow: 0 24px 48px rgba(0,0,0,.5); opacity: 0; visibility: hidden; transform: translateY(-4px); transition: all .2s var(--x-ease); }
       .x-dd:hover .x-dd__menu, .x-dd:focus-within .x-dd__menu, .x-dd.is-open .x-dd__menu { opacity: 1; visibility: visible; transform: none; }
+      .x-dd__menu { pointer-events: none; } .x-dd:not(:hover):not(:focus-within):not(.is-open) .x-dd__menu * { visibility: hidden !important; }
+      .x-dd:hover .x-dd__menu, .x-dd:focus-within .x-dd__menu, .x-dd.is-open .x-dd__menu { pointer-events: auto; }
       .x-dd__menu a { display: block; padding: 10px 12px; border-radius: 10px; font-size: 14px; color: #d6d6db; }
       .x-dd__menu a:hover { background: rgba(255,255,255,.06); color: #fff; }
       .x-hactions { display: flex; gap: 8px; margin-left: auto; }
