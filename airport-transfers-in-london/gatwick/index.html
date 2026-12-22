@@ -1393,17 +1393,5 @@
       })();
     </script>
   <script>(function(){var m=document.querySelector(".x-mx");if(!m)return;var on=function(k){m.querySelectorAll("[data-pane]").forEach(function(e){e.classList.toggle("is-on",e.getAttribute("data-pane")===k);});};m.querySelectorAll(".x-mx__tab").forEach(function(t){t.addEventListener("mouseenter",function(){on(t.dataset.pane);});t.addEventListener("focus",function(){on(t.dataset.pane);});});})();</script>
-<script>/* Elfsight banner autoplay: advances the review carousel every 5s, pauses on hover/touch and when off-screen */
-(function(){var box=document.querySelector(".x-elfsight--banner");if(!box||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-var paused=false,visible=true;box.addEventListener("mouseenter",function(){paused=true});box.addEventListener("mouseleave",function(){paused=false});
-box.addEventListener("touchstart",function(){paused=true;clearTimeout(box._t);box._t=setTimeout(function(){paused=false},6000)},{passive:true});
-if("IntersectionObserver"in window)new IntersectionObserver(function(e){visible=e[0].isIntersecting}).observe(box);
-function sr(){var r=box.querySelector(".es-embed-root");return r&&r.shadowRoot}
-function next(s){var sel=['[aria-label*="next" i]','[class*="arrow"][class*="next" i]','[class*="Next"]','[class*="next-button" i]','[class*="arrow-right" i]'];
-for(var i=0;i<sel.length;i++){var b=s.querySelector(sel[i]);if(b&&b.offsetParent!==null&&!b.disabled&&b.getAttribute("aria-disabled")!=="true"){b.click();return true}}return false}
-function scroller(s){var all=s.querySelectorAll("*");for(var i=0;i<all.length;i++){var e=all[i];if(e.scrollWidth>e.clientWidth+20){var o=getComputedStyle(e).overflowX;if(o==="auto"||o==="scroll")return e}}return null}
-setInterval(function(){if(paused||!visible||document.hidden)return;var s=sr();if(!s)return;if(next(s))return;var sc=scroller(s);if(!sc)return;
-var card=sc.firstElementChild,step=card?card.getBoundingClientRect().width+16:sc.clientWidth*.8;
-if(sc.scrollLeft+sc.clientWidth>=sc.scrollWidth-4)sc.scrollTo({left:0,behavior:"smooth"});else sc.scrollBy({left:step,behavior:"smooth"})},5000);})();</script>
 </body>
 </html>
