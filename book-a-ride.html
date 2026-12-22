@@ -934,8 +934,31 @@
       .x-book .x-btn { gap: 8px; }
       @media (max-width: 480px) { .x-book label em { display: none; } }
     </style>
+      <!-- polish:head -->
+    <link rel="preconnect" href="https://elfsightcdn.com" crossorigin />
+    <link rel="preconnect" href="https://core.service.elfsight.com" crossorigin />
+    <link rel="preconnect" href="https://static.elfsight.com" crossorigin />
+    <link rel="preconnect" href="https://phosphor.utils.elfsightcdn.com" crossorigin />
+    <script src="https://elfsightcdn.com/platform.js" async></script>
+    <script>document.documentElement.classList.add("js-anim");</script>
+    <style>
+      .x-loader { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: #0b0b0c; transition: opacity .45s cubic-bezier(.2,.7,.2,1), visibility .45s; }
+      .x-loader__in { display: grid; justify-items: center; gap: 18px; }
+      .x-loader img { width: 132px; height: auto; opacity: .92; animation: xlPulse 1.6s ease-in-out infinite; }
+      .x-loader__bar { width: 120px; height: 2px; border-radius: 2px; background: rgba(255,255,255,.1); overflow: hidden; }
+      .x-loader__bar::after { content: ""; display: block; width: 40%; height: 100%; background: #c8102e; border-radius: 2px; animation: xlBar 1s cubic-bezier(.4,0,.2,1) infinite; }
+      .x-loader.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+      @keyframes xlBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+      @keyframes xlPulse { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+      .js-anim [data-rv] { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--rv-d, 0ms); }
+      .js-anim [data-rv].is-in { opacity: 1; transform: none; }
+      .x-elfsight { min-height: 120px; }
+      @media (prefers-reduced-motion: reduce) { .x-loader img, .x-loader__bar::after { animation: none; } .js-anim [data-rv] { opacity: 1; transform: none; transition: none; } }
+    </style>
+    <!-- /polish:head -->
   </head>
   <body>
+    <!-- polish:loader --><div class="x-loader" id="x-loader" aria-hidden="true"><div class="x-loader__in"><img src="kurv-logo.png" alt="" width="149" height="28" /><span class="x-loader__bar"></span></div></div><!-- /polish:loader -->
     <div class="x-ribbon" id="ribbon"><b>Design mockup</b> – for review<button type="button" aria-label="Dismiss" onclick="this.parentNode.remove()">×</button></div>
 
     <header class="x-header">
@@ -1413,5 +1436,16 @@ requestAnimationFrame(tick);return true;}
 if(start())return;var n=0,iv=setInterval(function(){if(start()||++n>200)clearInterval(iv);},300);})();</script>
 <script>
 </script>
+<!-- polish:js --><script>(function(){
+var L=document.getElementById("x-loader"),t0=Date.now();
+function done(){if(!L||L.classList.contains("is-done"))return;var w=Math.max(0,350-(Date.now()-t0));setTimeout(function(){L.classList.add("is-done");setTimeout(function(){L&&L.remove();},600);},w);}
+if(document.readyState!=="loading")done();else document.addEventListener("DOMContentLoaded",done);setTimeout(done,1500);
+var sel=".x-sechead,.s-hiw-head,.s-faq-head,.z-center,.z-lead,.s-panel,.s-hiw,.s-ideal,.x-cta,.x-faq details,.s-steps .s-step,.s-feats .s-feat,.z-cards .x-card,.x-svcrail,.x-qa,.x-fleet,.x-foot2__links .x-fcol,.a-split,.b-grid .b-card";
+var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){return !e.closest(".x-dd__menu,.x-loader,header")&&e.getBoundingClientRect().top>innerHeight*.9;});
+if(!("IntersectionObserver"in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var groups=new Map();els.forEach(function(e){var p=e.parentElement,i=groups.get(p)||0;groups.set(p,i+1);e.setAttribute("data-rv","");if(i)e.style.setProperty("--rv-d",Math.min(i,6)*70+"ms");});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("is-in");io.unobserve(x.target);}});},{rootMargin:"0px 0px -8% 0px",threshold:.08});
+els.forEach(function(e){io.observe(e);});
+})();</script><!-- /polish:js -->
 </body>
 </html>

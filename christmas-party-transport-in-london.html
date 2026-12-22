@@ -784,8 +784,31 @@
       /* seasonal end */
     </style>
       <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Christmas Party Transport in London", "serviceType": "Christmas Party Transport in London", "description": "Book Christmas party transport in London for corporate events, family gatherings and festive light tours. Minibus and chauffeur hire available.", "url": "https://www.kurvlondon.com/services/christmas-party-transport-in-london", "areaServed": {"@type": "City", "name": "London"}, "provider": {"@type": "LocalBusiness", "name": "Kurv London", "url": "https://www.kurvlondon.com", "telephone": "+44 20 3876 5544"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.kurvlondon.com/"}, {"@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.kurvlondon.com/services"}, {"@type": "ListItem", "position": 3, "name": "Christmas Party Transport in London", "item": "https://www.kurvlondon.com/services/christmas-party-transport-in-london"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How early should I book Christmas party transport in London?", "acceptedAnswer": {"@type": "Answer", "text": "For weekends in December, we recommend booking at least 3–4 weeks in advance, as vehicles fill up quickly during peak festive season."}}, {"@type": "Question", "name": "Can businesses set up recurring Christmas transport bookings?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — our corporate account holders get priority booking and monthly billing, which is ideal for multiple staff events across December."}}, {"@type": "Question", "name": "Do you provide transport for both office parties and family Christmas events?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, we cover both — from corporate Christmas dos to family gatherings, with vehicles ranging from saloons to 63-seater coaches."}}, {"@type": "Question", "name": "Can I book a Christmas lights tour as a separate service?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, our Christmas Lights Tour is available as its own bookable experience, separate from party transport."}}, {"@type": "Question", "name": "How do I organize Christmas party transport?", "acceptedAnswer": {"@type": "Answer", "text": "Confirm your date, headcount, pickup points, and rough finish time, then book a vehicle sized to your group — the earlier in the season, the more options you'll have."}}, {"@type": "Question", "name": "When should I book Christmas transport in London?", "acceptedAnswer": {"@type": "Answer", "text": "Ideally by mid-October. December weekends fill up fast, especially the two weekends before Christmas."}}]}]}</script>
+      <!-- polish:head -->
+    <link rel="preconnect" href="https://elfsightcdn.com" crossorigin />
+    <link rel="preconnect" href="https://core.service.elfsight.com" crossorigin />
+    <link rel="preconnect" href="https://static.elfsight.com" crossorigin />
+    <link rel="preconnect" href="https://phosphor.utils.elfsightcdn.com" crossorigin />
+    <script src="https://elfsightcdn.com/platform.js" async></script>
+    <script>document.documentElement.classList.add("js-anim");</script>
+    <style>
+      .x-loader { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: #0b0b0c; transition: opacity .45s cubic-bezier(.2,.7,.2,1), visibility .45s; }
+      .x-loader__in { display: grid; justify-items: center; gap: 18px; }
+      .x-loader img { width: 132px; height: auto; opacity: .92; animation: xlPulse 1.6s ease-in-out infinite; }
+      .x-loader__bar { width: 120px; height: 2px; border-radius: 2px; background: rgba(255,255,255,.1); overflow: hidden; }
+      .x-loader__bar::after { content: ""; display: block; width: 40%; height: 100%; background: #c8102e; border-radius: 2px; animation: xlBar 1s cubic-bezier(.4,0,.2,1) infinite; }
+      .x-loader.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+      @keyframes xlBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+      @keyframes xlPulse { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+      .js-anim [data-rv] { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--rv-d, 0ms); }
+      .js-anim [data-rv].is-in { opacity: 1; transform: none; }
+      .x-elfsight { min-height: 120px; }
+      @media (prefers-reduced-motion: reduce) { .x-loader img, .x-loader__bar::after { animation: none; } .js-anim [data-rv] { opacity: 1; transform: none; transition: none; } }
+    </style>
+    <!-- /polish:head -->
   </head>
   <body>
+    <!-- polish:loader --><div class="x-loader" id="x-loader" aria-hidden="true"><div class="x-loader__in"><img src="kurv-logo.png" alt="" width="149" height="28" /><span class="x-loader__bar"></span></div></div><!-- /polish:loader -->
     <div class="x-ribbon" id="ribbon"><b>Design mockup</b> – for review<button type="button" aria-label="Dismiss" onclick="this.parentNode.remove()">×</button></div>
 
     <header class="x-header">
@@ -881,8 +904,7 @@
       <section class="x-reviews k-greviews" data-sec="greviews" aria-label="Google reviews">
         <div class="x-elfsight x-elfsight--banner">
           <!-- Elfsight All-in-One Reviews | Review for Banner -->
-          <script src="https://elfsightcdn.com/platform.js" async></script>
-          <div class="elfsight-app-389c54c0-03d8-4956-9716-74fed1d93f90" data-elfsight-app-lazy></div>
+          <div class="elfsight-app-389c54c0-03d8-4956-9716-74fed1d93f90"></div>
         </div>
       </section>
 
@@ -940,8 +962,7 @@
           <!-- Trustpilot widget goes here once Kurv London sends the TrustBox code (live score, never hard-coded). -->
           <div class="x-elfsight" id="elfsight-reviews">
             <!-- Elfsight All-in-One Reviews | All Reviews -->
-            <script src="https://elfsightcdn.com/platform.js" async></script>
-            <div class="elfsight-app-44ac390c-22c5-45c2-b089-bbe64c9de49e" data-elfsight-app-lazy></div>
+            <div class="elfsight-app-44ac390c-22c5-45c2-b089-bbe64c9de49e"></div>
           </div>
         </div>
       </section>
@@ -1110,5 +1131,16 @@ function tick(t){if(last&&!paused&&vis&&!document.hidden){x+=SPEED*Math.min(t-la
 requestAnimationFrame(tick);return true;}
 if(start())return;var n=0,iv=setInterval(function(){if(start()||++n>200)clearInterval(iv);},300);})();</script>
 <script>document.querySelectorAll("[data-hourly-cta]").forEach(function(a){a.addEventListener("click",function(){var b=document.querySelector('#book .x-tabs [data-mode="hourly"]');if(b)b.click();});});</script>
+<!-- polish:js --><script>(function(){
+var L=document.getElementById("x-loader"),t0=Date.now();
+function done(){if(!L||L.classList.contains("is-done"))return;var w=Math.max(0,350-(Date.now()-t0));setTimeout(function(){L.classList.add("is-done");setTimeout(function(){L&&L.remove();},600);},w);}
+if(document.readyState!=="loading")done();else document.addEventListener("DOMContentLoaded",done);setTimeout(done,1500);
+var sel=".x-sechead,.s-hiw-head,.s-faq-head,.z-center,.z-lead,.s-panel,.s-hiw,.s-ideal,.x-cta,.x-faq details,.s-steps .s-step,.s-feats .s-feat,.z-cards .x-card,.x-svcrail,.x-qa,.x-fleet,.x-foot2__links .x-fcol,.a-split,.b-grid .b-card";
+var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){return !e.closest(".x-dd__menu,.x-loader,header")&&e.getBoundingClientRect().top>innerHeight*.9;});
+if(!("IntersectionObserver"in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var groups=new Map();els.forEach(function(e){var p=e.parentElement,i=groups.get(p)||0;groups.set(p,i+1);e.setAttribute("data-rv","");if(i)e.style.setProperty("--rv-d",Math.min(i,6)*70+"ms");});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("is-in");io.unobserve(x.target);}});},{rootMargin:"0px 0px -8% 0px",threshold:.08});
+els.forEach(function(e){io.observe(e);});
+})();</script><!-- /polish:js -->
 </body>
 </html>
