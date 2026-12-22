@@ -634,6 +634,12 @@
       .s-bul--feat li { padding-left: 36px; }
       .s-bul--feat h3 { font-size: 18px; margin-bottom: 4px; line-height: 1.4; }
       .s-panel__copy .s-bul--feat p { color: var(--x-mute); line-height: 1.65; margin-top: 0; }
+      .f-wrap { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 24px 64px; align-items: end; padding: 48px; border-radius: var(--x-r2); border: 1px solid var(--x-line); background: radial-gradient(560px 380px at 0% 0%, rgba(200,16,46,.14), transparent 70%), linear-gradient(160deg, #18181b 0%, #0f0f11 100%); }
+      .f-wrap__rule { grid-column: 1 / -1; margin-top: 0; }
+      .f-wrap__lead { font-family: var(--x-head, Manrope, sans-serif); font-size: clamp(19px, 2vw, 23px); line-height: 1.5; color: #ededf0; font-weight: 500; letter-spacing: -.01em; }
+      .f-wrap__p { color: var(--x-mute); line-height: 1.75; font-size: 16px; }
+      .x-cta .f-cta__note { margin: 20px auto 0; max-width: 560px; font-size: 14px; }
+      @media (max-width: 900px) { .f-wrap { grid-template-columns: minmax(0,1fr); padding: 28px 24px; gap: 16px; } .f-wrap__lead { font-size: 19px; } .f-wrap__p { font-size: 15px; } }
       .s-cta__intro { max-width: 760px; margin: 0 auto 32px; color: #c4c4cb; line-height: 1.75; }
       .s-cta__intro p + p { margin-top: 12px; }
       .x-cta h2.x-cta__title { margin-bottom: 12px; }
@@ -812,20 +818,26 @@
         </div>
       </section>
 
+      <section class="x-sec" data-sec="wrap" style="padding-top:0">
+        <div class="x-wrap">
+          <div class="f-wrap">
+            <span class="a-hero__rule f-wrap__rule" aria-hidden="true"></span>
+            <p class="f-wrap__lead">Festivals in London and beyond are an exciting time, but getting there shouldn’t be stressful. With Kurv London, you can enjoy the convenience and comfort of a professional transport service tailored to your festival plans.</p>
+            <p class="f-wrap__p">Whether you're attending a world-renowned event in London or heading to a major UK festival like Glastonbury, we are your go-to provider for festival transport.</p>
+          </div>
+        </div>
+      </section>
+
       <section class="x-sec s-cta" data-sec="cta" style="padding-top:0">
         <div class="x-wrap">
           <div class="x-cta">
-            <div class="s-cta__intro">
-              <p>Festivals in London and beyond are an exciting time, but getting there shouldn’t be stressful. With Kurv London, you can enjoy the convenience and comfort of a professional transport service tailored to your festival plans.</p>
-              <p>Whether you're attending a world-renowned event in London or heading to a major UK festival like Glastonbury, we are your go-to provider for festival transport.</p>
-            </div>
             <h2 class="x-cta__title">Ready to Book?</h2>
             <h3 class="s-cta__sub">Book Your Festival Ride Now!</h3>
             <p class="x-cta__p">Plan ahead and enjoy the festivities without the hassle of finding parking or dealing with public transport.</p>
-            <p class="x-cta__p s-cta__note">Feel free to reach out if you have any special requests or need help planning your festival transport. We’re here to help!</p>
             <div class="x-cta__btns">
               <a class="x-btn x-btn--red x-btn--lg" href="#" data-toast>Book Now</a><a class="x-btn x-btn--lg" href="#contact">Contact Us</a>
             </div>
+            <p class="s-cta__note f-cta__note">Feel free to reach out if you have any special requests or need help planning your festival transport. We’re here to help!</p>
           </div>
         </div>
       </section>
