@@ -784,7 +784,7 @@
       /* seasonal end */
     </style>
       <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Seasonal & Event Transport in London", "serviceType": "Seasonal & Event Transport in London", "description": "Private minibus and chauffeur transport for London's seasonal events — Halloween parties, festive nights out and celebrations, booked in minutes.", "url": "https://www.kurvlondon.com/services/seasonal-event-transport-in-london", "areaServed": {"@type": "City", "name": "London"}, "provider": {"@type": "LocalBusiness", "name": "Kurv London", "url": "https://www.kurvlondon.com", "telephone": "+44 20 3876 5544"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.kurvlondon.com/"}, {"@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.kurvlondon.com/services"}, {"@type": "ListItem", "position": 3, "name": "Seasonal & Event Transport in London", "item": "https://www.kurvlondon.com/services/seasonal-event-transport-in-london"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How far in advance should I book seasonal event transport?", "acceptedAnswer": {"@type": "Answer", "text": "For peak dates like Halloween weekend or Christmas party season, we recommend booking at least 1–2 weeks ahead, as vehicle availability fills quickly."}}, {"@type": "Question", "name": "Can I book a return journey for later in the night?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — you can schedule a fixed return time when you book, or contact us on the night if your plans change."}}, {"@type": "Question", "name": "Do you offer group discounts for event transport?", "acceptedAnswer": {"@type": "Answer", "text": "Larger bookings and repeat group bookings can qualify for reduced rates. Contact us directly for a tailored quote."}}, {"@type": "Question", "name": "What vehicles are available for group event transport?", "acceptedAnswer": {"@type": "Answer", "text": "We offer saloon cars, executive saloons, MPVs, and 12- or 16-seater minibuses and upto 63-seater coaches, depending on your group size and comfort preferences."}}, {"@type": "Question", "name": "What is an event transport service?", "acceptedAnswer": {"@type": "Answer", "text": "It's a dedicated vehicle and driver booked to move a group to and from an event, on a schedule built around you rather than a shared timetable."}}, {"@type": "Question", "name": "How does minibus hire work for a party?", "acceptedAnswer": {"@type": "Answer", "text": "You share your date, headcount, and stops; we confirm a vehicle, driver, and route, with pickup and drop-off timed to your night."}}]}]}</script>
-      <!-- polish:head -->
+                  <!-- polish:head -->
     <link rel="preconnect" href="https://elfsightcdn.com" crossorigin />
     <link rel="preconnect" href="https://core.service.elfsight.com" crossorigin />
     <link rel="preconnect" href="https://static.elfsight.com" crossorigin />
@@ -809,6 +809,8 @@
   </head>
   <body>
     <!-- polish:loader --><div class="x-loader" id="x-loader" aria-hidden="true"><div class="x-loader__in"><img src="kurv-logo.png" alt="" width="149" height="28" /><span class="x-loader__bar"></span></div></div><!-- /polish:loader -->
+    
+    
     <div class="x-ribbon" id="ribbon"><b>Design mockup</b> – for review<button type="button" aria-label="Dismiss" onclick="this.parentNode.remove()">×</button></div>
 
     <header class="x-header">
@@ -1156,7 +1158,9 @@ if(start())return;var n=0,iv=setInterval(function(){if(start()||++n>200)clearInt
 <!-- polish:js --><script>(function(){
 var L=document.getElementById("x-loader"),t0=Date.now();
 function done(){if(!L||L.classList.contains("is-done"))return;var w=Math.max(0,350-(Date.now()-t0));setTimeout(function(){L.classList.add("is-done");setTimeout(function(){L&&L.remove();},600);},w);}
-if(document.readyState!=="loading")done();else document.addEventListener("DOMContentLoaded",done);setTimeout(done,1500);
+function widgetsReady(){return [].every.call(document.querySelectorAll('[class*="elfsight-app-"]'),function(e){var r=e.shadowRoot;return e.offsetHeight>60||(r&&r.childElementCount>0&&e.offsetHeight>0)||e.querySelector("iframe,div");});}
+function waitAll(){var iv=setInterval(function(){if(widgetsReady()){clearInterval(iv);done();}},150);}
+if(document.readyState==="complete")waitAll();else addEventListener("load",waitAll);setTimeout(done,5000);
 var sel=".x-sechead,.s-hiw-head,.s-faq-head,.z-center,.z-lead,.s-panel,.s-hiw,.s-ideal,.x-cta,.x-faq details,.s-steps .s-step,.s-feats .s-feat,.z-cards .x-card,.x-svcrail,.x-qa,.x-fleet,.x-foot2__links .x-fcol,.a-split,.b-grid .b-card";
 var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){return !e.closest(".x-dd__menu,.x-loader,header")&&e.getBoundingClientRect().top>innerHeight*.9;});
 if(!("IntersectionObserver"in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;

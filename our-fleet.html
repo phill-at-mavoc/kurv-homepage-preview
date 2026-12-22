@@ -634,7 +634,7 @@
       .a-hero__media img[src="fleet-hero.jpg"] { object-position: 50% 58%; }
       @media (max-width: 700px) { .a-hero__media img[src="fleet-hero.jpg"] { object-position: 72% 55%; } }
     </style>
-      <!-- polish:head -->
+                  <!-- polish:head -->
     <link rel="preconnect" href="https://elfsightcdn.com" crossorigin />
     <link rel="preconnect" href="https://core.service.elfsight.com" crossorigin />
     <link rel="preconnect" href="https://static.elfsight.com" crossorigin />
@@ -659,6 +659,8 @@
   </head>
   <body>
     <!-- polish:loader --><div class="x-loader" id="x-loader" aria-hidden="true"><div class="x-loader__in"><img src="kurv-logo.png" alt="" width="149" height="28" /><span class="x-loader__bar"></span></div></div><!-- /polish:loader -->
+    
+    
     <div class="x-ribbon" id="ribbon"><b>Design mockup</b> – for review<button type="button" aria-label="Dismiss" onclick="this.parentNode.remove()">×</button></div>
 
     <header class="x-header">
@@ -933,7 +935,9 @@ if(start())return;var n=0,iv=setInterval(function(){if(start()||++n>200)clearInt
 <!-- polish:js --><script>(function(){
 var L=document.getElementById("x-loader"),t0=Date.now();
 function done(){if(!L||L.classList.contains("is-done"))return;var w=Math.max(0,350-(Date.now()-t0));setTimeout(function(){L.classList.add("is-done");setTimeout(function(){L&&L.remove();},600);},w);}
-if(document.readyState!=="loading")done();else document.addEventListener("DOMContentLoaded",done);setTimeout(done,1500);
+function widgetsReady(){return [].every.call(document.querySelectorAll('[class*="elfsight-app-"]'),function(e){var r=e.shadowRoot;return e.offsetHeight>60||(r&&r.childElementCount>0&&e.offsetHeight>0)||e.querySelector("iframe,div");});}
+function waitAll(){var iv=setInterval(function(){if(widgetsReady()){clearInterval(iv);done();}},150);}
+if(document.readyState==="complete")waitAll();else addEventListener("load",waitAll);setTimeout(done,5000);
 var sel=".x-sechead,.s-hiw-head,.s-faq-head,.z-center,.z-lead,.s-panel,.s-hiw,.s-ideal,.x-cta,.x-faq details,.s-steps .s-step,.s-feats .s-feat,.z-cards .x-card,.x-svcrail,.x-qa,.x-fleet,.x-foot2__links .x-fcol,.a-split,.b-grid .b-card";
 var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){return !e.closest(".x-dd__menu,.x-loader,header")&&e.getBoundingClientRect().top>innerHeight*.9;});
 if(!("IntersectionObserver"in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
