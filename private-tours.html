@@ -735,7 +735,7 @@
       .x-book .x-btn { gap: 8px; }
       @media (max-width: 480px) { .x-book label em { display: none; } }
     </style>
-                  <!-- polish:head -->
+                        <!-- polish:head -->
     <link rel="preconnect" href="https://elfsightcdn.com" crossorigin />
     <link rel="preconnect" href="https://core.service.elfsight.com" crossorigin />
     <link rel="preconnect" href="https://static.elfsight.com" crossorigin />
@@ -744,9 +744,9 @@
     <script>document.documentElement.classList.add("js-anim");</script>
     <style>
       .x-loader { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: #0b0b0c; transition: opacity .45s cubic-bezier(.2,.7,.2,1), visibility .45s; }
-      .x-loader__in { display: grid; justify-items: center; gap: 18px; }
-      .x-loader img { width: 132px; height: auto; opacity: .92; animation: xlPulse 1.6s ease-in-out infinite; }
-      .x-loader__bar { width: 120px; height: 2px; border-radius: 2px; background: rgba(255,255,255,.1); overflow: hidden; }
+      .x-loader__in { display: grid; justify-items: center; gap: 26px; }
+      .x-loader img { width: 220px; height: auto; opacity: .92; animation: xlPulse 1.6s ease-in-out infinite; }
+      .x-loader__bar { width: 200px; height: 3px; border-radius: 2px; background: rgba(255,255,255,.1); overflow: hidden; }
       .x-loader__bar::after { content: ""; display: block; width: 40%; height: 100%; background: #c8102e; border-radius: 2px; animation: xlBar 1s cubic-bezier(.4,0,.2,1) infinite; }
       .x-loader.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
       @keyframes xlBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
@@ -760,6 +760,7 @@
   </head>
   <body>
     <!-- polish:loader --><div class="x-loader" id="x-loader" aria-hidden="true"><div class="x-loader__in"><img src="kurv-logo.png" alt="" width="149" height="28" /><span class="x-loader__bar"></span></div></div><!-- /polish:loader -->
+    
     
     
     <div class="x-ribbon" id="ribbon"><b>Design mockup</b> – for review<button type="button" aria-label="Dismiss" onclick="this.parentNode.remove()">×</button></div>
