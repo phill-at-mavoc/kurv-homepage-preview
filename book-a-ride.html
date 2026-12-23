@@ -1295,6 +1295,20 @@
         };
         c.querySelector(".q-book").addEventListener("click",function(){c._pick(true);});
       });
+      /* three-pages: proceed -> success */
+      S("q-final").addEventListener("submit",function(e){e.preventDefault();var fm=S("q-final");
+        if(!chosen){show(2,true);return;}
+        var need=["p-name","p-email","p-mob","p-terms"].map(S).filter(function(x){return !x.checkValidity();});
+        if(need.length){need[0].reportValidity();try{need[0].focus();}catch(_){}return;}
+        var ref="KL-"+String(Math.floor(100+Math.random()*900)), pm=(fm.querySelector('input[name="pm"]:checked')||{}).value;
+        var data={ref:ref,from:pick,to:drop,via:via||"",when:S("s-when").textContent,trip:hourly?"Hourly, "+hrs+" hours":(ret?"Return":"One Way"),
+          ret:ret?((q.get("return_date")||"")+" "+(q.get("return_time")||"")).trim():"",flight:(S("p-flight-w").hidden?"":S("p-flight").value.trim()),
+          vehicle:chosen.dataset.name,cars:chosen.dataset.cars,img:chosen.querySelector("img").getAttribute("src"),
+          name:S("p-name").value.trim(),email:S("p-email").value.trim(),mobile:S("p-mob").value.trim(),phone:S("p-ph").value.trim(),
+          pax:+S("c-pax").textContent,lug:+S("c-lug").textContent,hand:+S("c-hand").textContent,
+          pm:pm==="paypal"?"PayPal":"Credit/Debit Card (Stripe)",fare:S("s-fare").textContent,airport:!S("s-air-w").hidden,total:S("s-total").textContent};
+        try{sessionStorage.setItem("kurv_booking",JSON.stringify(data));sessionStorage.removeItem("kurv_booking_tracked");}catch(_){}
+        location.href="book-a-ride-success.html?session_id=mock_"+ref.replace("KL-","")+"&ref="+encodeURIComponent(ref);});
       var h=(location.hash.match(/step-(\d)/)||[])[1]; show(h==="1"?1:2,false); history.replaceState({s:cur},"","#step-"+cur);
       // preselect the vehicle carried from "Book this vehicle" / "Book this route" (?vehicle=<fleet id>); user can still pick another
       var pv=q.get("vehicle"), pc=pv&&document.querySelector('.q-card[data-vid="'+pv+'"]');
