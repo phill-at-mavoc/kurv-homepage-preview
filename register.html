@@ -896,6 +896,7 @@
 .x-mnav a.x-mlogin { color: #fff; font-weight: 600; }
 @media (max-width: 520px) { .x-hacct, .x-hacct-w { display: none !important; } }
 </style>
+<link rel="preload" as="image" href="auth-night-sedan.jpg" />
 <style>
 /* acct:pages (login, register, forgot password, my orders, settings) */
 .au-sec [hidden], .ac-sec [hidden], .au-modal [hidden], .ac-bar[hidden] { display: none !important; }
@@ -1129,6 +1130,162 @@ select.au-in { appearance: none; padding-right: 40px; background-image: url("dat
 }
 .ac-orders > .ac-card + .ac-card { margin-top: 0; }
 
+/* acct v2 (2026-12-23): account header + stats, business strip, quick actions, next trip, Upcoming / Past / Invoices, embedded Book a ride */
+.ac-bar { display: block; position: relative; padding: 26px 28px; margin-bottom: 24px; border-radius: var(--x-r2); border: 1px solid var(--x-line); background: radial-gradient(120% 140% at 0% 0%, rgba(200,16,46,.14), transparent 55%), linear-gradient(165deg, #1b1b1f, #141416 60%); overflow: hidden; }
+.ac-bar__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.ac-bar .ac-user { align-items: center; gap: 16px; }
+.ac-bar .ac-av { width: 60px; height: 60px; font-size: 20px; background: linear-gradient(145deg, #c8102e, #7d0a1d); border: 0; box-shadow: 0 10px 30px rgba(200,16,46,.3); }
+.ac-hi { margin: 0; font: 600 clamp(20px, 2.4vw, 26px)/1.25 var(--x-head); color: #fff; overflow-wrap: anywhere; }
+.ac-hi span { display: inline; font: inherit; color: inherit; white-space: normal; }
+.ac-hi__sub { margin: 4px 0 0; color: var(--x-mute); font-size: 14px; }
+.ac-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin: 10px 0 0; min-width: 0; }
+.ac-meta #ac-sub { color: #8b8b93; font-size: 12.5px; overflow-wrap: anywhere; min-width: 0; }
+.ac-type { display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border-radius: 999px; font: 600 11px/1 var(--x-body); letter-spacing: .06em; text-transform: uppercase; color: #e4e4e7; background: rgba(255,255,255,.06); border: 1px solid var(--x-line2); white-space: nowrap; }
+.ac-type.is-biz { color: #fff; background: rgba(200,16,46,.18); border-color: rgba(224,33,63,.5); }
+.ac-bar__tag { padding: 2px 8px; font-size: 10px; }
+.ac-stats { margin-top: 22px; }
+.ac-stats__g { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin: 0; }
+.ac-stat { padding: 14px 16px; border-radius: 14px; background: rgba(11,11,12,.55); border: 1px solid var(--x-line); min-width: 0; }
+.ac-stat dt { color: var(--x-mute); font-size: 12px; margin-bottom: 6px; }
+.ac-stat dd { margin: 0; color: #fff; font: 600 20px/1.2 var(--x-head); }
+.ac-stat dd small { display: block; margin-top: 3px; color: #8b8b93; font: 400 12px var(--x-body); }
+.ac-stat--wide { grid-column: span 2; }
+.ac-stat--save dd { color: #4ade80; }
+.ac-biz { margin-top: 14px; padding-top: 16px; border-top: 1px solid var(--x-line); }
+.ac-biz__hd { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; margin-bottom: 12px; }
+.ac-biz__co { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.ac-biz__co > svg { flex: none; width: 20px; height: 20px; color: #f0566b; }
+.ac-biz__co b { display: block; color: #fff; font: 600 16px/1.3 var(--x-head); overflow-wrap: anywhere; }
+.ac-biz__co span { display: block; color: var(--x-mute); font-size: 12.5px; }
+.ac-biz__mgr { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin: 0; font-size: 13px; }
+.ac-biz__mgr span { color: var(--x-mute); }
+.ac-biz__mgr b { color: #e4e4e7; font-weight: 500; overflow-wrap: anywhere; }
+.ac-biz__mgr .ac-tag { font-style: normal; padding: 2px 8px; font-size: 10px; }
+.ac-bar .ac-tabs { flex: none; }
+@media (max-width: 860px) {
+  .ac-bar { padding: 20px 18px; }
+  .ac-bar__top { flex-direction: column; align-items: stretch; gap: 16px; }
+  .ac-bar .ac-tabs { margin: 0; padding: 0; border-top: 1px solid var(--x-line); padding-top: 12px; }
+}
+@media (max-width: 600px) {
+  .ac-bar .ac-av { width: 48px; height: 48px; font-size: 16px; }
+  .ac-stats__g { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+  .ac-stat { padding: 12px 14px; }
+  .ac-stat dd { font-size: 18px; }
+}
+
+/* quick actions */
+.ac-tiles { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-bottom: 24px; }
+.ac-tile { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 16px; border-radius: 16px; border: 1px solid var(--x-line); background: var(--x-card); color: #fff; text-decoration: none; font: inherit; text-align: left; cursor: pointer; transition: border-color .2s, background .2s, transform .2s; }
+.ac-tile:hover { border-color: rgba(224,33,63,.45); background: #1a1a1d; transform: translateY(-1px); }
+.ac-tile:focus-visible { outline: 2px solid #e0213f; outline-offset: 2px; }
+.ac-tile[aria-disabled="true"] { opacity: .55; cursor: default; transform: none; }
+.ac-tile__ic { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(200,16,46,.12); border: 1px solid rgba(224,33,63,.3); }
+.ac-tile__ic svg { width: 18px; height: 18px; color: #f0566b; }
+.ac-tile__tx { flex: 1; min-width: 0; }
+.ac-tile__tx b { display: block; font: 600 15px/1.3 var(--x-head); }
+.ac-tile__tx small { display: block; color: var(--x-mute); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ac-tile > svg { flex: none; width: 16px; height: 16px; color: #6b6b73; transition: color .2s, transform .2s; }
+.ac-tile:hover > svg { color: #fff; transform: translateX(2px); }
+@media (max-width: 1000px) { .ac-tiles { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 600px) { .ac-tiles { gap: 10px; } .ac-tile { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; } .ac-tile > svg { display: none; } .ac-tile__tx small { white-space: normal; } }
+
+/* layout: next trip + book form, then the orders list */
+.ac-lay { display: grid; grid-template-columns: minmax(0, 1fr) 380px; grid-template-areas: "next book" "list list"; gap: 24px; align-items: start; }
+.ac-lay__next { grid-area: next; min-width: 0; }
+.ac-lay__book { grid-area: book; min-width: 0; }
+.ac-lay__list { grid-area: list; min-width: 0; }
+@media (max-width: 1000px) { .ac-lay { grid-template-columns: minmax(0,1fr); grid-template-areas: "next" "list" "book"; } }
+.ac-lay__book .x-book { position: static; box-shadow: none; background: var(--x-card); backdrop-filter: none; -webkit-backdrop-filter: none; padding: 24px; }
+.ac-lay__book .x-book h2 { margin: 0; font: 600 20px/1.3 var(--x-head); color: #fff; }
+.ac-lay__book .x-book h2 + p { margin: 6px 0 16px; color: var(--x-mute); font-size: 13px; line-height: 1.5; }
+@media (max-width: 600px) { .ac-lay__book .x-book { padding: 20px 16px; } }
+
+/* next trip feature card */
+.nx { padding: 26px 28px; border-color: rgba(224,33,63,.35); background: radial-gradient(120% 120% at 100% 0%, rgba(200,16,46,.12), transparent 50%), var(--x-card); }
+.nx__hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.nx__eyebrow { margin: 0 0 6px; color: #f0566b; font: 600 11px/1.4 var(--x-body); letter-spacing: .14em; text-transform: uppercase; }
+.nx h2 { margin: 0; font: 600 clamp(20px, 2.4vw, 26px)/1.25 var(--x-head); color: #fff; }
+.nx__muted { display: flex; align-items: center; gap: 8px; margin: 6px 0 0; color: var(--x-mute); font-size: 13.5px; }
+.nx__muted svg { width: 15px; height: 15px; flex: none; }
+.nx__route { padding: 20px 0 0; border: 0; }
+.nx__facts { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--x-line); }
+.nx__facts dt { color: var(--x-mute); font-size: 12.5px; margin-bottom: 4px; }
+.nx__facts dd { margin: 0; color: #fff; font-size: 14.5px; overflow-wrap: anywhere; }
+.nx__facts dd small { display: block; color: #4ade80; font-size: 12px; margin-top: 2px; }
+.nx__drv { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding: 12px 14px; border-radius: 14px; background: #0e0e10; border: 1px dashed var(--x-line2); }
+.nx__drv-ic { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.05); color: #a1a1aa; }
+.nx__drv-ic svg { width: 18px; height: 18px; }
+.nx__drv > div { flex: 1; min-width: 0; }
+.nx__drv b { display: block; color: #fff; font-size: 14px; font-weight: 600; }
+.nx__drv span { display: block; color: var(--x-mute); font-size: 12.5px; line-height: 1.45; }
+.nx__drv .ac-tag { font-style: normal; padding: 1px 7px; font-size: 10px; margin-left: 6px; vertical-align: 1px; }
+.nx__drv { align-items: flex-start; }
+.nx__acts { display: flex; flex-wrap: wrap; gap: 2px; margin: 14px 0 0 -10px; }
+.nx__note { text-align: left; margin-top: 4px; }
+.nx--none { text-align: left; }
+.nx--none .x-btn { margin-top: 18px; }
+@media (max-width: 600px) {
+  .nx { padding: 20px 18px; }
+  .nx__hd { flex-direction: column-reverse; gap: 10px; }
+  .nx__facts { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+
+/* Upcoming / Past / Invoices */
+.ac-lay__list .ac-listhd { margin: 16px 0 16px; flex-wrap: wrap; }
+.ac-seg { display: inline-grid; grid-auto-flow: column; gap: 4px; padding: 4px; border-radius: 14px; background: #0e0e10; border: 1px solid var(--x-line); }
+.ac-seg button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: none; color: var(--x-mute); font: 500 14px var(--x-body); cursor: pointer; white-space: nowrap; transition: all .2s; }
+.ac-seg button span { min-width: 22px; padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,.07); color: #c9c9cf; font-size: 12px; text-align: center; }
+.ac-seg button[aria-selected="true"] { background: #26262a; color: #fff; }
+.ac-seg button[aria-selected="true"] span { background: rgba(200,16,46,.3); color: #fff; }
+.ac-seg button:focus-visible { outline: 2px solid #e0213f; outline-offset: 1px; }
+@media (max-width: 600px) { .ac-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); width: 100%; } .ac-seg button { justify-content: center; padding: 0 8px; } }
+
+/* order card: side column (facts + business price lines) */
+.od__side { min-width: 0; }
+.od__left { min-width: 0; border-right: 1px solid var(--x-line); }
+.od__left .od__route { border-right: 0; align-content: start; }
+@media (max-width: 860px) { .od__left { border-right: 0; border-bottom: 1px solid var(--x-line); } .od__left .od__route { border-bottom: 0; } }
+.od--biz .od__facts { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.od__none { color: #6b6b73; }
+.od__price { margin: 0 26px 22px; padding: 12px 14px; border-radius: 12px; background: #0e0e10; border: 1px solid var(--x-line); display: grid; gap: 6px; font-size: 13.5px; }
+.od__price > div { display: flex; justify-content: space-between; gap: 12px; }
+.od__price dt { color: var(--x-mute); }
+.od__price dd { margin: 0; color: #e4e4e7; white-space: nowrap; }
+.od__price .is-disc dd { color: #4ade80; }
+.od__price .is-tot { padding-top: 6px; border-top: 1px solid var(--x-line); }
+.od__price .is-tot dt, .od__price .is-tot dd { color: #fff; font-weight: 600; }
+@media (max-width: 600px) { .od__price { margin: 0 18px 18px; } .od--biz .od__facts > div:first-child { grid-column: span 2; } }
+
+/* invoices */
+.iv { padding: 0; overflow: hidden; }
+.iv__hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 22px 26px; border-bottom: 1px solid var(--x-line); }
+.iv__hd h3 { margin: 0; font: 600 18px/1.3 var(--x-head); color: #fff; }
+.iv__hd p { margin: 6px 0 0; color: var(--x-mute); font-size: 13.5px; max-width: 640px; }
+.iv__row { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1.3fr) minmax(0,.7fr) minmax(0,1fr) minmax(0,.7fr) 150px; gap: 12px; align-items: center; padding: 14px 26px; border-bottom: 1px solid var(--x-line); font-size: 14px; color: #e4e4e7; }
+.iv__row:last-child { border-bottom: 0; }
+.iv__row--hd { padding-top: 12px; padding-bottom: 12px; color: var(--x-mute); font-size: 12px; background: rgba(255,255,255,.015); }
+.iv__row i { display: none; font-style: normal; }
+.iv__m b { display: block; color: #fff; font-weight: 600; }
+.iv__row small { display: block; color: #77777f; font-size: 12px; margin-top: 2px; }
+.iv__amt { color: #fff; font-weight: 600; }
+.iv__amt small { font-weight: 400; }
+.iv__act { justify-self: end; }
+@media (max-width: 760px) {
+  .iv__hd { padding: 20px 18px; flex-direction: column; }
+  .iv__row--hd { display: none; }
+  .iv__row { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px 12px; padding: 16px 18px; }
+  .iv__row i { display: block; color: var(--x-mute); font-size: 12px; margin-bottom: 2px; font-weight: 400; }
+  .iv__row:not(.iv__row--hd) { grid-template-areas: "m st" "no n" "amt act"; }
+  .iv__m { grid-area: m; } .iv__st { grid-area: st; justify-self: end; align-self: start; }
+  .iv__no { grid-area: no; } .iv__n { grid-area: n; } .iv__amt { grid-area: amt; }
+  .iv__act { grid-area: act; justify-self: end; align-self: end; margin-right: -10px; }
+}
+
+/* settings: company details */
+.st-ta { min-height: 96px; padding: 12px 16px; resize: vertical; line-height: 1.5; font: 400 15px/1.5 var(--x-body); }
+.st-opt { color: #77777f; font-weight: 400; }
+
 </style>
 </head>
   <body data-acct-hide>
@@ -1166,29 +1323,155 @@ select.au-in { appearance: none; padding-right: 40px; background-image: url("dat
     </header>
 
     <main id="top">
-      <section class="au-sec" data-sec="register">
-        <div class="x-wrap">
-          <div class="au-card">
-            <div class="au-head"><span class="au-rule" aria-hidden="true"></span><h1>Register</h1><p>Create a new account to get started with Kurv London.</p></div>
-            <form class="au-f" id="f-reg" novalidate>
-              <fieldset class="au-fld" style="border:0;padding:0;margin:0">
-                <legend class="au-lbl" style="margin-bottom:8px">Account Type</legend>
-                <div class="au-seg">
-                  <input type="radio" name="account_type" id="r-ind" value="individual" checked /><label for="r-ind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Personal</label>
-                  <input type="radio" name="account_type" id="r-com" value="company" /><label for="r-com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"/></svg>Business</label>
-                </div>
-              </fieldset>
-              <div class="au-fld"><label for="g-name">Name</label><input class="au-in" id="g-name" name="name" type="text" autocomplete="name" /><p class="au-err" id="g-name-err" role="alert"></p></div>
-              <div class="au-fld"><label for="g-email">Email</label><input class="au-in" id="g-email" name="email" type="email" autocomplete="email" inputmode="email" /><p class="au-err" id="g-email-err" role="alert"></p></div>
-              <div class="au-fld"><label for="g-pass">Password</label><div class="au-pw"><input class="au-in" id="g-pass" name="password" type="password" autocomplete="new-password" /><button type="button" class="au-eye" aria-label="Show password" aria-pressed="false"><svg class="au-eye__on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="au-eye__off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.7 5.1A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-2.2 3.2M6.6 6.6A17.4 17.4 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="m2 2 20 20"/></svg></button></div><p class="au-err" id="g-pass-err" role="alert"></p></div>
-              <div class="au-fld" id="g-co-w" hidden><label for="g-co">Company Name</label><input class="au-in" id="g-co" name="company_name" type="text" autocomplete="organization" /><p class="au-err" id="g-co-err" role="alert"></p></div>
-              <div class="au-alert" id="g-done" role="status" hidden><b>Please verify your email address.</b><p>Confirmation Email sent to your email address. Please check your inbox and click the verification link to activate your account.</p></div>
-              <button class="x-btn x-btn--red x-btn--lg au-submit" type="submit">Register</button>
-              <p class="au-alt">Already have an account? <a class="au-link" href="login.html">Login here</a></p>
-            </form>
-          </div>
+      <section class="au-sec au2" data-sec="register">
+<style>
+/* auth v2 (2026-12-23): split-screen Login / Register / Forgot password */
+.au2.au-sec { padding: 0; overflow: visible; }
+.au2.au-sec::before { display: none; }
+.au2-grid { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr); min-height: calc(100vh - 73px); min-height: calc(100svh - 73px); }
+
+/* visual panel */
+.au2-vis { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 48px clamp(32px, 4.6vw, 72px) 52px; background: #0b0b0c; min-width: 0; position: sticky; top: 73px; align-self: start; height: calc(100vh - 73px); height: calc(100svh - 73px); min-height: 560px; }
+.au2-vis__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; transform-origin: 60% 60%; }
+.au2-vis::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(80% 60% at 0% 100%, rgba(200,16,46,.28), transparent 60%),
+    linear-gradient(180deg, rgba(11,11,12,.62) 0%, rgba(11,11,12,.30) 30%, rgba(11,11,12,.72) 62%, rgba(11,11,12,.96) 100%),
+    linear-gradient(90deg, rgba(11,11,12,.25) 0%, transparent 55%, rgba(11,11,12,.55) 100%); }
+.au2-vis::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 1px; background: linear-gradient(180deg, transparent, rgba(255,255,255,.12) 30%, rgba(255,255,255,.12) 70%, transparent); }
+.au2-logo { display: inline-flex; align-self: flex-start; }
+.au2-logo img { width: 132px; height: auto; display: block; }
+.au2-vis__in { max-width: 520px; }
+.au2-vis .x-eyebrow { display: block; margin: 0 0 14px; }
+.au2-vis__h { margin: 0; font: 700 clamp(30px, 3.2vw, 46px)/1.08 var(--x-head); letter-spacing: -.02em; color: #fff; text-wrap: balance; }
+.au2-vis__p { margin: 16px 0 0; color: #c9c9cf; font-size: 16px; line-height: 1.6; max-width: 440px; }
+.au2-ticks { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 12px; }
+.au2-ticks li { display: flex; align-items: center; gap: 12px; color: #ececef; font-size: 15px; line-height: 1.4; }
+.au2-ticks li em { font-style: normal; color: #b9b9bf; }
+.au2-ticks li svg { flex: none; width: 26px; height: 26px; padding: 6px; border-radius: 50%; color: #fff; background: rgba(200,16,46,.9); box-shadow: 0 6px 18px rgba(200,16,46,.35); box-sizing: border-box; }
+.au2-trust { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; margin: 30px 0 0; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.12); color: #a1a1aa; font-size: 13px; }
+.au2-trust span { display: inline-flex; align-items: center; gap: 8px; }
+.au2-trust svg { width: 16px; height: 16px; color: #f0566b; flex: none; }
+.au2-trust a { color: #fff; font-weight: 600; text-decoration: none; }
+.au2-trust a:hover { text-decoration: underline; text-decoration-color: rgba(255,255,255,.55); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+/* form side */
+.au2-main { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 64px clamp(24px, 4vw, 64px); min-width: 0; overflow: hidden; }
+.au2-main::before { content: ""; position: absolute; width: 620px; height: 620px; top: -180px; right: -220px; border-radius: 50%; background: radial-gradient(closest-side, rgba(200,16,46,.20), transparent 70%); pointer-events: none; }
+.au2-main::after { content: ""; position: absolute; width: 420px; height: 420px; bottom: -160px; left: -140px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.05), transparent 70%); pointer-events: none; }
+.au2 .au-card { z-index: 1; width: 100%; max-width: 480px; margin: 0; padding: 40px 38px 34px; border-radius: 26px; border: 1px solid rgba(255,255,255,.1);
+  background: linear-gradient(160deg, rgba(34,34,39,.78) 0%, rgba(22,22,25,.72) 55%, rgba(17,17,19,.8) 100%);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3); backdrop-filter: blur(20px) saturate(1.3);
+  box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 40px 90px rgba(0,0,0,.5); }
+.au2 .au-head { text-align: left; margin-bottom: 26px; }
+.au2 .au-rule { margin: 0 0 16px; width: 40px; }
+.au2 .au-head h1, .au2 .au-head h2 { font-size: clamp(28px, 2.6vw, 34px); letter-spacing: -.01em; }
+.au2 .au-head p { margin: 10px 0 0; max-width: none; }
+.au2 .au-f { gap: 16px; }
+.au2 .au-mock { position: relative; z-index: 1; max-width: 480px; }
+
+/* floating-label controls */
+.au2-ctl { position: relative; }
+.au2-ctl > .au2-ic { position: absolute; left: 16px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: #7a7a83; pointer-events: none; transition: color .2s; }
+.au2 .au2-ctl .au-in { min-height: 58px; padding: 22px 16px 6px 46px; border-radius: 14px; background: rgba(10,10,12,.66); border-color: rgba(255,255,255,.12); transition: border-color .2s, box-shadow .2s, background-color .2s; }
+.au2 .au2-ctl.au-pw .au-in { padding-right: 52px; }
+.au2 .au2-ctl .au-in:hover { border-color: rgba(255,255,255,.24); }
+.au2 .au2-ctl .au-in:focus { background: rgba(10,10,12,.85); border-color: rgba(224,33,63,.75); box-shadow: 0 0 0 4px rgba(200,16,46,.16); }
+.au2 .au2-ctl .au-in::placeholder { color: transparent; transition: color .15s; }
+.au2 .au2-ctl .au-in:focus::placeholder { color: #6b6b73; }
+.au2-ctl > label { position: absolute; left: 46px; top: 50%; max-width: calc(100% - 100px); transform: translateY(-50%); transform-origin: 0 50%; color: #8b8b93; font: 400 15px/1.2 var(--x-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; transition: transform .2s var(--x-ease), color .2s, top .2s var(--x-ease); }
+.au2-ctl .au-in:focus + label, .au2-ctl .au-in:not(:placeholder-shown) + label { top: 17px; transform: translateY(-50%) scale(.78); color: #b9b9bf; }
+.au2-ctl .au-in:focus + label { color: #f0566b; }
+.au2-ctl:focus-within > .au2-ic { color: #f0566b; }
+.au2-ctl .au-in[aria-invalid="true"] { border-color: #e0213f; }
+.au2-ctl:has(.au-in[aria-invalid="true"]) > .au2-ic { color: #f0566b; }
+.au2 .au-err { padding-left: 4px; margin-top: -2px; }
+.au2 .au-eye { right: 8px; }
+.au2-sub { display: flex; justify-content: flex-end; margin-top: -4px; }
+
+/* password strength */
+.au2-meter { display: flex; align-items: center; gap: 12px; padding: 0 4px; }
+.au2-meter__bars { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px; }
+.au2-meter__bars i { height: 4px; border-radius: 4px; background: rgba(255,255,255,.1); transition: background-color .25s; }
+.au2-meter__t { min-width: 64px; text-align: right; color: #8b8b93; font-size: 12px; }
+.au2-meter[data-s="1"] i:nth-child(-n+1) { background: #e0213f; }
+.au2-meter[data-s="2"] i:nth-child(-n+2) { background: #f59e0b; }
+.au2-meter[data-s="3"] i:nth-child(-n+3) { background: #a3e635; }
+.au2-meter[data-s="4"] i { background: #4ade80; }
+.au2-meter[data-s="1"] .au2-meter__t { color: #f0566b; } .au2-meter[data-s="2"] .au2-meter__t { color: #fbbf24; } .au2-meter[data-s="3"] .au2-meter__t { color: #bef264; } .au2-meter[data-s="4"] .au2-meter__t { color: #4ade80; }
+
+/* account type cards */
+.au2-type { border: 0; padding: 0; margin: 0 0 4px; min-width: 0; }
+.au2-type legend { padding: 0; margin-bottom: 10px; }
+.au2-cards { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.au2-cards input { position: absolute; opacity: 0; pointer-events: none; }
+.au2-tc { position: relative; display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 14px 14px 14px; border-radius: 16px; border: 1px solid rgba(255,255,255,.12); background: rgba(10,10,12,.55); cursor: pointer; transition: border-color .2s, background-color .2s, transform .2s var(--x-ease), box-shadow .2s; }
+.au2-tc:hover { border-color: rgba(255,255,255,.26); transform: translateY(-2px); }
+.au2-tc__art { display: block; height: 64px; margin-bottom: 8px; border-radius: 12px; background: radial-gradient(120% 120% at 100% 0%, rgba(200,16,46,.22), transparent 60%), #121215; border: 1px solid rgba(255,255,255,.06); overflow: hidden; }
+.au2-tc__art svg { display: block; width: 100%; height: 100%; }
+.au2-tc b { color: #fff; font: 600 15px/1.3 var(--x-head); }
+.au2-tc small { color: #8b8b93; font-size: 12.5px; line-height: 1.4; }
+.au2-tc__chk { position: absolute; top: 10px; right: 10px; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.3); background: rgba(11,11,12,.7); display: grid; place-items: center; transition: all .2s; }
+.au2-tc__chk svg { width: 12px; height: 12px; color: #fff; opacity: 0; transform: scale(.5); transition: all .2s var(--x-ease); }
+.au2-cards input:checked + .au2-tc { border-color: rgba(224,33,63,.75); background: linear-gradient(160deg, rgba(200,16,46,.16), rgba(10,10,12,.55) 70%); box-shadow: 0 12px 30px rgba(200,16,46,.16); }
+.au2-cards input:checked + .au2-tc .au2-tc__chk { background: #c8102e; border-color: #c8102e; }
+.au2-cards input:checked + .au2-tc .au2-tc__chk svg { opacity: 1; transform: none; }
+.au2-cards input:focus-visible + .au2-tc { outline: 2px solid #e0213f; outline-offset: 3px; }
+.au2 #g-co-w:not([hidden]) { animation: au2-drop .3s var(--x-ease); }
+
+/* submit */
+.au2 .au-submit { min-height: 54px; margin-top: 6px; position: relative; overflow: hidden; box-shadow: 0 12px 30px rgba(200,16,46,.28); transition: background-color .2s, transform .2s var(--x-ease), box-shadow .2s; }
+.au2 .au-submit:not([disabled]):hover { transform: translateY(-1px); box-shadow: 0 16px 36px rgba(200,16,46,.38); }
+.au2 .au-submit::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.22), transparent); transform: skewX(-20deg); transition: left .6s var(--x-ease); pointer-events: none; }
+.au2 .au-submit:not([disabled]):hover::after { left: 120%; }
+.au2 .au-alt { padding-top: 4px; }
+.au2 .au-ok { text-align: center; }
+.au2 .au-alert { animation: au2-drop .35s var(--x-ease); }
+
+/* entrance */
+@keyframes au2-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes au2-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+@keyframes au2-drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.au2 .au-card { animation: au2-up .7s var(--x-ease) both .08s; }
+.au2-vis__img { animation: au2-zoom 2.4s var(--x-ease) both; }
+.au2-vis__in > * { animation: au2-up .7s var(--x-ease) both; }
+.au2-vis__in > :nth-child(2) { animation-delay: .08s; } .au2-vis__in > :nth-child(3) { animation-delay: .16s; } .au2-vis__in > :nth-child(4) { animation-delay: .24s; } .au2-vis__in > :nth-child(5) { animation-delay: .32s; }
+@media (prefers-reduced-motion: reduce) {
+  .au2 *, .au2 *::before, .au2 *::after { animation: none !important; transition: none !important; }
+}
+
+/* tablet / mobile: compact image strip above the form */
+@media (max-width: 960px) {
+  .au2-grid { grid-template-columns: minmax(0,1fr); min-height: 0; }
+  .au2-vis { position: relative; top: auto; height: auto; min-height: 230px; padding: 28px 24px 56px; justify-content: flex-end; gap: 0; }
+  .au2-vis__img { object-position: 50% 62%; }
+  .au2-vis::before { background: radial-gradient(90% 80% at 0% 100%, rgba(200,16,46,.22), transparent 60%), linear-gradient(180deg, rgba(11,11,12,.78) 0%, rgba(11,11,12,.62) 40%, rgba(11,11,12,.98) 100%); }
+  .au2-vis::after, .au2-logo, .au2-vis__p, .au2-trust { display: none; }
+  .au2-vis__h { font-size: clamp(24px, 5.6vw, 34px); }
+  .au2-vis .x-eyebrow { margin-bottom: 8px; }
+  .au2-ticks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .au2-ticks li { gap: 6px; padding: 6px 12px 6px 6px; border-radius: 999px; background: rgba(11,11,12,.6); border: 1px solid rgba(255,255,255,.12); font-size: 12.5px; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); white-space: nowrap; }
+  .au2-ticks li em { display: none; }
+  .au2-ticks li svg { width: 20px; height: 20px; padding: 4px; box-shadow: none; }
+  .au2-main { padding: 0 16px 56px; margin-top: -32px; overflow: visible; }
+  .au2-main::before, .au2-main::after { display: none; }
+  .au2 .au-card { max-width: 560px; }
+}
+@media (max-width: 600px) {
+  .au2-vis { min-height: 0; padding: 24px 20px 52px; }
+  .au2 .au-card { padding: 28px 20px 24px; border-radius: 22px; }
+  .au2 .au-head { margin-bottom: 20px; }
+  .au2-cards { gap: 10px; }
+  .au2-tc { padding: 12px; }
+  .au2-tc__art { height: 52px; }
+  .au2-tc small { font-size: 12px; }
+}
+
+</style>
+        <div class="au2-grid"><aside class="au2-vis" aria-label="Why travel with Kurv London"><img class="au2-vis__img" src="auth-night-sedan.jpg" alt="" width="1000" height="1500" fetchpriority="high" decoding="async" /><a class="au2-logo" href="index.html" aria-label="Kurv London home"><img src="kurv-logo.png" alt="Kurv London" width="149" height="28" /></a><div class="au2-vis__in"><span class="x-eyebrow">Personal and business accounts</span><p class="au2-vis__h">Travel London on fixed fares.</p><p class="au2-vis__p">Create your account in a minute and book airport transfers, chauffeur trips and local journeys faster.</p><ul class="au2-ticks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Fixed fares<em>, quoted before you book</em></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Flight tracking<em> on every airport pickup</em></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>7% business discount<em> with monthly invoicing</em></span></li></ul><div class="au2-trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>TfL-licensed private hire, licence 010281</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><a href="index.html#reviews">Read passenger reviews</a></span></div></div></aside><div class="au2-main">
+          <div class="au-card"><div class="au-head"><span class="au-rule" aria-hidden="true"></span><h1>Register</h1><p>Create a new account to get started with Kurv London.</p></div><form class="au-f" id="f-reg" novalidate><fieldset class="au2-type"><legend class="au-lbl">Account Type</legend><div class="au2-cards"><input type="radio" name="account_type" id="r-ind" value="individual" checked /><label for="r-ind" class="au2-tc"><span class="au2-tc__art"><svg viewBox="0 0 160 64" fill="none" aria-hidden="true"><path d="M0 52h160" stroke="rgba(255,255,255,.08)"/><circle cx="62" cy="20" r="8" fill="#2a2a30" stroke="#f0566b" stroke-width="1.6"/><path d="M48 52c0-11 6-18 14-18s14 7 14 18" fill="#2a2a30" stroke="#f0566b" stroke-width="1.6"/><rect x="86" y="30" width="20" height="22" rx="4" fill="#c8102e"/><path d="M92 30v-5h8v5M86 41h20" stroke="#fff" stroke-opacity=".7" stroke-width="1.6"/><circle cx="90" cy="54" r="1.6" fill="#fff"/><circle cx="102" cy="54" r="1.6" fill="#fff"/></svg></span><b>Personal</b><small>Airport runs and everyday journeys</small><span class="au2-tc__chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></label><input type="radio" name="account_type" id="r-com" value="company" /><label for="r-com" class="au2-tc"><span class="au2-tc__art"><svg viewBox="0 0 160 64" fill="none" aria-hidden="true"><path d="M0 52h160" stroke="rgba(255,255,255,.08)"/><rect x="44" y="12" width="30" height="40" rx="3" fill="#2a2a30" stroke="#f0566b" stroke-width="1.6"/><path d="M51 20h4M63 20h4M51 28h4M63 28h4M51 36h4M63 36h4M56 52v-8h6v8" stroke="#f0566b" stroke-width="1.6" stroke-linecap="round"/><rect x="78" y="26" width="18" height="26" rx="3" fill="#2a2a30" stroke="rgba(255,255,255,.35)" stroke-width="1.4"/><path d="M83 33h8M83 39h8M83 45h8" stroke="rgba(255,255,255,.35)" stroke-width="1.4" stroke-linecap="round"/><rect x="100" y="36" width="24" height="16" rx="3" fill="#c8102e"/><path d="M107 36v-4h10v4M100 43h24" stroke="#fff" stroke-opacity=".7" stroke-width="1.6"/></svg></span><b>Business</b><small>Monthly invoicing and 7% off</small><span class="au2-tc__chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></label></div></fieldset><div class="au-fld"><div class="au2-ctl"><svg class="au2-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><input class="au-in" id="g-name" name="name" autocomplete="name" type="text" placeholder=" " /><label for="g-name">Name</label></div><p class="au-err" id="g-name-err" role="alert"></p></div><div class="au-fld"><div class="au2-ctl"><svg class="au2-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><input class="au-in" id="g-email" name="email" autocomplete="email" inputmode="email" type="email" placeholder=" " /><label for="g-email">Email</label></div><p class="au-err" id="g-email-err" role="alert"></p></div><div class="au-fld"><div class="au2-ctl au-pw"><svg class="au2-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input class="au-in" id="g-pass" name="password" autocomplete="new-password" type="password" placeholder=" " /><label for="g-pass">Password</label><button type="button" class="au-eye" aria-label="Show password" aria-pressed="false"><svg class="au-eye__on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="au-eye__off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.7 5.1A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-2.2 3.2M6.6 6.6A17.4 17.4 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="m2 2 20 20"/></svg></button></div><p class="au-err" id="g-pass-err" role="alert"></p><div class="au2-meter" id="g-meter" data-s="0"><div class="au2-meter__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="au2-meter__t" id="g-meter-t" aria-live="polite"></span></div></div><div class="au-fld" id="g-co-w" hidden><div class="au2-ctl"><svg class="au2-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"/></svg><input class="au-in" id="g-co" name="company_name" autocomplete="organization" type="text" placeholder=" " /><label for="g-co">Company Name</label></div><p class="au-err" id="g-co-err" role="alert"></p></div><div class="au-alert" id="g-done" role="status" hidden><b>Please verify your email address.</b><p>Confirmation Email sent to your email address. Please check your inbox and click the verification link to activate your account.</p></div><button class="x-btn x-btn--red x-btn--lg au-submit" type="submit">Register</button><p class="au-alt">Already have an account? <a class="au-link" href="login.html">Login here</a></p></form></div>
           <p class="au-mock">Mockup: no account is created and no email is sent.</p>
-        </div>
+        </div></div>
       </section>
     </main>
 
@@ -1479,6 +1762,12 @@ window.KA = (function () {
   function type(){ return f.querySelector('input[name="account_type"]:checked').value; }
   function sync(){ cow.hidden = type()!=="company"; if(cow.hidden) KA.setErr(co,""); }
   f.querySelectorAll('input[name="account_type"]').forEach(function(r){ r.addEventListener("change",sync); }); sync();
+  // password strength meter (display only; the rule stays "at least 6 characters")
+  var mt=document.getElementById("g-meter"), mtt=document.getElementById("g-meter-t"), LB=["","Weak","Fair","Good","Strong"];
+  function meter(){ var v=pw.value, s=0;
+    if(v){ s=v.length<6?1:2; if(v.length>=10) s++; var k=(/[a-z]/.test(v)&&/[A-Z]/.test(v)?1:0)+(/\d/.test(v)?1:0)+(/[^A-Za-z0-9]/.test(v)?1:0); if(v.length>=6&&k>=2) s++; s=Math.min(4,s); }
+    mt.setAttribute("data-s",s); mtt.textContent=v?(v.length<6?"Too short":LB[s]):""; }
+  pw.addEventListener("input",meter); meter();
   var check=KA.liveForm(f,function(){
     var ok=KA.setErr(nm, nm.value.trim()?"":"Please enter your name");
     ok=KA.setErr(em, KA.isEmail(em.value.trim())?"":"Please enter a valid email address")&&ok;
