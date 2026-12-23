@@ -882,6 +882,25 @@
 }
 @media (max-width: 700px) { .k-ok { padding: 40px 0 56px; } .k-ok__btns .x-btn { width: 100%; justify-content: center; } .k-ok__cell { padding: 16px; } .k-ok__cell--veh img { width: 64px; height: 44px; } .k-ok__cell--veh { gap: 12px; } .k-ok__box { padding: 20px 18px; } .k-ok__v--tot { font-size: 19px; } .k-ok__card { padding: 28px 18px; } }
 
+
+.k-ok__rcpt { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+.k-ok__rbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.12); background: #1a1a1d; color: #e7e7ea; font: 500 14px/1 var(--x-body); cursor: pointer; transition: border-color .2s, color .2s; }
+.k-ok__rbtn svg { width: 16px; height: 16px; color: #f0566b; }
+.k-ok__rbtn:hover { border-color: rgba(200,16,46,.6); color: #fff; }
+.k-ok__rcpt + .k-ok__btns { margin-top: 16px; }
+@media (max-width: 700px) { .k-ok__rbtn { flex: 1 1 100%; justify-content: center; } }
+@media print {
+  @page { margin: 14mm; }
+  body { background: #fff !important; color: #111 !important; }
+  .x-loader, .x-ribbon, .x-header, footer, .x-foot, .x-footer, .x-cta, .x-elfsight, .x-toast, [data-sec]:not([data-sec="success"]), .k-ok__rcpt, .k-ok__btns, .k-ok__note, #k-err, .x-wa, .x-float { display: none !important; }
+  main > *:not(.k-ok) { display: none !important; }
+  .k-ok { padding: 0 !important; background: none !important; }
+  .k-ok__card, .k-ok__box, .k-ok__sum, .k-ok__cell, .k-ok__chip { background: #fff !important; color: #111 !important; border-color: #ddd !important; box-shadow: none !important; }
+  .k-ok__card * { color: #111 !important; }
+  .k-ok__eb, .k-ok__box h2 { color: #c8102e !important; }
+  .k-ok__ic { border-color: #1a7f37 !important; } .k-ok__ic svg { color: #1a7f37 !important; }
+  .k-ok__card { max-width: none !important; }
+}
 </style>
 </head>
   <body>
@@ -949,6 +968,10 @@
                 <dl class="k-ok__kv"><div><dt>Method</dt><dd id="o-pm">Credit/Debit Card (Stripe)</dd></div><div><dt>Status</dt><dd id="o-status">Paid</dd></div></dl>
                 <dl class="k-ok__rc"><div><dt>Fare</dt><dd id="o-fare">£ 78.00</dd></div><div id="o-air-w"><dt>Airport pickup</dt><dd>£ 8.00</dd></div><div class="k-ok__rt"><dt>Total</dt><dd id="o-total2">£ 86.00</dd></div></dl>
               </div>
+            </div>
+            <div class="k-ok__rcpt" aria-label="Receipt">
+              <button type="button" class="k-ok__rbtn" id="r-print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7" rx="1"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg>Print receipt</button>
+              <button type="button" class="k-ok__rbtn" id="r-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download receipt (PDF)</button>
             </div>
             <div class="k-ok__btns">
               <a class="x-btn x-btn--red x-btn--lg" href="index.html">Return to Home</a>
@@ -1182,5 +1205,33 @@ if(location.hash==="#book"&&!document.getElementById("step-start")){go({vehicle:
 if(s.has("vehicle")||s.has("pickup_location"))history.replaceState(history.state,"",location.pathname+"#book");}
 else if(v)setV(v);}
 })();</script><!-- /links:js -->
+<script>
+(function(){
+function v(id){var e=document.getElementById(id);return e&&!e.closest("[hidden]")?e.textContent.trim():"";}
+var pb=document.getElementById("r-print");if(pb)pb.addEventListener("click",function(){window.print();});
+var db=document.getElementById("r-pdf");if(!db)return;
+function load(cb){if(window.jspdf)return cb();var s=document.createElement("script");s.src="vendor/jspdf.umd.min.js";s.onload=cb;document.head.appendChild(s);}
+db.addEventListener("click",function(){load(function(){
+var d=new window.jspdf.jsPDF({unit:"pt",format:"a4"}),W=595,x=48,y=56,R=W-48;
+function money(t){return t.replace(/\u00a3\s*/g,"\u00a3");}
+d.setFillColor(11,11,12);d.rect(0,0,W,92,"F");d.setTextColor(255,255,255);d.setFont("helvetica","bold");d.setFontSize(20);d.text("KURV LONDON",x,52);
+d.setFont("helvetica","normal");d.setFontSize(10);d.text("Booking receipt",R,46,{align:"right"});d.text("Ref "+v("o-ref"),R,62,{align:"right"});
+d.setFillColor(200,16,46);d.rect(0,92,W,3,"F");y=130;d.setTextColor(17,17,17);
+d.setFont("helvetica","bold");d.setFontSize(16);d.text("Booking Confirmed",x,y);y+=18;d.setFont("helvetica","normal");d.setFontSize(10);d.setTextColor(90,90,95);
+d.text("Kurv London Ltd \u00b7 TfL licence 010281 \u00b7 450 Bath Road, London UB7 0EB \u00b7 020 3876 5544 \u00b7 info@kurvlondon.com",x,y);y+=28;
+function sec(t){d.setTextColor(200,16,46);d.setFont("helvetica","bold");d.setFontSize(9);d.text(t.toUpperCase(),x,y);y+=8;d.setDrawColor(230,230,232);d.line(x,y,R,y);y+=18;}
+function row(k,val){if(!val)return;d.setFont("helvetica","normal");d.setFontSize(10);d.setTextColor(110,110,115);d.text(k,x,y);d.setTextColor(17,17,17);var L=d.splitTextToSize(val,R-x-140);d.text(L,x+140,y);y+=16*L.length+2;}
+sec("Journey");row("Pickup",v("o-from"));row("Via",v("o-via"));row("Drop-off",v("o-to"));row("Date",v("o-date"));row("Time",v("o-time"));row("Trip",v("o-trip"));row("Flight",v("o-flight"));row("Return",v("o-ret"));y+=8;
+sec("Vehicle");row("Vehicle",v("o-veh"));row("Model",v("o-cars"));y+=8;
+sec("Passenger");row("Name",v("o-name"));row("Email",v("o-email"));row("Mobile",v("o-mob"));row("Passengers",v("o-pax"));y+=8;
+sec("Payment");row("Method",v("o-pm"));row("Status",v("o-status"));
+document.querySelectorAll(".k-ok__rc > div:not(.k-ok__rt)").forEach(function(r){if(r.hidden)return;var k=r.querySelector("dt"),dd=r.querySelector("dd");if(!k||!dd)return;d.setFont("helvetica","normal");d.setFontSize(10);d.setTextColor(110,110,115);d.text(k.textContent.trim(),x,y);d.setTextColor(17,17,17);d.text(money(dd.textContent.trim()),R,y,{align:"right"});y+=16;});
+d.setDrawColor(200,16,46);d.line(x,y,R,y);y+=20;d.setFont("helvetica","bold");d.setFontSize(13);d.text("Total",x,y);d.text(money(v("o-total2")||v("o-total")),R,y,{align:"right"});y+=36;
+var tag=document.getElementById("o-tag");if(tag&&/example/i.test(tag.textContent)){d.setFont("helvetica","italic");d.setFontSize(9);d.setTextColor(150,120,0);d.text("Example data - sample booking for the design mockup.",x,y);y+=14;}
+d.setFont("helvetica","normal");d.setFontSize(9);d.setTextColor(130,130,135);d.text("Thank you for travelling with Kurv London. Amend free up to 12 hours before pickup; cancel up to 24 hours before for a full refund.",x,800);
+d.save("Kurv-London-receipt-"+(v("o-ref")||"booking")+".pdf");
+});});
+})();
+</script>
 </body>
 </html>
