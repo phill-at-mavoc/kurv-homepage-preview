@@ -281,7 +281,11 @@
       /* fleet */
       .x-fleet { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 20px; align-items: stretch; }
       .x-vtabs { display: flex; flex-direction: column; gap: 2px; padding: 8px; background: #111113; border: 1px solid var(--x-line); border-radius: 24px; }
-      .x-vtabs button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 0 16px; border: 0; border-radius: 14px; background: none; color: var(--x-mute); font: 500 15px/1 var(--x-body); text-align: left; cursor: pointer; white-space: nowrap; transition: background .25s var(--x-ease), color .25s var(--x-ease); }
+      .x-vtabs button { flex: 1 1 0; display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 52px; padding: 8px 16px; border: 0; border-radius: 14px; background: none; color: var(--x-mute); font: 500 15px/1 var(--x-body); text-align: left; cursor: pointer; white-space: nowrap; transition: background .25s var(--x-ease), color .25s var(--x-ease); }
+      .x-vt { display: flex; flex-direction: column; gap: 4px; }
+      .x-vt__n { font: 600 15px/1.15 var(--x-body); }
+      .x-vt__m { font: 400 12px/1.2 var(--x-body); color: rgba(255,255,255,.42); }
+      .x-vtabs button[aria-selected="true"] .x-vt__m { color: rgba(11,11,12,.6); }
       .x-vtabs button::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); opacity: 0; transition: opacity .2s; }
       .x-vtabs button[aria-selected="true"]::after { opacity: 1; }
       .x-fleet .x-vpanel { grid-template-columns: 1fr; gap: 8px; padding: 40px 44px 44px; }
@@ -788,15 +792,15 @@
           </div>
           <div class="x-fleet">
           <div class="x-vtabs" role="tablist" aria-label="Vehicle type" id="vtabs" aria-orientation="vertical">
-            <button type="button" role="tab" id="vt-saloon" aria-controls="vp-saloon" aria-selected="true">Saloon Car</button>
-            <button type="button" role="tab" id="vt-ev" aria-controls="vp-ev" aria-selected="false" tabindex="-1">Electric Saloon</button>
-            <button type="button" role="tab" id="vt-exec" aria-controls="vp-exec" aria-selected="false" tabindex="-1">Executive Saloon</button>
-            <button type="button" role="tab" id="vt-lux" aria-controls="vp-lux" aria-selected="false" tabindex="-1">Luxury Saloon</button>
-            <button type="button" role="tab" id="vt-mpv" aria-controls="vp-mpv" aria-selected="false" tabindex="-1">MPV</button>
-            <button type="button" role="tab" id="vt-mpv8" aria-controls="vp-mpv8" aria-selected="false" tabindex="-1">MPV8 Minibus</button>
-            <button type="button" role="tab" id="vt-execmpv" aria-controls="vp-execmpv" aria-selected="false" tabindex="-1">Executive MPV</button>
-            <button type="button" role="tab" id="vt-mb12" aria-controls="vp-mb12" aria-selected="false" tabindex="-1">12-Seater Minibuses</button>
-            <button type="button" role="tab" id="vt-mb16" aria-controls="vp-mb16" aria-selected="false" tabindex="-1">16-Seater Minibuses</button>
+            <button type="button" role="tab" id="vt-saloon" aria-controls="vp-saloon" aria-selected="true"><span class="x-vt"><span class="x-vt__n">Saloon Car</span><span class="x-vt__m">3 passengers · 2 cases</span></span></button>
+            <button type="button" role="tab" id="vt-ev" aria-controls="vp-ev" aria-selected="false" tabindex="-1"><span class="x-vt"><span class="x-vt__n">Electric Saloon</span><span class="x-vt__m">3 passengers · 2 cases</span></span></button>
+            <button type="button" role="tab" id="vt-exec" aria-controls="vp-exec" aria-selected="false" tabindex="-1"><span class="x-vt"><span class="x-vt__n">Executive Saloon</span><span class="x-vt__m">3 passengers · 2 cases</span></span></button>
+            <button type="button" role="tab" id="vt-lux" aria-controls="vp-lux" aria-selected="false" tabindex="-1"><span class="x-vt"><span class="x-vt__n">Luxury Saloon</span><span class="x-vt__m">3 passengers · 2 cases</span></span></button>
+            <button type="button" role="tab" id="vt-mpv" aria-controls="vp-mpv" aria-selected="false" tabindex="-1"><span class="x-vt"><span class="x-vt__n">MPV</span><span class="x-vt__m">5 passengers · 4 cases</span></span></button>
+            <button type="button" role="tab" id="vt-mpv8" aria-controls="vp-mpv8" aria-selected="false" tabindex="-1"><span class="x-vt"><span class="x-vt__n">MPV8 Minibus</span><span class="x-vt__m">8 passengers · 6 cases</span></span></button>
+            <button type="button" role="tab" id="vt-execmpv" aria-controls="vp-execmpv" aria-selected="false" tabindex="-1"><span class="x-vt"><span class="x-vt__n">Executive MPV</span><span class="x-vt__m">6 passengers · 6 cases</span></span></button>
+            <button type="button" role="tab" id="vt-mb12" aria-controls="vp-mb12" aria-selected="false" tabindex="-1"><span class="x-vt"><span class="x-vt__n">12-Seater Minibuses</span><span class="x-vt__m">12 passengers</span></span></button>
+            <button type="button" role="tab" id="vt-mb16" aria-controls="vp-mb16" aria-selected="false" tabindex="-1"><span class="x-vt"><span class="x-vt__n">16-Seater Minibuses</span><span class="x-vt__m">16 passengers</span></span></button>
           </div>
           <svg width="0" height="0" style="position:absolute" aria-hidden="true">
             <symbol id="i-pax" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
