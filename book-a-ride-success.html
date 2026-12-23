@@ -822,29 +822,65 @@
 .k-ok__note { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 28px 0 0; font-size: 13px; color: #d6d6db; }
 .k-ok__tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: rgba(245,179,1,.12); border: 1px solid rgba(245,179,1,.4); color: #f5c542; font-weight: 600; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
 .k-ok__tag--live { background: rgba(255,255,255,.06); border-color: var(--x-line2); color: #e6e6ea; }
-.k-ok__grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; margin-top: 20px; text-align: left; }
-.k-ok__box { border: 1px solid var(--x-line); border-radius: 16px; background: #141416; padding: 20px 22px; min-width: 0; }
-.k-ok__box h2 { font: 500 12px/1.4 var(--x-body); letter-spacing: .14em; text-transform: uppercase; color: #f0566b; margin: 0 0 14px; }
-.k-ok__box dl { margin: 0; display: grid; gap: 10px; }
-.k-ok__box dl div { display: grid; grid-template-columns: 110px minmax(0,1fr); gap: 12px; font-size: 14px; }
-.k-ok__box dt { color: var(--x-mute); }
-.k-ok__box dd { margin: 0; color: #fff; overflow-wrap: anywhere; }
-.k-ok__route { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.k-ok__route li { position: relative; padding-left: 22px; font-size: 14px; color: #fff; overflow-wrap: anywhere; }
-.k-ok__route li::before { content: ""; position: absolute; left: 2px; top: 5px; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--x-red2); }
-.k-ok__route li:last-child::before { background: var(--x-red2); }
-.k-ok__route li[hidden] { display: none; }
-.k-ok__veh { display: flex; align-items: center; gap: 14px; }
-.k-ok__veh img { width: 120px; height: auto; flex: none; }
-.k-ok__veh b { display: block; color: #fff; font: 600 16px var(--x-head); }
-.k-ok__veh span { color: var(--x-mute); font-size: 13px; }
-.k-ok__total { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 18px 22px; border-radius: 16px; border: 1px solid rgba(224,33,63,.35); background: rgba(200,16,46,.08); }
-.k-ok__total span { color: #d6d6db; font-size: 14px; }
-.k-ok__total b { font: 700 24px var(--x-head); color: #fff; }
+.k-ok__card { max-width: 1000px; }
 .k-ok__btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .k-ok__btns .x-btn { white-space: nowrap; }
 .k-ok [hidden] { display: none !important; }
-@media (max-width: 700px) { .k-ok { padding: 40px 0 56px; } .k-ok__grid { grid-template-columns: minmax(0,1fr); } .k-ok__box dl div { grid-template-columns: 96px minmax(0,1fr); } .k-ok__btns .x-btn { width: 100%; justify-content: center; } .k-ok__veh img { width: 96px; } }
+.k-ok__eb { display: block; font: 600 12px/1.4 var(--x-body); letter-spacing: .14em; text-transform: uppercase; color: #f0566b; margin: 0 0 6px; }
+.k-ok__sum { display: grid; grid-template-columns: auto auto minmax(0,1fr) auto; margin-top: 28px; border: 1px solid var(--x-line); border-radius: 18px; background: #141416; text-align: left; overflow: hidden; }
+.k-ok__cell { min-width: 0; padding: 18px 20px; display: flex; flex-direction: column; justify-content: center; }
+.k-ok__cell + .k-ok__cell { border-left: 1px solid var(--x-line); }
+.k-ok__v { display: block; color: #fff; font: 600 17px/1.3 var(--x-head); letter-spacing: -.01em; }
+.k-ok__v--ref { font: 700 18px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .04em; }
+.k-ok__v--tot { font-size: 21px; }
+.k-ok__s { display: block; margin-top: 3px; color: var(--x-mute); font-size: 13px; line-height: 1.4; }
+.k-ok__s--ok { color: #4ade80; }
+.k-ok__cell--veh { flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; }
+.k-ok__cell--veh img { width: 64px; height: 44px; object-fit: contain; flex: none; border-radius: 10px; background: radial-gradient(closest-side, rgba(255,255,255,.07), transparent); }
+.k-ok__cell--veh > div { min-width: 0; }
+.k-ok__box { border: 1px solid var(--x-line); border-radius: 18px; background: #141416; padding: 22px 24px; min-width: 0; text-align: left; }
+.k-ok__box h2 { font: 600 12px/1.4 var(--x-body); letter-spacing: .14em; text-transform: uppercase; color: #f0566b; margin: 0 0 16px; }
+.k-ok__trip { margin-top: 14px; }
+.k-ok__route { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; position: relative; }
+.k-ok__route li { position: relative; padding-left: 30px; min-width: 0; }
+.k-ok__route li::before { content: ""; position: absolute; left: 3px; top: 4px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--x-red2); background: #141416; z-index: 1; }
+.k-ok__route li:last-child::before { background: var(--x-red2); box-shadow: 0 0 0 4px rgba(200,16,46,.18); }
+.k-ok__route li:not(:last-child)::after { content: ""; position: absolute; left: 8px; top: 18px; bottom: -22px; width: 2px; background: linear-gradient(180deg, var(--x-red2), rgba(200,16,46,.25)); }
+.k-ok__route small { display: block; color: var(--x-mute); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; line-height: 1.4; }
+.k-ok__route b { display: block; color: #fff; font-weight: 500; font-size: 15.5px; line-height: 1.45; margin-top: 2px; }
+.k-ok__route li[hidden] { display: none; }
+.k-ok__meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--x-line); }
+.k-ok__chip { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #1a1a1d; border: 1px solid var(--x-line); font-size: 14px; white-space: nowrap; }
+.k-ok__chip span { color: var(--x-mute); font-size: 12.5px; }
+.k-ok__chip b { color: #fff; font-weight: 600; }
+.k-ok__chip[hidden] { display: none; }
+.k-ok__pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; margin-top: 14px; align-items: stretch; }
+.k-ok__pair .k-ok__box { display: flex; flex-direction: column; }
+.k-ok__pair .k-ok__box > .k-ok__kv:last-child { flex: 1; align-content: space-between; }
+.k-ok__px { white-space: nowrap; }
+.k-ok__kv { margin: 0; display: grid; gap: 14px; }
+.k-ok__kv div { min-width: 0; }
+.k-ok__kv dt { color: var(--x-mute); font-size: 12.5px; line-height: 1.4; }
+.k-ok__kv dd { margin: 2px 0 0; color: #fff; font-size: 15px; line-height: 1.45; overflow-wrap: break-word; }
+.k-ok__kv dd.k-ok__mail { overflow-wrap: anywhere; }
+.k-ok__rc { margin: auto 0 0; padding-top: 16px; border-top: 1px dashed rgba(255,255,255,.14); display: grid; gap: 10px; }
+.k-ok__kv { margin-bottom: 18px; }
+.k-ok__rc div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 14.5px; }
+.k-ok__rc dt { color: #c9c9cf; }
+.k-ok__rc dd { margin: 0; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.k-ok__rc div[hidden] { display: none; }
+.k-ok__rc .k-ok__rt { margin-top: 4px; padding-top: 12px; border-top: 1px solid rgba(224,33,63,.35); }
+.k-ok__rt dt { color: #fff; font-weight: 600; }
+.k-ok__rt dd { font: 700 22px/1.2 var(--x-head); }
+@media (max-width: 860px) {
+  .k-ok__sum { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .k-ok__cell + .k-ok__cell { border-left: 0; }
+  .k-ok__cell--ref { order: 1; } .k-ok__cell--tot { order: 2; border-left: 1px solid var(--x-line) !important; }
+  .k-ok__cell--when { order: 3; grid-column: 1 / -1; border-top: 1px solid var(--x-line); }
+  .k-ok__cell--veh { order: 4; grid-column: 1 / -1; border-top: 1px solid var(--x-line); }
+  .k-ok__pair { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 700px) { .k-ok { padding: 40px 0 56px; } .k-ok__btns .x-btn { width: 100%; justify-content: center; } .k-ok__cell { padding: 16px; } .k-ok__cell--veh img { width: 64px; height: 44px; } .k-ok__cell--veh { gap: 12px; } .k-ok__box { padding: 20px 18px; } .k-ok__v--tot { font-size: 19px; } .k-ok__card { padding: 28px 18px; } }
 
 </style>
 </head>
@@ -889,29 +925,31 @@
               <div class="k-ok__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
               <h1>Booking Confirmed!</h1>
               <p class="k-ok__p">Your payment has been processed successfully. You will receive a confirmation email shortly with your booking details.</p>
-              <div class="k-ok__ref"><small>Booking Reference</small><b id="o-ref">KL-128</b></div>
+              
             </div>
             <p class="k-ok__note" id="o-note"><span class="k-ok__tag" id="o-tag">Example data</span><span id="o-notetx">Sample booking shown for this mockup. Book through the Book a Ride steps to see your own details here.</span></p>
-            <div class="k-ok__grid">
-              <div class="k-ok__box">
-                <h2>Journey</h2>
-                <ul class="k-ok__route"><li id="o-from">Heathrow Airport (LHR), Terminal 5</li><li id="o-via" hidden></li><li id="o-to">The Savoy, Strand, London WC2R 0EZ</li></ul>
-                <dl style="margin-top:14px"><div><dt>Date &amp; time</dt><dd id="o-when">Fri 15 January 2027 at 09:30</dd></div><div id="o-ret-w" hidden><dt>Return</dt><dd id="o-ret"></dd></div><div><dt>Trip</dt><dd id="o-trip">One Way</dd></div><div id="o-flight-w"><dt>Flight</dt><dd id="o-flight">BA117</dd></div></dl>
-              </div>
-              <div class="k-ok__box">
-                <h2>Vehicle</h2>
-                <div class="k-ok__veh"><img id="o-img" src="fleet-saloon-hd.png" alt="Saloon Car" width="800" height="450" /><div><b id="o-veh">Saloon Car</b><span id="o-cars">Toyota Prius or Similar</span></div></div>
-              </div>
+            <div class="k-ok__sum" aria-label="Booking summary">
+              <div class="k-ok__cell k-ok__cell--ref"><span class="k-ok__eb">Reference</span><b class="k-ok__v k-ok__v--ref" id="o-ref">KL-128</b><span class="k-ok__s k-ok__s--ok">Confirmed</span></div>
+              <div class="k-ok__cell k-ok__cell--when"><span class="k-ok__eb">Date &amp; time</span><b class="k-ok__v" id="o-date">Fri 15 January 2027</b><span class="k-ok__s" id="o-time">09:30</span></div>
+              <div class="k-ok__cell k-ok__cell--veh"><img id="o-img" src="fleet-saloon-hd.png" alt="Saloon Car" width="800" height="450" /><div><span class="k-ok__eb">Vehicle</span><b class="k-ok__v" id="o-veh">Saloon Car</b><span class="k-ok__s" id="o-cars">Toyota Prius or Similar</span></div></div>
+              <div class="k-ok__cell k-ok__cell--tot"><span class="k-ok__eb">Total</span><b class="k-ok__v k-ok__v--tot" id="o-total">£ 86.00</b><span class="k-ok__s" id="o-paid">Paid</span></div>
+            </div>
+            <div class="k-ok__box k-ok__trip">
+              <h2>Journey</h2>
+              <ul class="k-ok__route"><li><small>Pickup</small><b id="o-from">Heathrow Airport (LHR), Terminal 5</b></li><li id="o-via-w" hidden><small>Via</small><b id="o-via"></b></li><li><small>Drop-off</small><b id="o-to">The Savoy, Strand, London WC2R 0EZ</b></li></ul>
+              <div class="k-ok__meta"><span class="k-ok__chip"><span>Trip</span><b id="o-trip">One Way</b></span><span class="k-ok__chip" id="o-flight-w"><span>Flight</span><b id="o-flight">BA117</b></span><span class="k-ok__chip" id="o-ret-w" hidden><span>Return</span><b id="o-ret"></b></span></div>
+            </div>
+            <div class="k-ok__pair">
               <div class="k-ok__box">
                 <h2>Passenger</h2>
-                <dl><div><dt>Name</dt><dd id="o-name">Alex Morgan</dd></div><div><dt>Email</dt><dd id="o-email">alex.morgan@example.com</dd></div><div><dt>Mobile</dt><dd id="o-mob">+44 7700 900123</dd></div><div><dt>Passengers</dt><dd id="o-pax">2 passengers · 2 luggage · 1 hand luggage</dd></div></dl>
+                <dl class="k-ok__kv"><div><dt>Name</dt><dd id="o-name">Alex Morgan</dd></div><div><dt>Email</dt><dd class="k-ok__mail" id="o-email">alex.morgan@example.com</dd></div><div><dt>Mobile</dt><dd id="o-mob">+44 7700 900123</dd></div><div><dt>Passengers</dt><dd id="o-pax"><span class="k-ok__px">2 passengers</span> · <span class="k-ok__px">2 luggage</span> · <span class="k-ok__px">1 hand luggage</span></dd></div></dl>
               </div>
               <div class="k-ok__box">
                 <h2>Payment</h2>
-                <dl><div><dt>Method</dt><dd id="o-pm">Credit/Debit Card (Stripe)</dd></div><div><dt>Status</dt><dd id="o-status">Paid</dd></div><div><dt>Fare</dt><dd id="o-fare">£ 78.00</dd></div><div id="o-air-w"><dt>Airport pickup</dt><dd>£ 8.00</dd></div></dl>
+                <dl class="k-ok__kv"><div><dt>Method</dt><dd id="o-pm">Credit/Debit Card (Stripe)</dd></div><div><dt>Status</dt><dd id="o-status">Paid</dd></div></dl>
+                <dl class="k-ok__rc"><div><dt>Fare</dt><dd id="o-fare">£ 78.00</dd></div><div id="o-air-w"><dt>Airport pickup</dt><dd>£ 8.00</dd></div><div class="k-ok__rt"><dt>Total</dt><dd id="o-total2">£ 86.00</dd></div></dl>
               </div>
             </div>
-            <div class="k-ok__total"><span>Total</span><b id="o-total">£ 86.00</b></div>
             <div class="k-ok__btns">
               <a class="x-btn x-btn--red x-btn--lg" href="index.html">Return to Home</a>
               <a class="x-btn x-btn--lg" href="book-a-ride.html">Make Another Booking</a>
@@ -935,13 +973,14 @@
         var b=null; try{b=JSON.parse(sessionStorage.getItem("kurv_booking")||"null");}catch(e){}
         if(!b||(q.get("ref")&&b.ref!==q.get("ref")))return; // keep the example booking
         function t(id,v){if(S(id))S(id).textContent=v;}
-        t("o-ref",b.ref); t("o-from",b.from); t("o-to",b.to); S("o-via").hidden=!b.via; if(b.via)t("o-via",b.via);
-        t("o-when",b.when||"—"); t("o-trip",b.trip||"One Way"); S("o-ret-w").hidden=!b.ret; if(b.ret)t("o-ret",b.ret);
+        t("o-ref",b.ref); t("o-from",b.from); t("o-to",b.to); S("o-via-w").hidden=!b.via; if(b.via)t("o-via",b.via);
+        var w=String(b.when||"").split(" · ")[0], at=w.lastIndexOf(" at "); t("o-date",(at>0?w.slice(0,at):w)||"—"); t("o-time",at>0?w.slice(at+4):""); S("o-time").hidden=!(at>0);
+        t("o-trip",b.trip||"One Way"); S("o-ret-w").hidden=!b.ret; if(b.ret)t("o-ret",b.ret);
         S("o-flight-w").hidden=!b.flight; if(b.flight)t("o-flight",b.flight);
-        t("o-veh",b.vehicle); t("o-cars",b.cars||""); if(b.img){S("o-img").src=b.img;S("o-img").alt=b.vehicle;}
+        t("o-veh",b.vehicle); t("o-cars",b.cars||""); S("o-cars").hidden=!b.cars; if(b.img){S("o-img").src=b.img;S("o-img").alt=b.vehicle;}
         t("o-name",b.name); t("o-email",b.email); t("o-mob",b.mobile+(b.phone?" · "+b.phone:""));
-        t("o-pax",b.pax+(b.pax==1?" passenger":" passengers")+" · "+b.lug+" luggage · "+b.hand+" hand luggage");
-        t("o-pm",b.pm); t("o-status","Paid (mockup, no payment taken)"); t("o-fare",b.fare); S("o-air-w").hidden=!b.airport; t("o-total",b.total);
+        var px=S("o-pax");px.textContent="";[b.pax+(b.pax==1?" passenger":" passengers"),b.lug+" luggage",b.hand+" hand luggage"].forEach(function(x,i){if(i)px.appendChild(document.createTextNode(" · "));var sp=document.createElement("span");sp.className="k-ok__px";sp.textContent=x;px.appendChild(sp);});
+        t("o-pm",b.pm); t("o-status","Paid (mockup, no payment taken)"); t("o-paid","Paid (mockup)"); t("o-fare",b.fare); S("o-air-w").hidden=!b.airport; t("o-total",b.total); t("o-total2",b.total);
         var tag=S("o-tag"); tag.textContent="Your booking"; tag.classList.add("k-ok__tag--live"); t("o-notetx","Details carried over from Book a Ride. Mockup only: no payment was taken and no email is sent.");
         try{window.dataLayer=window.dataLayer||[];if(!sessionStorage.getItem("kurv_booking_tracked")){window.dataLayer.push({event:"booking_success"});sessionStorage.setItem("kurv_booking_tracked","true");}}catch(e){}
       })();
