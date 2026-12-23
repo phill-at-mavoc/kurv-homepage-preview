@@ -883,12 +883,12 @@
 @media (max-width: 700px) { .k-ok { padding: 40px 0 56px; } .k-ok__btns .x-btn { width: 100%; justify-content: center; } .k-ok__cell { padding: 16px; } .k-ok__cell--veh img { width: 64px; height: 44px; } .k-ok__cell--veh { gap: 12px; } .k-ok__box { padding: 20px 18px; } .k-ok__v--tot { font-size: 19px; } .k-ok__card { padding: 28px 18px; } }
 
 
-.k-ok__rcpt { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
-.k-ok__rbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.12); background: #1a1a1d; color: #e7e7ea; font: 500 14px/1 var(--x-body); cursor: pointer; transition: border-color .2s, color .2s; }
+.k-ok__rcpt { display: flex; justify-content: flex-end; gap: 6px; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.08); }
+.k-ok__rbtn { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border-radius: 999px; border: 0; background: transparent; color: #b9b9bf; font: 500 13px/1 var(--x-body); cursor: pointer; transition: border-color .2s, color .2s; }
 .k-ok__rbtn svg { width: 16px; height: 16px; color: #f0566b; }
-.k-ok__rbtn:hover { border-color: rgba(200,16,46,.6); color: #fff; }
-.k-ok__rcpt + .k-ok__btns { margin-top: 16px; }
-@media (max-width: 700px) { .k-ok__rbtn { flex: 1 1 100%; justify-content: center; } }
+.k-ok__rbtn:hover { color: #fff; background: rgba(255,255,255,.05); }
+
+
 @media print {
   @page { margin: 14mm; }
   body { background: #fff !important; color: #111 !important; }
@@ -969,11 +969,11 @@
                 <h2>Payment</h2>
                 <dl class="k-ok__kv"><div><dt>Method</dt><dd id="o-pm">Credit/Debit Card (Stripe)</dd></div><div><dt>Status</dt><dd id="o-status">Paid</dd></div></dl>
                 <dl class="k-ok__rc"><div><dt>Fare</dt><dd id="o-fare">£ 78.00</dd></div><div id="o-air-w"><dt>Airport pickup</dt><dd>£ 8.00</dd></div><div class="k-ok__rt"><dt>Total</dt><dd id="o-total2">£ 86.00</dd></div></dl>
-              </div>
+                <div class="k-ok__rcpt" aria-label="Receipt">
+              <button type="button" class="k-ok__rbtn" id="r-print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7" rx="1"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg>Print</button>
+              <button type="button" class="k-ok__rbtn" id="r-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download PDF</button>
             </div>
-            <div class="k-ok__rcpt" aria-label="Receipt">
-              <button type="button" class="k-ok__rbtn" id="r-print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7" rx="1"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg>Print receipt</button>
-              <button type="button" class="k-ok__rbtn" id="r-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download receipt (PDF)</button>
+              </div>
             </div>
             <div class="k-ok__btns">
               <a class="x-btn x-btn--red x-btn--lg" href="index.html">Return to Home</a>
