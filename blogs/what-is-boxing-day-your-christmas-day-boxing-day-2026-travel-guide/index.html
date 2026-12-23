@@ -758,6 +758,25 @@
     <!-- /polish:head -->
   <style>/* six:wire */ .x-mx__all { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; padding: 14px 14px 4px; border-top: 1px solid var(--x-line); color: #d6d6db; font: 600 13.5px/1.3 var(--x-head); white-space: nowrap; } .x-mx__all svg { color: var(--x-red2); transition: transform .2s var(--x-ease); } .x-mx__all:hover { color: #fff; } .x-mx__all:hover svg { transform: translateX(3px); }</style>
 <style>/* legal:links */ .x-foot__legal { display: inline-flex; gap: 8px; flex-wrap: wrap; white-space: nowrap; } .x-foot__legal a { color: #a1a1aa; transition: color .2s; } .x-foot__legal a:hover { color: #fff; } .x-lfoot__legal { display: inline-flex; gap: 8px; font-size: 13px; color: #7a7a82; } .x-lfoot__legal a { color: #a1a1aa; } .x-lfoot__legal a:hover { color: #fff; }</style>
+<style>/* acct:hdr */
+.x-hacct { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--x-line2); color: #fff; background: transparent; font: 600 13px/1 var(--x-head); cursor: pointer; transition: border-color .2s, background .2s; }
+.x-hacct svg { width: 18px; height: 18px; }
+.x-hacct:hover { border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.04); }
+.x-hacct.is-in { background: rgba(200,16,46,.16); border-color: rgba(224,33,63,.5); }
+.x-hacct[hidden], .x-mlogin[hidden] { display: none !important; }
+.x-hacct-w { position: relative; display: inline-flex; flex: none; }
+.x-hmenu { position: absolute; right: 0; top: calc(100% + 10px); z-index: 60; width: 256px; padding: 8px; background: rgba(20,20,22,.97); border: 1px solid var(--x-line2); border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,.5); display: none; }
+.x-hmenu.is-open { display: block; }
+.x-hmenu__u { padding: 8px 10px 12px; margin-bottom: 6px; border-bottom: 1px solid var(--x-line); }
+.x-hmenu__u b { display: block; color: #fff; font: 600 14px/1.3 var(--x-head); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.x-hmenu__u span { display: block; color: var(--x-mute); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.x-hmenu a, .x-hmenu button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 0 10px; border: 0; border-radius: 10px; background: none; color: #d6d6db; font: 500 14px var(--x-body); text-align: left; cursor: pointer; }
+.x-hmenu a:hover, .x-hmenu button:hover { background: rgba(255,255,255,.05); color: #fff; }
+.x-hmenu svg { width: 16px; height: 16px; color: #8b8b93; }
+@media (min-width: 1140px) { .x-nav { gap: 20px; } }
+.x-mnav a.x-mlogin { color: #fff; font-weight: 600; }
+@media (max-width: 520px) { .x-hacct, .x-hacct-w { display: none !important; } }
+</style>
 </head>
   <body>
     <!-- polish:loader --><div class="x-loader" id="x-loader" aria-hidden="true"><div class="x-loader__in"><img src="../../kurv-logo.png" alt="" width="149" height="28" /><span class="x-loader__bar"></span></div></div><!-- /polish:loader -->
@@ -783,13 +802,14 @@
         </nav>
         <div class="x-hactions">
           <a class="x-btn x-chat" href="https://wa.me/442038765544" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.5 6.5 0 0 0 1.4 3.4 14.6 14.6 0 0 0 5.6 4.9c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.3ZM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8ZM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.6 1.4A11.8 11.8 0 0 0 20.5 3.5Z"/></svg><span class="x-chat-text">Chat<span class="x-chat-more"> with us</span></span></a>
+          <a class="x-hacct" href="../../login.html" aria-label="Login / Register" title="Login / Register"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
           <a class="x-btn x-btn--red" href="../../index.html#book">Book Now</a>
           <button class="x-burger" type="button" aria-label="Menu" aria-expanded="false" id="burger"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
         </div>
       </div>
       <nav class="x-mnav" id="mnav" aria-label="Mobile">
         <a href="../../index.html">Home</a><a href="../../about.html">About Us</a><a href="../../services.html">Services</a><a class="x-sub x-msub" href="../../airport-transfers-in-london/"><span class="x-msub__ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span>Airport Transfers in London</a><div class="x-mrail" aria-label="London airports"><a class="x-mchip" href="../../airport-transfers-in-london/heathrow/"><b>LHR</b> Heathrow</a><a class="x-mchip" href="../../airport-transfers-in-london/gatwick/"><b>LGW</b> Gatwick</a><a class="x-mchip" href="../../airport-transfers-in-london/stansted/"><b>STN</b> Stansted</a><a class="x-mchip" href="../../airport-transfers-in-london/luton/"><b>LTN</b> Luton</a><a class="x-mchip" href="../../airport-transfers-in-london/london-city/"><b>LCY</b> London City</a><a class="x-mchip" href="../../airport-transfers-in-london/southend/"><b>SEN</b> Southend</a></div><a class="x-sub x-msub" href="../../seaport-transfers.html"><span class="x-msub__ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4"/><path d="M12 2v3"/></svg></span>Seaport Transfers in London</a><a class="x-sub x-msub" href="../../private-tours.html"><span class="x-msub__ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span>Private Tours in London</a><a class="x-sub x-msub" href="../../local-transfers.html"><span class="x-msub__ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>Local Transfers in London</a><a class="x-sub x-msub" href="../../chauffeur-travel.html"><span class="x-msub__ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></span>Chauffeur Travel in London</a><a class="x-sub x-msub" href="../../day-hire.html"><span class="x-msub__ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>Day Hire in London</a><a class="x-sub x-msub" href="../../festival-transport.html"><span class="x-msub__ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>Festival Transport Services in London</a><a href="../../become-a-driver.html">Become a Driver</a><a href="../../blogs/">Our Blogs</a><a href="../../our-fleet.html">Our Fleet</a><a href="../../contact-us.html">Contact Us</a>
-      </nav>
+      <a class="x-mlogin" href="../../login.html">Login / Register</a></nav>
     </header>
 
     <main id="top">
@@ -1063,5 +1083,37 @@ if(location.hash==="#book"&&!document.getElementById("step-start")){go({vehicle:
 if(s.has("vehicle")||s.has("pickup_location"))history.replaceState(history.state,"",location.pathname+"#book");}
 else if(v)setV(v);}
 })();</script><!-- /links:js -->
+<script>/* acct:hdr */
+(function(){
+  var a=document.querySelector(".x-hacct"), m=document.querySelector(".x-mlogin"); if(!a) return;
+  if(document.body.hasAttribute("data-acct-hide")){ a.hidden=true; if(m) m.hidden=true; return; } // live hides it on /login and /register
+  var u=null; try{ u=JSON.parse(sessionStorage.getItem("kurv_user")||"null"); }catch(e){}
+  var acctPage=/(my-orders|settings)\.html$/.test(location.pathname), q=new URLSearchParams(location.search);
+  if(!u && acctPage) u={name:"Alex Morgan",email:"alex.morgan@example.com",type:"individual"};
+  if(!u || (acctPage && q.get("state")==="signed-out")) return;
+  var p=a.getAttribute("href").replace("login.html",""), L={individual:"Individual",company:"Company"};
+  var ini=String(u.name||u.email||"?").trim().split(/\s+/).slice(0,2).map(function(s){return s.charAt(0).toUpperCase();}).join("");
+  var w=document.createElement("span"); w.className="x-hacct-w"; a.parentNode.insertBefore(w,a); w.appendChild(a);
+  a.classList.add("is-in"); a.textContent=ini; a.removeAttribute("title"); a.setAttribute("role","button"); a.setAttribute("aria-label","Account menu"); a.setAttribute("aria-haspopup","true"); a.setAttribute("aria-expanded","false");
+  var SV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  var menu=document.createElement("div"); menu.className="x-hmenu";
+  menu.innerHTML='<div class="x-hmenu__u"><b></b><span class="t"></span><span class="c"></span></div>'+
+    '<a href="'+p+'my-orders.html">'+SV+'<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>My Orders</a>'+
+    '<a href="'+p+'settings.html">'+SV+'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account Settings</a>'+
+    '<button type="button" data-hlogout>'+SV+'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>Logout</button>';
+  menu.querySelector("b").textContent=u.name||u.email; menu.querySelector(".t").textContent=L[u.type]||"Individual";
+  var c=menu.querySelector(".c"); if(u.company) c.textContent=u.company; else c.remove();
+  w.appendChild(menu);
+  a.addEventListener("click",function(e){ e.preventDefault(); var o=menu.classList.toggle("is-open"); a.setAttribute("aria-expanded",o); });
+  document.addEventListener("click",function(e){ if(!w.contains(e.target)){ menu.classList.remove("is-open"); a.setAttribute("aria-expanded","false"); } });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"){ menu.classList.remove("is-open"); a.setAttribute("aria-expanded","false"); } });
+  function out(){ try{ sessionStorage.removeItem("kurv_user"); }catch(e){} location.href=p+"index.html"; }
+  menu.querySelector("[data-hlogout]").addEventListener("click",out);
+  if(m){ var f=document.createDocumentFragment();
+    [["my-orders.html","My Orders"],["settings.html","Account Settings"]].forEach(function(x){ var l=document.createElement("a"); l.href=p+x[0]; l.textContent=x[1]; l.className="x-mlogin"; f.appendChild(l); });
+    var lo=document.createElement("a"); lo.href=p+"index.html"; lo.textContent="Logout"; lo.addEventListener("click",function(e){ e.preventDefault(); out(); }); f.appendChild(lo);
+    m.parentNode.replaceChild(f,m); }
+})();
+</script>
 </body>
 </html>
