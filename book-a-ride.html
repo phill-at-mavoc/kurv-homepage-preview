@@ -1568,5 +1568,9 @@ else if(v)setV(v);}
     m.parentNode.replaceChild(f,m); }
 })();
 </script>
+<script>/* acct:prefill */
+(function(){var p=null;try{p=JSON.parse(sessionStorage.getItem("kurv_prefill")||"null")||JSON.parse(sessionStorage.getItem("kurv_user")||"null");}catch(e){}
+if(!p)return;[["p-name",p.name],["p-email",p.email],["p-mob",p.phone]].forEach(function(m){var i=document.getElementById(m[0]);if(i&&!i.value&&m[1])i.value=m[1];});})();
+</script>
 </body>
 </html>

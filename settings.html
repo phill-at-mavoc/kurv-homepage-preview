@@ -1129,6 +1129,162 @@ select.au-in { appearance: none; padding-right: 40px; background-image: url("dat
 }
 .ac-orders > .ac-card + .ac-card { margin-top: 0; }
 
+/* acct v2 (2026-12-23): account header + stats, business strip, quick actions, next trip, Upcoming / Past / Invoices, embedded Book a ride */
+.ac-bar { display: block; position: relative; padding: 26px 28px; margin-bottom: 24px; border-radius: var(--x-r2); border: 1px solid var(--x-line); background: radial-gradient(120% 140% at 0% 0%, rgba(200,16,46,.14), transparent 55%), linear-gradient(165deg, #1b1b1f, #141416 60%); overflow: hidden; }
+.ac-bar__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.ac-bar .ac-user { align-items: center; gap: 16px; }
+.ac-bar .ac-av { width: 60px; height: 60px; font-size: 20px; background: linear-gradient(145deg, #c8102e, #7d0a1d); border: 0; box-shadow: 0 10px 30px rgba(200,16,46,.3); }
+.ac-hi { margin: 0; font: 600 clamp(20px, 2.4vw, 26px)/1.25 var(--x-head); color: #fff; overflow-wrap: anywhere; }
+.ac-hi span { display: inline; font: inherit; color: inherit; white-space: normal; }
+.ac-hi__sub { margin: 4px 0 0; color: var(--x-mute); font-size: 14px; }
+.ac-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin: 10px 0 0; min-width: 0; }
+.ac-meta #ac-sub { color: #8b8b93; font-size: 12.5px; overflow-wrap: anywhere; min-width: 0; }
+.ac-type { display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border-radius: 999px; font: 600 11px/1 var(--x-body); letter-spacing: .06em; text-transform: uppercase; color: #e4e4e7; background: rgba(255,255,255,.06); border: 1px solid var(--x-line2); white-space: nowrap; }
+.ac-type.is-biz { color: #fff; background: rgba(200,16,46,.18); border-color: rgba(224,33,63,.5); }
+.ac-bar__tag { padding: 2px 8px; font-size: 10px; }
+.ac-stats { margin-top: 22px; }
+.ac-stats__g { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin: 0; }
+.ac-stat { padding: 14px 16px; border-radius: 14px; background: rgba(11,11,12,.55); border: 1px solid var(--x-line); min-width: 0; }
+.ac-stat dt { color: var(--x-mute); font-size: 12px; margin-bottom: 6px; }
+.ac-stat dd { margin: 0; color: #fff; font: 600 20px/1.2 var(--x-head); }
+.ac-stat dd small { display: block; margin-top: 3px; color: #8b8b93; font: 400 12px var(--x-body); }
+.ac-stat--wide { grid-column: span 2; }
+.ac-stat--save dd { color: #4ade80; }
+.ac-biz { margin-top: 14px; padding-top: 16px; border-top: 1px solid var(--x-line); }
+.ac-biz__hd { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; margin-bottom: 12px; }
+.ac-biz__co { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.ac-biz__co > svg { flex: none; width: 20px; height: 20px; color: #f0566b; }
+.ac-biz__co b { display: block; color: #fff; font: 600 16px/1.3 var(--x-head); overflow-wrap: anywhere; }
+.ac-biz__co span { display: block; color: var(--x-mute); font-size: 12.5px; }
+.ac-biz__mgr { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin: 0; font-size: 13px; }
+.ac-biz__mgr span { color: var(--x-mute); }
+.ac-biz__mgr b { color: #e4e4e7; font-weight: 500; overflow-wrap: anywhere; }
+.ac-biz__mgr .ac-tag { font-style: normal; padding: 2px 8px; font-size: 10px; }
+.ac-bar .ac-tabs { flex: none; }
+@media (max-width: 860px) {
+  .ac-bar { padding: 20px 18px; }
+  .ac-bar__top { flex-direction: column; align-items: stretch; gap: 16px; }
+  .ac-bar .ac-tabs { margin: 0; padding: 0; border-top: 1px solid var(--x-line); padding-top: 12px; }
+}
+@media (max-width: 600px) {
+  .ac-bar .ac-av { width: 48px; height: 48px; font-size: 16px; }
+  .ac-stats__g { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+  .ac-stat { padding: 12px 14px; }
+  .ac-stat dd { font-size: 18px; }
+}
+
+/* quick actions */
+.ac-tiles { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-bottom: 24px; }
+.ac-tile { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 16px; border-radius: 16px; border: 1px solid var(--x-line); background: var(--x-card); color: #fff; text-decoration: none; font: inherit; text-align: left; cursor: pointer; transition: border-color .2s, background .2s, transform .2s; }
+.ac-tile:hover { border-color: rgba(224,33,63,.45); background: #1a1a1d; transform: translateY(-1px); }
+.ac-tile:focus-visible { outline: 2px solid #e0213f; outline-offset: 2px; }
+.ac-tile[aria-disabled="true"] { opacity: .55; cursor: default; transform: none; }
+.ac-tile__ic { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(200,16,46,.12); border: 1px solid rgba(224,33,63,.3); }
+.ac-tile__ic svg { width: 18px; height: 18px; color: #f0566b; }
+.ac-tile__tx { flex: 1; min-width: 0; }
+.ac-tile__tx b { display: block; font: 600 15px/1.3 var(--x-head); }
+.ac-tile__tx small { display: block; color: var(--x-mute); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ac-tile > svg { flex: none; width: 16px; height: 16px; color: #6b6b73; transition: color .2s, transform .2s; }
+.ac-tile:hover > svg { color: #fff; transform: translateX(2px); }
+@media (max-width: 1000px) { .ac-tiles { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 600px) { .ac-tiles { gap: 10px; } .ac-tile { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; } .ac-tile > svg { display: none; } .ac-tile__tx small { white-space: normal; } }
+
+/* layout: next trip + book form, then the orders list */
+.ac-lay { display: grid; grid-template-columns: minmax(0, 1fr) 380px; grid-template-areas: "next book" "list list"; gap: 24px; align-items: start; }
+.ac-lay__next { grid-area: next; min-width: 0; }
+.ac-lay__book { grid-area: book; min-width: 0; }
+.ac-lay__list { grid-area: list; min-width: 0; }
+@media (max-width: 1000px) { .ac-lay { grid-template-columns: minmax(0,1fr); grid-template-areas: "next" "list" "book"; } }
+.ac-lay__book .x-book { position: static; box-shadow: none; background: var(--x-card); backdrop-filter: none; -webkit-backdrop-filter: none; padding: 24px; }
+.ac-lay__book .x-book h2 { margin: 0; font: 600 20px/1.3 var(--x-head); color: #fff; }
+.ac-lay__book .x-book h2 + p { margin: 6px 0 16px; color: var(--x-mute); font-size: 13px; line-height: 1.5; }
+@media (max-width: 600px) { .ac-lay__book .x-book { padding: 20px 16px; } }
+
+/* next trip feature card */
+.nx { padding: 26px 28px; border-color: rgba(224,33,63,.35); background: radial-gradient(120% 120% at 100% 0%, rgba(200,16,46,.12), transparent 50%), var(--x-card); }
+.nx__hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.nx__eyebrow { margin: 0 0 6px; color: #f0566b; font: 600 11px/1.4 var(--x-body); letter-spacing: .14em; text-transform: uppercase; }
+.nx h2 { margin: 0; font: 600 clamp(20px, 2.4vw, 26px)/1.25 var(--x-head); color: #fff; }
+.nx__muted { display: flex; align-items: center; gap: 8px; margin: 6px 0 0; color: var(--x-mute); font-size: 13.5px; }
+.nx__muted svg { width: 15px; height: 15px; flex: none; }
+.nx__route { padding: 20px 0 0; border: 0; }
+.nx__facts { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--x-line); }
+.nx__facts dt { color: var(--x-mute); font-size: 12.5px; margin-bottom: 4px; }
+.nx__facts dd { margin: 0; color: #fff; font-size: 14.5px; overflow-wrap: anywhere; }
+.nx__facts dd small { display: block; color: #4ade80; font-size: 12px; margin-top: 2px; }
+.nx__drv { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding: 12px 14px; border-radius: 14px; background: #0e0e10; border: 1px dashed var(--x-line2); }
+.nx__drv-ic { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.05); color: #a1a1aa; }
+.nx__drv-ic svg { width: 18px; height: 18px; }
+.nx__drv > div { flex: 1; min-width: 0; }
+.nx__drv b { display: block; color: #fff; font-size: 14px; font-weight: 600; }
+.nx__drv span { display: block; color: var(--x-mute); font-size: 12.5px; line-height: 1.45; }
+.nx__drv .ac-tag { font-style: normal; padding: 1px 7px; font-size: 10px; margin-left: 6px; vertical-align: 1px; }
+.nx__drv { align-items: flex-start; }
+.nx__acts { display: flex; flex-wrap: wrap; gap: 2px; margin: 14px 0 0 -10px; }
+.nx__note { text-align: left; margin-top: 4px; }
+.nx--none { text-align: left; }
+.nx--none .x-btn { margin-top: 18px; }
+@media (max-width: 600px) {
+  .nx { padding: 20px 18px; }
+  .nx__hd { flex-direction: column-reverse; gap: 10px; }
+  .nx__facts { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+
+/* Upcoming / Past / Invoices */
+.ac-lay__list .ac-listhd { margin: 16px 0 16px; flex-wrap: wrap; }
+.ac-seg { display: inline-grid; grid-auto-flow: column; gap: 4px; padding: 4px; border-radius: 14px; background: #0e0e10; border: 1px solid var(--x-line); }
+.ac-seg button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: none; color: var(--x-mute); font: 500 14px var(--x-body); cursor: pointer; white-space: nowrap; transition: all .2s; }
+.ac-seg button span { min-width: 22px; padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,.07); color: #c9c9cf; font-size: 12px; text-align: center; }
+.ac-seg button[aria-selected="true"] { background: #26262a; color: #fff; }
+.ac-seg button[aria-selected="true"] span { background: rgba(200,16,46,.3); color: #fff; }
+.ac-seg button:focus-visible { outline: 2px solid #e0213f; outline-offset: 1px; }
+@media (max-width: 600px) { .ac-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); width: 100%; } .ac-seg button { justify-content: center; padding: 0 8px; } }
+
+/* order card: side column (facts + business price lines) */
+.od__side { min-width: 0; }
+.od__left { min-width: 0; border-right: 1px solid var(--x-line); }
+.od__left .od__route { border-right: 0; align-content: start; }
+@media (max-width: 860px) { .od__left { border-right: 0; border-bottom: 1px solid var(--x-line); } .od__left .od__route { border-bottom: 0; } }
+.od--biz .od__facts { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.od__none { color: #6b6b73; }
+.od__price { margin: 0 26px 22px; padding: 12px 14px; border-radius: 12px; background: #0e0e10; border: 1px solid var(--x-line); display: grid; gap: 6px; font-size: 13.5px; }
+.od__price > div { display: flex; justify-content: space-between; gap: 12px; }
+.od__price dt { color: var(--x-mute); }
+.od__price dd { margin: 0; color: #e4e4e7; white-space: nowrap; }
+.od__price .is-disc dd { color: #4ade80; }
+.od__price .is-tot { padding-top: 6px; border-top: 1px solid var(--x-line); }
+.od__price .is-tot dt, .od__price .is-tot dd { color: #fff; font-weight: 600; }
+@media (max-width: 600px) { .od__price { margin: 0 18px 18px; } .od--biz .od__facts > div:first-child { grid-column: span 2; } }
+
+/* invoices */
+.iv { padding: 0; overflow: hidden; }
+.iv__hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 22px 26px; border-bottom: 1px solid var(--x-line); }
+.iv__hd h3 { margin: 0; font: 600 18px/1.3 var(--x-head); color: #fff; }
+.iv__hd p { margin: 6px 0 0; color: var(--x-mute); font-size: 13.5px; max-width: 640px; }
+.iv__row { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1.3fr) minmax(0,.7fr) minmax(0,1fr) minmax(0,.7fr) 150px; gap: 12px; align-items: center; padding: 14px 26px; border-bottom: 1px solid var(--x-line); font-size: 14px; color: #e4e4e7; }
+.iv__row:last-child { border-bottom: 0; }
+.iv__row--hd { padding-top: 12px; padding-bottom: 12px; color: var(--x-mute); font-size: 12px; background: rgba(255,255,255,.015); }
+.iv__row i { display: none; font-style: normal; }
+.iv__m b { display: block; color: #fff; font-weight: 600; }
+.iv__row small { display: block; color: #77777f; font-size: 12px; margin-top: 2px; }
+.iv__amt { color: #fff; font-weight: 600; }
+.iv__amt small { font-weight: 400; }
+.iv__act { justify-self: end; }
+@media (max-width: 760px) {
+  .iv__hd { padding: 20px 18px; flex-direction: column; }
+  .iv__row--hd { display: none; }
+  .iv__row { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px 12px; padding: 16px 18px; }
+  .iv__row i { display: block; color: var(--x-mute); font-size: 12px; margin-bottom: 2px; font-weight: 400; }
+  .iv__row:not(.iv__row--hd) { grid-template-areas: "m st" "no n" "amt act"; }
+  .iv__m { grid-area: m; } .iv__st { grid-area: st; justify-self: end; align-self: start; }
+  .iv__no { grid-area: no; } .iv__n { grid-area: n; } .iv__amt { grid-area: amt; }
+  .iv__act { grid-area: act; justify-self: end; align-self: end; margin-right: -10px; }
+}
+
+/* settings: company details */
+.st-ta { min-height: 96px; padding: 12px 16px; resize: vertical; line-height: 1.5; font: 400 15px/1.5 var(--x-body); }
+.st-opt { color: #77777f; font-weight: 400; }
+
 </style>
 </head>
   <body>
@@ -1177,7 +1333,7 @@ select.au-in { appearance: none; padding-right: 40px; background-image: url("dat
 
       <section class="ac-sec" data-sec="settings">
         <div class="x-wrap">
-          <div class="ac-bar" id="ac-bar"><div class="ac-user"><span class="ac-av" id="ac-av" aria-hidden="true">AM</span><div><b id="ac-name">Alex Morgan</b><span id="ac-sub">Individual · alex.morgan@example.com</span></div></div><nav class="ac-tabs" aria-label="Account"><a href="my-orders.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>My Orders</a><a href="settings.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account Settings</a><button type="button" data-logout><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>Logout</button></nav></div>
+          <div class="ac-bar" id="ac-bar"><div class="ac-bar__top"><div class="ac-user"><span class="ac-av" id="ac-av" aria-hidden="true">AM</span><div><h2 class="ac-hi">Welcome back, <span id="ac-name">Alex Morgan</span>!</h2><p class="ac-hi__sub">Manage your account settings</p><p class="ac-meta"><span class="ac-type" id="ac-type">Personal account</span><span id="ac-sub">Individual · alex.morgan@example.com</span><span class="ac-tag ac-bar__tag">Example data</span></p></div></div><nav class="ac-tabs" aria-label="Account"><a href="my-orders.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>My Orders</a><a href="settings.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account Settings</a><button type="button" data-logout><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>Logout</button></nav></div><div class="ac-stats" id="ac-stats"></div></div>
           <div id="st-out" hidden>
             <div class="ac-card ac-signin">
               <div class="ac-card__hd"><div><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5M15 12H3"/></svg>Sign In Required</h2><p>Please sign in to access your account settings</p></div></div>
@@ -1209,6 +1365,18 @@ select.au-in { appearance: none; padding-right: 40px; background-image: url("dat
               </div>
             </div>
 
+            <form class="ac-card" id="st-company" novalidate hidden>
+              <div class="ac-card__hd"><div><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"/></svg>Company Details</h2><p>Used on your monthly invoices</p></div><span class="ac-tag">Example data</span></div>
+              <div class="st-grid">
+                <div class="au-fld"><label for="c-name">Company name</label><div class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"/></svg><input class="au-in" id="c-name" type="text" autocomplete="organization" /></div><p class="au-err" id="c-name-err" role="alert"></p></div>
+                <div class="au-fld"><label for="c-email">Billing email</label><div class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><input class="au-in" id="c-email" type="email" autocomplete="email" inputmode="email" /></div><p class="au-err" id="c-email-err" role="alert"></p></div>
+                <div class="au-fld au-fld--wide"><label for="c-addr">Billing address</label><textarea class="au-in st-ta" id="c-addr" rows="3" autocomplete="street-address"></textarea><p class="au-err" id="c-addr-err" role="alert"></p></div>
+                <div class="au-fld"><label for="c-vat">VAT number <span class="st-opt">(optional)</span></label><input class="au-in" id="c-vat" type="text" placeholder="GB123456789" /><p class="au-err" id="c-vat-err" role="alert"></p></div>
+              </div>
+              <p class="st-note">Monthly invoicing with a 7% business discount on every booking. Invoices are emailed to the billing email.</p>
+              <div class="st-acts"><button type="submit" class="x-btn x-btn--red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>Save company details</button></div>
+            </form>
+
             <form class="ac-card" id="st-pass" novalidate>
               <div class="ac-card__hd"><div><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Password</h2><p>Change the password you use to log in.</p></div><span class="ac-tag ac-tag--new">New · not on live</span></div>
               <div class="st-grid">
@@ -1229,7 +1397,7 @@ select.au-in { appearance: none; padding-right: 40px; background-image: url("dat
               <div class="st-acts"><button type="submit" class="x-btn x-btn--red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>Save preferences</button></div>
             </form>
           </div>
-          <p class="ac-states" aria-label="Mockup states"><span>Mockup states:</span><a href="settings.html" data-st="in">Signed in</a><a href="settings.html?state=signed-out" data-st="signed-out">Signed out</a><span>· Example data, nothing is saved.</span></p>
+          <p class="ac-states" aria-label="Mockup states"><span>Mockup states:</span><a href="settings.html" data-st="in">Signed in</a><a href="settings.html?state=signed-out" data-st="signed-out">Signed out</a><span aria-hidden="true">·</span><span>Account:</span><a href="?type=personal" data-ty="personal">Personal</a><a href="?type=business" data-ty="business">Business</a><span>· Example data, nothing is saved.</span></p>
         </div>
       </section>
     </main>
@@ -1515,19 +1683,99 @@ window.KA = (function () {
 
 </script>
 <script>
-/* acct:account - shared by My Orders + Account Settings: user bar, logout, modal, Google button */
+/* acct:account - shared by My Orders + Account Settings: account header + stats, sample orders, logout, modal, Google button */
 window.KAcc = (function () {
   var SAMPLE = { name: "Alex Morgan", email: "alex.morgan@example.com", type: "individual", company: "", phone: "+44 7700 900123", sample: true };
-  var LABEL = { individual: "Individual", company: "Company" };
+  var LABEL = { individual: "Individual", company: "Company" }, BADGE = { individual: "Personal account", company: "Business account" };
   var q = new URLSearchParams(location.search), signedOut = q.get("state") === "signed-out";
-  function user() { var u = KA.user(); return u || SAMPLE; }
+  // review override: ?type=business|personal (the session itself is not changed)
+  var force = (q.get("type") || "").toLowerCase(); force = force === "business" || force === "company" ? "company" : (force === "personal" || force === "individual" ? "individual" : "");
+  var SAMPLE_CO = "Example Holdings Ltd";
+  function user() {
+    var u = KA.user() || SAMPLE;
+    if (force && force !== u.type) { u = JSON.parse(JSON.stringify(u)); u.type = force; u.company = force === "company" ? (u.company || SAMPLE_CO) : ""; u.forced = true; }
+    return u;
+  }
+  function isBiz() { return user().type === "company"; }
+  function withType(href) { if (!force) return href; var a = href.split("#"), b = a[0].split("?"), p = new URLSearchParams(b[1] || ""); p.set("type", force === "company" ? "business" : "personal"); return b[0] + "?" + p.toString() + (a[1] ? "#" + a[1] : ""); }
+  document.querySelectorAll(".ac-tabs a, .ac-states a[data-st]").forEach(function (a) { a.setAttribute("href", withType(a.getAttribute("href"))); });
+  document.querySelectorAll(".ac-states a[data-ty]").forEach(function (a) {
+    var t = a.getAttribute("data-ty"), p = new URLSearchParams(location.search); p.set("type", t); p.delete("view");
+    a.setAttribute("href", (location.pathname.split("/").pop() || "my-orders.html") + "?" + p.toString());
+    if ((t === "business") === isBiz()) a.setAttribute("aria-current", "true");
+  });
+
+  /* ---- sample orders (Example data; dates relative to today). Fields mirror the live Order record. ---- */
+  var H = 36e5, D = 864e5, now = Date.now();
+  function day(off, hh, mm) { var d = new Date(now + off * D); d.setHours(hh, mm, 0, 0); return d; }
+  var soon = new Date(Math.ceil((now + 18 * H) / (15 * 6e4)) * 15 * 6e4);
+  var PERSONAL = [
+    { ref: "KL-48244", status: "pending", pay: "pending", method: "stripe", created: day(0, 9, 12), paid: null, pickup: day(9, 6, 15), from: "Kensington High Street, London W8 5SA", via: "", to: "Southampton Cruise Terminal, Southampton SO15 1HJ", veh: "MPV8 Minibus", vid: "mpv-plus", round: true, pax: "6 passengers · 6 luggage", total: 420 },
+    { ref: "KL-48213", status: "confirmed", pay: "completed", method: "card", created: day(-2, 18, 40), paid: day(-2, 18, 41), pickup: day(3, 9, 30), from: "Heathrow Airport Terminal 5, Hounslow TW6 2GA", via: "", to: "The Savoy, Strand, London WC2R 0EZ", veh: "Saloon Car", vid: "saloon-cars", round: false, flight: "BA117", pax: "2 passengers · 2 luggage", total: 65 },
+    { ref: "KL-48190", status: "confirmed", pay: "completed", method: "paypal", created: day(-4, 11, 5), paid: day(-4, 11, 6), pickup: soon, from: "One Canada Square, Canary Wharf, London E14 5AB", via: "Liverpool Street Station, London EC2M 7PY", to: "London City Airport, Hartmann Road, London E16 2PX", veh: "Executive Saloon", vid: "executive-saloon", round: false, pax: "1 passenger · 1 luggage", total: 72 },
+    { ref: "KL-47902", status: "completed", pay: "completed", method: "card", created: day(-20, 20, 15), paid: day(-20, 20, 16), pickup: day(-12, 14, 0), from: "Gatwick Airport North Terminal, Gatwick RH6 0PJ", via: "", to: "Kensington, London W8 4PT", veh: "MPV", vid: "mpv", round: true, pax: "4 passengers · 4 luggage", total: 220 },
+    { ref: "KL-47655", status: "cancelled", pay: "refunded", method: "card", created: day(-41, 8, 50), paid: day(-41, 8, 51), pickup: day(-30, 7, 45), from: "Stansted Airport, Stansted CM24 1QW", via: "", to: "Marylebone, London NW1 6XE", veh: "Saloon Car", vid: "saloon-cars", round: false, pax: "1 passenger · 2 luggage", total: 80 }
+  ];
+  // business: fare - 7% business discount = total, staff passenger + booker, optional cost centre / PO, paid by monthly invoice
+  var BUSINESS = [
+    { ref: "KL-48262", status: "confirmed", created: day(-1, 16, 20), pickup: soon, from: "One Canada Square, Canary Wharf, London E14 5AB", via: "", to: "Heathrow Airport Terminal 5, Hounslow TW6 2GA", veh: "Saloon Car", vid: "saloon-cars", round: false, flight: "BA287", pax: "1 passenger · 2 luggage", fare: 65, passenger: "Priya Shah", po: "PO-4471" },
+    { ref: "KL-48240", status: "confirmed", created: day(-3, 10, 2), pickup: day(4, 7, 30), from: "London City Airport, Hartmann Road, London E16 2PX", via: "", to: "Berkeley Square, Mayfair, London W1J 6BR", veh: "Executive Saloon", vid: "executive-saloon", round: false, flight: "LX456", pax: "1 passenger · 1 luggage", fare: 72, passenger: "Daniel Okafor", po: "CC-SALES-UK" },
+    { ref: "KL-48231", status: "pending", created: day(0, 8, 45), pickup: day(10, 18, 0), from: "Berkeley Square, Mayfair, London W1J 6BR", via: "", to: "Gatwick Airport South Terminal, Gatwick RH6 0NP", veh: "MPV", vid: "mpv", round: false, pax: "3 passengers · 4 luggage", fare: 110, passenger: "Alex Morgan", po: "" },
+    { ref: "KL-48117", status: "completed", created: day(-12, 9, 30), pickup: day(-6, 8, 0), from: "Gatwick Airport North Terminal, Gatwick RH6 0PJ", via: "", to: "One Canada Square, Canary Wharf, London E14 5AB", veh: "MPV", vid: "mpv", round: false, flight: "EZY8012", pax: "4 passengers · 4 luggage", fare: 110, passenger: "Priya Shah", po: "PO-4402" },
+    { ref: "KL-47980", status: "completed", created: day(-19, 14, 10), pickup: day(-15, 17, 45), from: "Stansted Airport, Stansted CM24 1QW", via: "", to: "Liverpool Street Station, London EC2M 7PY", veh: "Saloon Car", vid: "saloon-cars", round: false, pax: "1 passenger · 1 luggage", fare: 80, passenger: "Tom Ellis", po: "CC-OPS" },
+    { ref: "KL-47811", status: "cancelled", created: day(-33, 11, 0), pickup: day(-26, 6, 30), from: "Berkeley Square, Mayfair, London W1J 6BR", via: "", to: "Heathrow Airport Terminal 3, Hounslow TW6 1QG", veh: "Saloon Car", vid: "saloon-cars", round: false, pax: "1 passenger · 1 luggage", fare: 65, passenger: "Daniel Okafor", po: "" }
+  ];
+  function r2(n) { return Math.round(n * 100) / 100; }
+  BUSINESS.forEach(function (o) {
+    o.biz = true; o.method = "invoice"; o.disc = r2(o.fare * 0.07); o.total = r2(o.fare - o.disc); o.paid = null;
+    o.pay = o.status === "cancelled" ? "not_invoiced" : (o.pickup < now ? "invoiced" : "to_invoice");
+  });
+  var list = null, listBiz = null;
+  function orders() {
+    if (!list || listBiz !== isBiz()) listBiz = isBiz(), list = q.get("state") === "empty" ? [] : (isBiz() ? BUSINESS : PERSONAL);
+    var u = user(); list.forEach(function (o) { if (o.biz && !o.booker) o.booker = u.name || u.email; });
+    return list;
+  }
+  function hrs(o) { return (o.pickup - Date.now()) / H; }
+  function upcoming(o) { return (o.status === "confirmed" || o.status === "pending" || o.status === "in_progress") && hrs(o) > 0; }
+  function money(n) { return "£" + n.toFixed(2); }
+  var MN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function sameMonth(d) { var n = new Date(); return d.getMonth() === n.getMonth() && d.getFullYear() === n.getFullYear(); }
+  function nextInvoice() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth() + 1, 1); }
+  function stats() {
+    var L = orders(), s = { up: 0, done: 0, next: null, month: 0, spend: 0, saved: 0 };
+    L.forEach(function (o) {
+      if (upcoming(o)) { s.up++; if (!s.next || o.pickup < s.next.pickup) s.next = o; }
+      if (o.status === "completed") s.done++;
+      if (o.biz && o.status !== "cancelled" && sameMonth(o.pickup)) { s.month++; s.spend += o.total; s.saved += o.disc; }
+    });
+    return s;
+  }
+
+  /* ---- account header ---- */
+  var SV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function cell(k, v, sub, cls) { return '<div class="ac-stat' + (cls ? " " + cls : "") + '"><dt>' + k + '</dt><dd>' + v + (sub ? '<small>' + sub + '</small>' : '') + '</dd></div>'; }
   function paintBar() {
     var u = user(), bar = document.getElementById("ac-bar"); if (!bar) return;
     bar.hidden = signedOut;
     document.getElementById("ac-av").textContent = KA.initials(u.name || u.email);
     document.getElementById("ac-name").textContent = u.name || u.email;
     document.getElementById("ac-sub").textContent = (LABEL[u.type] || "Individual") + (u.type === "company" && u.company ? " · " + u.company : "") + " · " + u.email;
+    var b = document.getElementById("ac-type"); b.textContent = BADGE[u.type] || BADGE.individual; b.classList.toggle("is-biz", u.type === "company");
+    var s = stats(), st = document.getElementById("ac-stats"), html = "";
+    var nx = s.next ? s.next.pickup.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }) : "None booked";
+    html += '<dl class="ac-stats__g">' + cell("Upcoming trips", s.up) + cell("Completed", s.done) + cell("Next pickup", nx, s.next ? String(s.next.pickup.getHours()).padStart(2, "0") + ":" + String(s.next.pickup.getMinutes()).padStart(2, "0") : "", "ac-stat--wide") + '</dl>';
+    if (u.type === "company") {
+      var ni = nextInvoice();
+      html += '<div class="ac-biz"><div class="ac-biz__hd"><div class="ac-biz__co">' + SV + '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"/></svg><div><b>' + esc(u.company || SAMPLE_CO) + '</b><span>Monthly invoicing · 7% business discount</span></div></div>' +
+        '<p class="ac-biz__mgr"><span>Account manager</span><b>Jordan Lee · accounts@example.com</b><i class="ac-tag">Example</i></p></div>' +
+        '<dl class="ac-stats__g ac-stats__g--biz">' + cell("Bookings this month", s.month) + cell("Spend this month", money(s.spend)) + cell("7% discount saved", money(s.saved), "this month", "ac-stat--save") + cell("Next invoice", ni.getDate() + " " + MN[ni.getMonth()].slice(0, 3) + " " + ni.getFullYear()) + '</dl></div>';
+    }
+    st.innerHTML = html;
+    var hm = document.querySelector(".x-hmenu"); if (hm && force) { var t = hm.querySelector(".t"); if (t) t.textContent = LABEL[u.type]; }
   }
+
   var modal = document.getElementById("ac-modal"), body = document.getElementById("ac-modal-body"), last;
   function open(html, wide) {
     last = document.activeElement; body.innerHTML = html;
@@ -1542,12 +1790,14 @@ window.KAcc = (function () {
     if (e.target.closest("[data-logout]")) { e.preventDefault(); try { sessionStorage.removeItem("kurv_user"); } catch (x) {} KA.toast("info", "Logged out", "Mockup only."); setTimeout(function () { location.href = "index.html"; }, 700); }
     if (e.target.closest("[data-google]")) { KA.toast("info", "Sign In with Google", "Mockup only: the Google sign-in window opens here on the live site."); }
   });
-  document.querySelectorAll(".ac-states a").forEach(function (a) {
+  document.querySelectorAll(".ac-states a[data-st]").forEach(function (a) {
     var st = a.getAttribute("data-st"), cur = q.get("state") || (location.pathname.indexOf("settings") > -1 ? "in" : "orders");
     if (st === cur) a.setAttribute("aria-current", "true");
   });
+  document.body.classList.toggle("is-biz", isBiz());
   paintBar();
-  return { user: user, signedOut: signedOut, open: open, close: close, paintBar: paintBar, LABEL: LABEL, SAMPLE: SAMPLE };
+  return { user: user, isBiz: isBiz, withType: withType, signedOut: signedOut, open: open, close: close, paintBar: paintBar, LABEL: LABEL, SAMPLE: SAMPLE,
+    orders: orders, stats: stats, upcoming: upcoming, hrs: hrs, money: money, esc: esc, MN: MN, nextInvoice: nextInvoice, SAMPLE_CO: SAMPLE_CO };
 })();
 
 </script>
@@ -1558,14 +1808,21 @@ window.KAcc = (function () {
   out.hidden = !KAcc.signedOut; inn.hidden = KAcc.signedOut;
   if (KAcc.signedOut) return;
   var u = KAcc.user();
-  function save(next) { u = next; if (!u.sample) KA.setUser(u); else { var c = JSON.parse(JSON.stringify(u)); KA.setUser(c); u = c; } KAcc.paintBar(); }
+  function save(next) { u = next; var c = JSON.parse(JSON.stringify(u)); delete c.forced; delete c.sample; KA.setUser(c); KAcc.paintBar(); }
   var nm = document.getElementById("s-name"), em = document.getElementById("s-email"), ph = document.getElementById("s-phone");
   nm.value = u.name || ""; em.value = u.email; ph.value = u.phone || "";
   function paintType() {
     var b = document.getElementById("s-type-badge"); b.textContent = KAcc.LABEL[u.type] || "Individual"; b.classList.toggle("st-badge--sec", u.type !== "company");
     document.getElementById("s-co-w").hidden = !(u.type === "company" && u.company); document.getElementById("s-co").textContent = u.company || "";
+    paintCo();
   }
-  paintType();
+  // business: company details card (example values until the user saves their own)
+  var cf = document.getElementById("st-company"), cn = document.getElementById("c-name"), ce = document.getElementById("c-email"), ca = document.getElementById("c-addr"), cv = document.getElementById("c-vat");
+  function paintCo() {
+    cf.hidden = u.type !== "company"; if (cf.hidden) return;
+    var b = u.billing || { email: "accounts@example.com", address: "1 Example Street\nLondon\nEC1A 1AA", vat: "" };
+    cn.value = u.company || ""; ce.value = b.email || ""; ca.value = b.address || ""; cv.value = b.vat || "";
+  }
 
   var pf = document.getElementById("st-profile"), pcheck = KA.liveForm(pf, function () {
     var ok = KA.setErr(nm, nm.value.trim() ? "" : "Please enter your name");
@@ -1589,6 +1846,18 @@ window.KAcc = (function () {
       KA.busy(sv, true, "Updating...");
       setTimeout(function () { u.type = t.value; u.company = t.value === "company" ? co.value.trim() : ""; save(u); paintType(); KAcc.close(); KA.toast("ok", "Account type updated successfully!"); }, 700);
     });
+  });
+
+  paintType();
+  var ccheck = KA.liveForm(cf, function () {
+    var ok = KA.setErr(cn, cn.value.trim() ? "" : "Please enter your company name");
+    ok = KA.setErr(ce, KA.isEmail(ce.value.trim()) ? "" : "Please enter a valid billing email") && ok;
+    ok = KA.setErr(ca, ca.value.trim() ? "" : "Please enter your billing address") && ok;
+    return KA.setErr(cv, !cv.value.trim() || /^(GB)?\s?([0-9]{3}\s?[0-9]{4}\s?[0-9]{2}|[0-9]{3}\s?[0-9]{4}\s?[0-9]{2}\s?[0-9]{3})$/i.test(cv.value.trim()) ? "" : "Please enter a valid UK VAT number, e.g. GB123456789") && ok;
+  });
+  cf.addEventListener("submit", function (e) {
+    e.preventDefault(); if (!ccheck()) return; var b = cf.querySelector('[type="submit"]'); b.disabled = true;
+    setTimeout(function () { b.disabled = false; u.company = cn.value.trim(); u.billing = { email: ce.value.trim(), address: ca.value.trim(), vat: cv.value.trim().toUpperCase() }; save(u); paintType(); KA.toast("ok", "Company details saved", "Mockup only: nothing is stored."); }, 600);
   });
 
   var pw = document.getElementById("st-pass"), c0 = document.getElementById("s-cur"), c1 = document.getElementById("s-new"), c2 = document.getElementById("s-new2");

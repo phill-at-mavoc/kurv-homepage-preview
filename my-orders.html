@@ -1129,6 +1129,162 @@ select.au-in { appearance: none; padding-right: 40px; background-image: url("dat
 }
 .ac-orders > .ac-card + .ac-card { margin-top: 0; }
 
+/* acct v2 (2026-12-23): account header + stats, business strip, quick actions, next trip, Upcoming / Past / Invoices, embedded Book a ride */
+.ac-bar { display: block; position: relative; padding: 26px 28px; margin-bottom: 24px; border-radius: var(--x-r2); border: 1px solid var(--x-line); background: radial-gradient(120% 140% at 0% 0%, rgba(200,16,46,.14), transparent 55%), linear-gradient(165deg, #1b1b1f, #141416 60%); overflow: hidden; }
+.ac-bar__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.ac-bar .ac-user { align-items: center; gap: 16px; }
+.ac-bar .ac-av { width: 60px; height: 60px; font-size: 20px; background: linear-gradient(145deg, #c8102e, #7d0a1d); border: 0; box-shadow: 0 10px 30px rgba(200,16,46,.3); }
+.ac-hi { margin: 0; font: 600 clamp(20px, 2.4vw, 26px)/1.25 var(--x-head); color: #fff; overflow-wrap: anywhere; }
+.ac-hi span { display: inline; font: inherit; color: inherit; white-space: normal; }
+.ac-hi__sub { margin: 4px 0 0; color: var(--x-mute); font-size: 14px; }
+.ac-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin: 10px 0 0; min-width: 0; }
+.ac-meta #ac-sub { color: #8b8b93; font-size: 12.5px; overflow-wrap: anywhere; min-width: 0; }
+.ac-type { display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border-radius: 999px; font: 600 11px/1 var(--x-body); letter-spacing: .06em; text-transform: uppercase; color: #e4e4e7; background: rgba(255,255,255,.06); border: 1px solid var(--x-line2); white-space: nowrap; }
+.ac-type.is-biz { color: #fff; background: rgba(200,16,46,.18); border-color: rgba(224,33,63,.5); }
+.ac-bar__tag { padding: 2px 8px; font-size: 10px; }
+.ac-stats { margin-top: 22px; }
+.ac-stats__g { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin: 0; }
+.ac-stat { padding: 14px 16px; border-radius: 14px; background: rgba(11,11,12,.55); border: 1px solid var(--x-line); min-width: 0; }
+.ac-stat dt { color: var(--x-mute); font-size: 12px; margin-bottom: 6px; }
+.ac-stat dd { margin: 0; color: #fff; font: 600 20px/1.2 var(--x-head); }
+.ac-stat dd small { display: block; margin-top: 3px; color: #8b8b93; font: 400 12px var(--x-body); }
+.ac-stat--wide { grid-column: span 2; }
+.ac-stat--save dd { color: #4ade80; }
+.ac-biz { margin-top: 14px; padding-top: 16px; border-top: 1px solid var(--x-line); }
+.ac-biz__hd { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; margin-bottom: 12px; }
+.ac-biz__co { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.ac-biz__co > svg { flex: none; width: 20px; height: 20px; color: #f0566b; }
+.ac-biz__co b { display: block; color: #fff; font: 600 16px/1.3 var(--x-head); overflow-wrap: anywhere; }
+.ac-biz__co span { display: block; color: var(--x-mute); font-size: 12.5px; }
+.ac-biz__mgr { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin: 0; font-size: 13px; }
+.ac-biz__mgr span { color: var(--x-mute); }
+.ac-biz__mgr b { color: #e4e4e7; font-weight: 500; overflow-wrap: anywhere; }
+.ac-biz__mgr .ac-tag { font-style: normal; padding: 2px 8px; font-size: 10px; }
+.ac-bar .ac-tabs { flex: none; }
+@media (max-width: 860px) {
+  .ac-bar { padding: 20px 18px; }
+  .ac-bar__top { flex-direction: column; align-items: stretch; gap: 16px; }
+  .ac-bar .ac-tabs { margin: 0; padding: 0; border-top: 1px solid var(--x-line); padding-top: 12px; }
+}
+@media (max-width: 600px) {
+  .ac-bar .ac-av { width: 48px; height: 48px; font-size: 16px; }
+  .ac-stats__g { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+  .ac-stat { padding: 12px 14px; }
+  .ac-stat dd { font-size: 18px; }
+}
+
+/* quick actions */
+.ac-tiles { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-bottom: 24px; }
+.ac-tile { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 16px; border-radius: 16px; border: 1px solid var(--x-line); background: var(--x-card); color: #fff; text-decoration: none; font: inherit; text-align: left; cursor: pointer; transition: border-color .2s, background .2s, transform .2s; }
+.ac-tile:hover { border-color: rgba(224,33,63,.45); background: #1a1a1d; transform: translateY(-1px); }
+.ac-tile:focus-visible { outline: 2px solid #e0213f; outline-offset: 2px; }
+.ac-tile[aria-disabled="true"] { opacity: .55; cursor: default; transform: none; }
+.ac-tile__ic { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(200,16,46,.12); border: 1px solid rgba(224,33,63,.3); }
+.ac-tile__ic svg { width: 18px; height: 18px; color: #f0566b; }
+.ac-tile__tx { flex: 1; min-width: 0; }
+.ac-tile__tx b { display: block; font: 600 15px/1.3 var(--x-head); }
+.ac-tile__tx small { display: block; color: var(--x-mute); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ac-tile > svg { flex: none; width: 16px; height: 16px; color: #6b6b73; transition: color .2s, transform .2s; }
+.ac-tile:hover > svg { color: #fff; transform: translateX(2px); }
+@media (max-width: 1000px) { .ac-tiles { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 600px) { .ac-tiles { gap: 10px; } .ac-tile { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; } .ac-tile > svg { display: none; } .ac-tile__tx small { white-space: normal; } }
+
+/* layout: next trip + book form, then the orders list */
+.ac-lay { display: grid; grid-template-columns: minmax(0, 1fr) 380px; grid-template-areas: "next book" "list list"; gap: 24px; align-items: start; }
+.ac-lay__next { grid-area: next; min-width: 0; }
+.ac-lay__book { grid-area: book; min-width: 0; }
+.ac-lay__list { grid-area: list; min-width: 0; }
+@media (max-width: 1000px) { .ac-lay { grid-template-columns: minmax(0,1fr); grid-template-areas: "next" "list" "book"; } }
+.ac-lay__book .x-book { position: static; box-shadow: none; background: var(--x-card); backdrop-filter: none; -webkit-backdrop-filter: none; padding: 24px; }
+.ac-lay__book .x-book h2 { margin: 0; font: 600 20px/1.3 var(--x-head); color: #fff; }
+.ac-lay__book .x-book h2 + p { margin: 6px 0 16px; color: var(--x-mute); font-size: 13px; line-height: 1.5; }
+@media (max-width: 600px) { .ac-lay__book .x-book { padding: 20px 16px; } }
+
+/* next trip feature card */
+.nx { padding: 26px 28px; border-color: rgba(224,33,63,.35); background: radial-gradient(120% 120% at 100% 0%, rgba(200,16,46,.12), transparent 50%), var(--x-card); }
+.nx__hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.nx__eyebrow { margin: 0 0 6px; color: #f0566b; font: 600 11px/1.4 var(--x-body); letter-spacing: .14em; text-transform: uppercase; }
+.nx h2 { margin: 0; font: 600 clamp(20px, 2.4vw, 26px)/1.25 var(--x-head); color: #fff; }
+.nx__muted { display: flex; align-items: center; gap: 8px; margin: 6px 0 0; color: var(--x-mute); font-size: 13.5px; }
+.nx__muted svg { width: 15px; height: 15px; flex: none; }
+.nx__route { padding: 20px 0 0; border: 0; }
+.nx__facts { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--x-line); }
+.nx__facts dt { color: var(--x-mute); font-size: 12.5px; margin-bottom: 4px; }
+.nx__facts dd { margin: 0; color: #fff; font-size: 14.5px; overflow-wrap: anywhere; }
+.nx__facts dd small { display: block; color: #4ade80; font-size: 12px; margin-top: 2px; }
+.nx__drv { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding: 12px 14px; border-radius: 14px; background: #0e0e10; border: 1px dashed var(--x-line2); }
+.nx__drv-ic { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.05); color: #a1a1aa; }
+.nx__drv-ic svg { width: 18px; height: 18px; }
+.nx__drv > div { flex: 1; min-width: 0; }
+.nx__drv b { display: block; color: #fff; font-size: 14px; font-weight: 600; }
+.nx__drv span { display: block; color: var(--x-mute); font-size: 12.5px; line-height: 1.45; }
+.nx__drv .ac-tag { font-style: normal; padding: 1px 7px; font-size: 10px; margin-left: 6px; vertical-align: 1px; }
+.nx__drv { align-items: flex-start; }
+.nx__acts { display: flex; flex-wrap: wrap; gap: 2px; margin: 14px 0 0 -10px; }
+.nx__note { text-align: left; margin-top: 4px; }
+.nx--none { text-align: left; }
+.nx--none .x-btn { margin-top: 18px; }
+@media (max-width: 600px) {
+  .nx { padding: 20px 18px; }
+  .nx__hd { flex-direction: column-reverse; gap: 10px; }
+  .nx__facts { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+
+/* Upcoming / Past / Invoices */
+.ac-lay__list .ac-listhd { margin: 16px 0 16px; flex-wrap: wrap; }
+.ac-seg { display: inline-grid; grid-auto-flow: column; gap: 4px; padding: 4px; border-radius: 14px; background: #0e0e10; border: 1px solid var(--x-line); }
+.ac-seg button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: none; color: var(--x-mute); font: 500 14px var(--x-body); cursor: pointer; white-space: nowrap; transition: all .2s; }
+.ac-seg button span { min-width: 22px; padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,.07); color: #c9c9cf; font-size: 12px; text-align: center; }
+.ac-seg button[aria-selected="true"] { background: #26262a; color: #fff; }
+.ac-seg button[aria-selected="true"] span { background: rgba(200,16,46,.3); color: #fff; }
+.ac-seg button:focus-visible { outline: 2px solid #e0213f; outline-offset: 1px; }
+@media (max-width: 600px) { .ac-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); width: 100%; } .ac-seg button { justify-content: center; padding: 0 8px; } }
+
+/* order card: side column (facts + business price lines) */
+.od__side { min-width: 0; }
+.od__left { min-width: 0; border-right: 1px solid var(--x-line); }
+.od__left .od__route { border-right: 0; align-content: start; }
+@media (max-width: 860px) { .od__left { border-right: 0; border-bottom: 1px solid var(--x-line); } .od__left .od__route { border-bottom: 0; } }
+.od--biz .od__facts { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.od__none { color: #6b6b73; }
+.od__price { margin: 0 26px 22px; padding: 12px 14px; border-radius: 12px; background: #0e0e10; border: 1px solid var(--x-line); display: grid; gap: 6px; font-size: 13.5px; }
+.od__price > div { display: flex; justify-content: space-between; gap: 12px; }
+.od__price dt { color: var(--x-mute); }
+.od__price dd { margin: 0; color: #e4e4e7; white-space: nowrap; }
+.od__price .is-disc dd { color: #4ade80; }
+.od__price .is-tot { padding-top: 6px; border-top: 1px solid var(--x-line); }
+.od__price .is-tot dt, .od__price .is-tot dd { color: #fff; font-weight: 600; }
+@media (max-width: 600px) { .od__price { margin: 0 18px 18px; } .od--biz .od__facts > div:first-child { grid-column: span 2; } }
+
+/* invoices */
+.iv { padding: 0; overflow: hidden; }
+.iv__hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 22px 26px; border-bottom: 1px solid var(--x-line); }
+.iv__hd h3 { margin: 0; font: 600 18px/1.3 var(--x-head); color: #fff; }
+.iv__hd p { margin: 6px 0 0; color: var(--x-mute); font-size: 13.5px; max-width: 640px; }
+.iv__row { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1.3fr) minmax(0,.7fr) minmax(0,1fr) minmax(0,.7fr) 150px; gap: 12px; align-items: center; padding: 14px 26px; border-bottom: 1px solid var(--x-line); font-size: 14px; color: #e4e4e7; }
+.iv__row:last-child { border-bottom: 0; }
+.iv__row--hd { padding-top: 12px; padding-bottom: 12px; color: var(--x-mute); font-size: 12px; background: rgba(255,255,255,.015); }
+.iv__row i { display: none; font-style: normal; }
+.iv__m b { display: block; color: #fff; font-weight: 600; }
+.iv__row small { display: block; color: #77777f; font-size: 12px; margin-top: 2px; }
+.iv__amt { color: #fff; font-weight: 600; }
+.iv__amt small { font-weight: 400; }
+.iv__act { justify-self: end; }
+@media (max-width: 760px) {
+  .iv__hd { padding: 20px 18px; flex-direction: column; }
+  .iv__row--hd { display: none; }
+  .iv__row { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px 12px; padding: 16px 18px; }
+  .iv__row i { display: block; color: var(--x-mute); font-size: 12px; margin-bottom: 2px; font-weight: 400; }
+  .iv__row:not(.iv__row--hd) { grid-template-areas: "m st" "no n" "amt act"; }
+  .iv__m { grid-area: m; } .iv__st { grid-area: st; justify-self: end; align-self: start; }
+  .iv__no { grid-area: no; } .iv__n { grid-area: n; } .iv__amt { grid-area: amt; }
+  .iv__act { grid-area: act; justify-self: end; align-self: end; margin-right: -10px; }
+}
+
+/* settings: company details */
+.st-ta { min-height: 96px; padding: 12px 16px; resize: vertical; line-height: 1.5; font: 400 15px/1.5 var(--x-body); }
+.st-opt { color: #77777f; font-weight: 400; }
+
 </style>
 </head>
   <body>
@@ -1177,9 +1333,71 @@ select.au-in { appearance: none; padding-right: 40px; background-image: url("dat
 
       <section class="ac-sec" data-sec="orders">
         <div class="x-wrap">
-          <div class="ac-bar" id="ac-bar"><div class="ac-user"><span class="ac-av" id="ac-av" aria-hidden="true">AM</span><div><b id="ac-name">Alex Morgan</b><span id="ac-sub">Individual · alex.morgan@example.com</span></div></div><nav class="ac-tabs" aria-label="Account"><a href="my-orders.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>My Orders</a><a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account Settings</a><button type="button" data-logout><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>Logout</button></nav></div>
-          <div id="ac-main"></div>
-          <p class="ac-states" aria-label="Mockup states"><span>Mockup states:</span><a href="my-orders.html" data-st="orders">Sample orders</a><a href="my-orders.html?state=empty" data-st="empty">No orders</a><a href="my-orders.html?state=signed-out" data-st="signed-out">Signed out</a></p>
+          <div class="ac-bar" id="ac-bar"><div class="ac-bar__top"><div class="ac-user"><span class="ac-av" id="ac-av" aria-hidden="true">AM</span><div><h2 class="ac-hi">Welcome back, <span id="ac-name">Alex Morgan</span>!</h2><p class="ac-hi__sub">Here are your booking orders</p><p class="ac-meta"><span class="ac-type" id="ac-type">Personal account</span><span id="ac-sub">Individual · alex.morgan@example.com</span><span class="ac-tag ac-bar__tag">Example data</span></p></div></div><nav class="ac-tabs" aria-label="Account"><a href="my-orders.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>My Orders</a><a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account Settings</a><button type="button" data-logout><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>Logout</button></nav></div><div class="ac-stats" id="ac-stats"></div></div>
+          <div id="ac-main">
+            <div id="ac-out" hidden></div>
+            <div id="ac-in">
+              <div class="ac-tiles" id="ac-tiles"></div>
+              <div class="ac-lay">
+                <div class="ac-lay__next" id="ac-next"></div>
+                <aside class="ac-lay__book" id="ac-book" aria-label="Book a ride">
+<form class="x-book" id="book" action="book-a-ride.html" method="get" aria-label="Get a fixed price" novalidate>
+            <h2>Book a ride</h2><p>Get a fixed price. Your name, email and mobile are filled in for you at checkout.</p>
+            <div class="x-tabs" role="tablist">
+              <button type="button" role="tab" aria-selected="true" data-mode="oneway">One way</button>
+              <button type="button" role="tab" aria-selected="false" data-mode="return">Return</button>
+              <button type="button" role="tab" aria-selected="false" data-mode="hourly">Hourly</button>
+            </div>
+            <input type="hidden" id="f-type" name="booking_type" value="hourly" disabled />
+            <input type="checkbox" id="f-return" name="should_return" value="true" hidden />
+            <input type="checkbox" id="f-addvia" hidden />
+            <div class="x-fields">
+              <div class="x-field"><div class="x-lrow"><label for="f-pick">Pickup</label><button type="button" class="x-addvia" id="f-viabtn" aria-controls="f-via-w" aria-expanded="false">+ Add via</button></div><input id="f-pick" name="pickup_location" placeholder="Airport, postcode or address" autocomplete="off" required /></div>
+              <div class="x-field x-hide" id="f-via-w" data-show-via><div class="x-lrow"><label for="f-via">Via</label><button type="button" class="x-addvia" id="f-viarm">Remove</button></div><input id="f-via" name="via" placeholder="Stop on the way" autocomplete="off" /></div>
+              <div class="x-field" data-hide-hourly><label for="f-drop">Drop-off</label><input id="f-drop" name="dropoff_location" placeholder="Airport, postcode or address" autocomplete="off" required /></div>
+              <div class="x-field x-field--half"><label for="f-date">Date</label><input id="f-date" name="pickup_date" type="date" required /></div>
+              <div class="x-field x-field--half"><label for="f-time">Time</label><select id="f-time" name="pickup_time" required><option value="" disabled selected>Select time</option><option value="00:00">00:00</option><option value="00:30">00:30</option><option value="01:00">01:00</option><option value="01:30">01:30</option><option value="02:00">02:00</option><option value="02:30">02:30</option><option value="03:00">03:00</option><option value="03:30">03:30</option><option value="04:00">04:00</option><option value="04:30">04:30</option><option value="05:00">05:00</option><option value="05:30">05:30</option><option value="06:00">06:00</option><option value="06:30">06:30</option><option value="07:00">07:00</option><option value="07:30">07:30</option><option value="08:00">08:00</option><option value="08:30">08:30</option><option value="09:00">09:00</option><option value="09:30">09:30</option><option value="10:00">10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00">19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option><option value="20:30">20:30</option><option value="21:00">21:00</option><option value="21:30">21:30</option><option value="22:00">22:00</option><option value="22:30">22:30</option><option value="23:00">23:00</option><option value="23:30">23:30</option></select></div>
+              <div class="x-field x-field--half x-hide" data-show-return><label for="f-rdate">Return date</label><input id="f-rdate" name="return_date" type="date" /></div>
+              <div class="x-field x-field--half x-hide" data-show-return><label for="f-rtime">Return time</label><select id="f-rtime" name="return_time"><option value="" disabled selected>Select time</option><option value="00:00">00:00</option><option value="00:30">00:30</option><option value="01:00">01:00</option><option value="01:30">01:30</option><option value="02:00">02:00</option><option value="02:30">02:30</option><option value="03:00">03:00</option><option value="03:30">03:30</option><option value="04:00">04:00</option><option value="04:30">04:30</option><option value="05:00">05:00</option><option value="05:30">05:30</option><option value="06:00">06:00</option><option value="06:30">06:30</option><option value="07:00">07:00</option><option value="07:30">07:30</option><option value="08:00">08:00</option><option value="08:30">08:30</option><option value="09:00">09:00</option><option value="09:30">09:30</option><option value="10:00">10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00">19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option><option value="20:30">20:30</option><option value="21:00">21:00</option><option value="21:30">21:30</option><option value="22:00">22:00</option><option value="22:30">22:30</option><option value="23:00">23:00</option><option value="23:30">23:30</option></select></div>
+              <div class="x-field x-hide" data-show-hourly><label for="f-hours">Hours</label><select id="f-hours" name="hours" disabled><option value="2">2 hours</option><option value="3">3 hours</option><option value="4">4 hours</option><option value="5">5 hours</option><option value="6">6 hours</option><option value="7">7 hours</option><option value="8">8 hours</option><option value="9">9 hours</option><option value="10">10 hours</option><option value="11">11 hours</option><option value="12">12 hours</option></select></div>
+              <div class="x-field x-field--half"><label for="f-flight">Flight number <em>(optional)</em></label><input id="f-flight" name="flight_number" placeholder="e.g. BA117" /></div>
+              <div class="x-field x-field--half"><label for="f-pax">Passengers</label><select id="f-pax" name="passengers"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option value="9-12">9–12</option><option value="13-16">13–16</option></select></div>
+            </div>
+            <button class="x-btn x-btn--red x-btn--lg" type="submit">Get fixed price</button>
+          </form>
+          <script>
+          (function(){var f=document.getElementById("book");if(!f)return;
+            var ret=f.querySelector("#f-return"),via=f.querySelector("#f-addvia"),d=f.querySelector("#f-date"),t=f.querySelector("#f-time"),rd=f.querySelector("#f-rdate"),rt=f.querySelector("#f-rtime"),vb=f.querySelector("#f-viabtn");
+            function iso(x){return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");}
+            var now=new Date(),today=iso(now),tom=new Date(now);tom.setDate(now.getDate()+1);
+            d.min=now.getHours()>=22?iso(tom):today;rd.min=d.min;
+            function filt(dateEl,sel){var min=-1;if(dateEl.value===today){var m=new Date(Date.now()+7200000);min=m.getHours()*60+m.getMinutes();}
+              [].forEach.call(sel.options,function(o){if(!o.value)return;var p=o.value.split(":");o.hidden=o.disabled=(+p[0]*60+ +p[1])<min;});if(sel.selectedOptions[0]&&sel.selectedOptions[0].disabled)sel.value="";}
+            d.addEventListener("change",function(){filt(d,t);rd.min=d.value||d.min;});rd.addEventListener("change",function(){filt(rd,rt);});
+            var mode=ret.checked?"return":"oneway",ty=f.querySelector("#f-type"),hrs=f.querySelector("#f-hours"),dr=f.querySelector("#f-drop");
+            function sync(){if(ret.checked&&mode!=="return")mode="return";if(!ret.checked&&mode==="return")mode="oneway";
+              f.querySelectorAll("[data-show-return]").forEach(function(e){e.classList.toggle("x-hide",mode!=="return");});
+              f.querySelectorAll("[data-show-hourly]").forEach(function(e){e.classList.toggle("x-hide",mode!=="hourly");});
+              f.querySelectorAll("[data-hide-hourly]").forEach(function(e){e.classList.toggle("x-hide",mode==="hourly");});
+              ty.disabled=hrs.disabled=mode!=="hourly";dr.required=mode!=="hourly";
+              f.querySelectorAll(".x-tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.mode===mode);});
+              f.querySelector("[data-show-via]").classList.toggle("x-hide",!via.checked);vb.hidden=via.checked;vb.setAttribute("aria-expanded",via.checked);
+              rd.required=rt.required=ret.checked;if(!via.checked)f.querySelector("#f-via").value="";}
+            f.querySelectorAll(".x-tabs button").forEach(function(b){b.addEventListener("click",function(){mode=b.dataset.mode;ret.checked=mode==="return";sync();});});
+            vb.addEventListener("click",function(){via.checked=true;sync();f.querySelector("#f-via").focus();});
+            f.querySelector("#f-viarm").addEventListener("click",function(){via.checked=false;sync();});
+            ret.addEventListener("change",sync);via.addEventListener("change",sync);sync();
+            f.addEventListener("submit",function(e){if(!f.checkValidity()){e.preventDefault();f.reportValidity();return;}
+              [rd,rt].forEach(function(x){if(!ret.checked)x.disabled=true;});["#f-via","#f-flight"].forEach(function(s){var x=f.querySelector(s);if(!x.value)x.disabled=true;});if(mode==="hourly")dr.disabled=true;});
+            if(new URLSearchParams(location.search).get("booking_type")==="hourly"||(f.dataset.default==="hourly"&&!ret.checked)){mode="hourly";sync();}
+          })();
+          </script>
+                </aside>
+                <div class="ac-lay__list" id="ac-list"></div>
+              </div>
+            </div>
+          </div>
+          <p class="ac-states" aria-label="Mockup states"><span>Mockup states:</span><a href="my-orders.html" data-st="orders">Sample orders</a><a href="my-orders.html?state=empty" data-st="empty">No orders</a><a href="my-orders.html?state=signed-out" data-st="signed-out">Signed out</a><span aria-hidden="true">·</span><span>Account:</span><a href="?type=personal" data-ty="personal">Personal</a><a href="?type=business" data-ty="business">Business</a></p>
         </div>
       </section>
     </main>
@@ -1465,19 +1683,99 @@ window.KA = (function () {
 
 </script>
 <script>
-/* acct:account - shared by My Orders + Account Settings: user bar, logout, modal, Google button */
+/* acct:account - shared by My Orders + Account Settings: account header + stats, sample orders, logout, modal, Google button */
 window.KAcc = (function () {
   var SAMPLE = { name: "Alex Morgan", email: "alex.morgan@example.com", type: "individual", company: "", phone: "+44 7700 900123", sample: true };
-  var LABEL = { individual: "Individual", company: "Company" };
+  var LABEL = { individual: "Individual", company: "Company" }, BADGE = { individual: "Personal account", company: "Business account" };
   var q = new URLSearchParams(location.search), signedOut = q.get("state") === "signed-out";
-  function user() { var u = KA.user(); return u || SAMPLE; }
+  // review override: ?type=business|personal (the session itself is not changed)
+  var force = (q.get("type") || "").toLowerCase(); force = force === "business" || force === "company" ? "company" : (force === "personal" || force === "individual" ? "individual" : "");
+  var SAMPLE_CO = "Example Holdings Ltd";
+  function user() {
+    var u = KA.user() || SAMPLE;
+    if (force && force !== u.type) { u = JSON.parse(JSON.stringify(u)); u.type = force; u.company = force === "company" ? (u.company || SAMPLE_CO) : ""; u.forced = true; }
+    return u;
+  }
+  function isBiz() { return user().type === "company"; }
+  function withType(href) { if (!force) return href; var a = href.split("#"), b = a[0].split("?"), p = new URLSearchParams(b[1] || ""); p.set("type", force === "company" ? "business" : "personal"); return b[0] + "?" + p.toString() + (a[1] ? "#" + a[1] : ""); }
+  document.querySelectorAll(".ac-tabs a, .ac-states a[data-st]").forEach(function (a) { a.setAttribute("href", withType(a.getAttribute("href"))); });
+  document.querySelectorAll(".ac-states a[data-ty]").forEach(function (a) {
+    var t = a.getAttribute("data-ty"), p = new URLSearchParams(location.search); p.set("type", t); p.delete("view");
+    a.setAttribute("href", (location.pathname.split("/").pop() || "my-orders.html") + "?" + p.toString());
+    if ((t === "business") === isBiz()) a.setAttribute("aria-current", "true");
+  });
+
+  /* ---- sample orders (Example data; dates relative to today). Fields mirror the live Order record. ---- */
+  var H = 36e5, D = 864e5, now = Date.now();
+  function day(off, hh, mm) { var d = new Date(now + off * D); d.setHours(hh, mm, 0, 0); return d; }
+  var soon = new Date(Math.ceil((now + 18 * H) / (15 * 6e4)) * 15 * 6e4);
+  var PERSONAL = [
+    { ref: "KL-48244", status: "pending", pay: "pending", method: "stripe", created: day(0, 9, 12), paid: null, pickup: day(9, 6, 15), from: "Kensington High Street, London W8 5SA", via: "", to: "Southampton Cruise Terminal, Southampton SO15 1HJ", veh: "MPV8 Minibus", vid: "mpv-plus", round: true, pax: "6 passengers · 6 luggage", total: 420 },
+    { ref: "KL-48213", status: "confirmed", pay: "completed", method: "card", created: day(-2, 18, 40), paid: day(-2, 18, 41), pickup: day(3, 9, 30), from: "Heathrow Airport Terminal 5, Hounslow TW6 2GA", via: "", to: "The Savoy, Strand, London WC2R 0EZ", veh: "Saloon Car", vid: "saloon-cars", round: false, flight: "BA117", pax: "2 passengers · 2 luggage", total: 65 },
+    { ref: "KL-48190", status: "confirmed", pay: "completed", method: "paypal", created: day(-4, 11, 5), paid: day(-4, 11, 6), pickup: soon, from: "One Canada Square, Canary Wharf, London E14 5AB", via: "Liverpool Street Station, London EC2M 7PY", to: "London City Airport, Hartmann Road, London E16 2PX", veh: "Executive Saloon", vid: "executive-saloon", round: false, pax: "1 passenger · 1 luggage", total: 72 },
+    { ref: "KL-47902", status: "completed", pay: "completed", method: "card", created: day(-20, 20, 15), paid: day(-20, 20, 16), pickup: day(-12, 14, 0), from: "Gatwick Airport North Terminal, Gatwick RH6 0PJ", via: "", to: "Kensington, London W8 4PT", veh: "MPV", vid: "mpv", round: true, pax: "4 passengers · 4 luggage", total: 220 },
+    { ref: "KL-47655", status: "cancelled", pay: "refunded", method: "card", created: day(-41, 8, 50), paid: day(-41, 8, 51), pickup: day(-30, 7, 45), from: "Stansted Airport, Stansted CM24 1QW", via: "", to: "Marylebone, London NW1 6XE", veh: "Saloon Car", vid: "saloon-cars", round: false, pax: "1 passenger · 2 luggage", total: 80 }
+  ];
+  // business: fare - 7% business discount = total, staff passenger + booker, optional cost centre / PO, paid by monthly invoice
+  var BUSINESS = [
+    { ref: "KL-48262", status: "confirmed", created: day(-1, 16, 20), pickup: soon, from: "One Canada Square, Canary Wharf, London E14 5AB", via: "", to: "Heathrow Airport Terminal 5, Hounslow TW6 2GA", veh: "Saloon Car", vid: "saloon-cars", round: false, flight: "BA287", pax: "1 passenger · 2 luggage", fare: 65, passenger: "Priya Shah", po: "PO-4471" },
+    { ref: "KL-48240", status: "confirmed", created: day(-3, 10, 2), pickup: day(4, 7, 30), from: "London City Airport, Hartmann Road, London E16 2PX", via: "", to: "Berkeley Square, Mayfair, London W1J 6BR", veh: "Executive Saloon", vid: "executive-saloon", round: false, flight: "LX456", pax: "1 passenger · 1 luggage", fare: 72, passenger: "Daniel Okafor", po: "CC-SALES-UK" },
+    { ref: "KL-48231", status: "pending", created: day(0, 8, 45), pickup: day(10, 18, 0), from: "Berkeley Square, Mayfair, London W1J 6BR", via: "", to: "Gatwick Airport South Terminal, Gatwick RH6 0NP", veh: "MPV", vid: "mpv", round: false, pax: "3 passengers · 4 luggage", fare: 110, passenger: "Alex Morgan", po: "" },
+    { ref: "KL-48117", status: "completed", created: day(-12, 9, 30), pickup: day(-6, 8, 0), from: "Gatwick Airport North Terminal, Gatwick RH6 0PJ", via: "", to: "One Canada Square, Canary Wharf, London E14 5AB", veh: "MPV", vid: "mpv", round: false, flight: "EZY8012", pax: "4 passengers · 4 luggage", fare: 110, passenger: "Priya Shah", po: "PO-4402" },
+    { ref: "KL-47980", status: "completed", created: day(-19, 14, 10), pickup: day(-15, 17, 45), from: "Stansted Airport, Stansted CM24 1QW", via: "", to: "Liverpool Street Station, London EC2M 7PY", veh: "Saloon Car", vid: "saloon-cars", round: false, pax: "1 passenger · 1 luggage", fare: 80, passenger: "Tom Ellis", po: "CC-OPS" },
+    { ref: "KL-47811", status: "cancelled", created: day(-33, 11, 0), pickup: day(-26, 6, 30), from: "Berkeley Square, Mayfair, London W1J 6BR", via: "", to: "Heathrow Airport Terminal 3, Hounslow TW6 1QG", veh: "Saloon Car", vid: "saloon-cars", round: false, pax: "1 passenger · 1 luggage", fare: 65, passenger: "Daniel Okafor", po: "" }
+  ];
+  function r2(n) { return Math.round(n * 100) / 100; }
+  BUSINESS.forEach(function (o) {
+    o.biz = true; o.method = "invoice"; o.disc = r2(o.fare * 0.07); o.total = r2(o.fare - o.disc); o.paid = null;
+    o.pay = o.status === "cancelled" ? "not_invoiced" : (o.pickup < now ? "invoiced" : "to_invoice");
+  });
+  var list = null, listBiz = null;
+  function orders() {
+    if (!list || listBiz !== isBiz()) listBiz = isBiz(), list = q.get("state") === "empty" ? [] : (isBiz() ? BUSINESS : PERSONAL);
+    var u = user(); list.forEach(function (o) { if (o.biz && !o.booker) o.booker = u.name || u.email; });
+    return list;
+  }
+  function hrs(o) { return (o.pickup - Date.now()) / H; }
+  function upcoming(o) { return (o.status === "confirmed" || o.status === "pending" || o.status === "in_progress") && hrs(o) > 0; }
+  function money(n) { return "£" + n.toFixed(2); }
+  var MN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function sameMonth(d) { var n = new Date(); return d.getMonth() === n.getMonth() && d.getFullYear() === n.getFullYear(); }
+  function nextInvoice() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth() + 1, 1); }
+  function stats() {
+    var L = orders(), s = { up: 0, done: 0, next: null, month: 0, spend: 0, saved: 0 };
+    L.forEach(function (o) {
+      if (upcoming(o)) { s.up++; if (!s.next || o.pickup < s.next.pickup) s.next = o; }
+      if (o.status === "completed") s.done++;
+      if (o.biz && o.status !== "cancelled" && sameMonth(o.pickup)) { s.month++; s.spend += o.total; s.saved += o.disc; }
+    });
+    return s;
+  }
+
+  /* ---- account header ---- */
+  var SV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function cell(k, v, sub, cls) { return '<div class="ac-stat' + (cls ? " " + cls : "") + '"><dt>' + k + '</dt><dd>' + v + (sub ? '<small>' + sub + '</small>' : '') + '</dd></div>'; }
   function paintBar() {
     var u = user(), bar = document.getElementById("ac-bar"); if (!bar) return;
     bar.hidden = signedOut;
     document.getElementById("ac-av").textContent = KA.initials(u.name || u.email);
     document.getElementById("ac-name").textContent = u.name || u.email;
     document.getElementById("ac-sub").textContent = (LABEL[u.type] || "Individual") + (u.type === "company" && u.company ? " · " + u.company : "") + " · " + u.email;
+    var b = document.getElementById("ac-type"); b.textContent = BADGE[u.type] || BADGE.individual; b.classList.toggle("is-biz", u.type === "company");
+    var s = stats(), st = document.getElementById("ac-stats"), html = "";
+    var nx = s.next ? s.next.pickup.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }) : "None booked";
+    html += '<dl class="ac-stats__g">' + cell("Upcoming trips", s.up) + cell("Completed", s.done) + cell("Next pickup", nx, s.next ? String(s.next.pickup.getHours()).padStart(2, "0") + ":" + String(s.next.pickup.getMinutes()).padStart(2, "0") : "", "ac-stat--wide") + '</dl>';
+    if (u.type === "company") {
+      var ni = nextInvoice();
+      html += '<div class="ac-biz"><div class="ac-biz__hd"><div class="ac-biz__co">' + SV + '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"/></svg><div><b>' + esc(u.company || SAMPLE_CO) + '</b><span>Monthly invoicing · 7% business discount</span></div></div>' +
+        '<p class="ac-biz__mgr"><span>Account manager</span><b>Jordan Lee · accounts@example.com</b><i class="ac-tag">Example</i></p></div>' +
+        '<dl class="ac-stats__g ac-stats__g--biz">' + cell("Bookings this month", s.month) + cell("Spend this month", money(s.spend)) + cell("7% discount saved", money(s.saved), "this month", "ac-stat--save") + cell("Next invoice", ni.getDate() + " " + MN[ni.getMonth()].slice(0, 3) + " " + ni.getFullYear()) + '</dl></div>';
+    }
+    st.innerHTML = html;
+    var hm = document.querySelector(".x-hmenu"); if (hm && force) { var t = hm.querySelector(".t"); if (t) t.textContent = LABEL[u.type]; }
   }
+
   var modal = document.getElementById("ac-modal"), body = document.getElementById("ac-modal-body"), last;
   function open(html, wide) {
     last = document.activeElement; body.innerHTML = html;
@@ -1492,142 +1790,291 @@ window.KAcc = (function () {
     if (e.target.closest("[data-logout]")) { e.preventDefault(); try { sessionStorage.removeItem("kurv_user"); } catch (x) {} KA.toast("info", "Logged out", "Mockup only."); setTimeout(function () { location.href = "index.html"; }, 700); }
     if (e.target.closest("[data-google]")) { KA.toast("info", "Sign In with Google", "Mockup only: the Google sign-in window opens here on the live site."); }
   });
-  document.querySelectorAll(".ac-states a").forEach(function (a) {
+  document.querySelectorAll(".ac-states a[data-st]").forEach(function (a) {
     var st = a.getAttribute("data-st"), cur = q.get("state") || (location.pathname.indexOf("settings") > -1 ? "in" : "orders");
     if (st === cur) a.setAttribute("aria-current", "true");
   });
+  document.body.classList.toggle("is-biz", isBiz());
   paintBar();
-  return { user: user, signedOut: signedOut, open: open, close: close, paintBar: paintBar, LABEL: LABEL, SAMPLE: SAMPLE };
+  return { user: user, isBiz: isBiz, withType: withType, signedOut: signedOut, open: open, close: close, paintBar: paintBar, LABEL: LABEL, SAMPLE: SAMPLE,
+    orders: orders, stats: stats, upcoming: upcoming, hrs: hrs, money: money, esc: esc, MN: MN, nextInvoice: nextInvoice, SAMPLE_CO: SAMPLE_CO };
 })();
 
 </script>
 <script>
-/* acct:orders - My Orders mockup (sample data, dates relative to today) */
+/* acct:orders - My Orders mockup: quick actions, next trip, Upcoming / Past (+ Invoices for business), embedded Book a ride form */
 (function () {
   var q = new URLSearchParams(location.search), state = KAcc.signedOut ? "signed-out" : (q.get("state") || "orders");
-  var main = document.getElementById("ac-main"), H = 36e5, D = 864e5, now = Date.now();
+  var view = q.get("view") || "upcoming";
+  var H = 36e5, money = KAcc.money, esc = KAcc.esc, MN = KAcc.MN;
   var SV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
   var I = {
     cal: SV + '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
     card: SV + '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>',
+    inv: SV + '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>',
     rcpt: SV + '<path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2l-3 2-3-2-2 2-2-2-3 2Z"/><path d="M8 9h8M8 13h6"/></svg>',
     pdf: SV + '<path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>',
     print: SV + '<path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7" rx="1"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg>',
     edit: SV + '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>',
     x: SV + '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>',
     box: SV + '<path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>',
-    lock: SV + '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5M15 12H3"/></svg>'
+    lock: SV + '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5M15 12H3"/></svg>',
+    car: SV + '<path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0"/><path d="M3 17v-5l2-5h14l2 5v5"/><path d="M3 12h18"/></svg>',
+    redo: SV + '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',
+    user: SV + '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+    help: SV + '<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>',
+    plus: SV + '<path d="M12 5v14M5 12h14"/></svg>',
+    clock: SV + '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+    tag: SV + '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',
+    arrow: SV + '<path d="M5 12h14M13 6l6 6-6 6"/></svg>'
   };
-  function day(off, hh, mm) { var d = new Date(now + off * D); d.setHours(hh, mm, 0, 0); return d; }
-  var soon = new Date(Math.ceil((now + 18 * H) / (15 * 6e4)) * 15 * 6e4);
-  // Fields mirror the live Order record (reference_number, booking_details, payment_method, payment_status, status, total_price, created_at, payment_completed_at)
-  var ORDERS = [
-    { ref: "KL-48244", status: "pending", pay: "pending", method: "stripe", created: day(0, 9, 12), paid: null, pickup: day(9, 6, 15), from: "Kensington High Street, London W8 5SA", via: "", to: "Southampton Cruise Terminal, Southampton SO15 1HJ", veh: "MPV8 Minibus", vid: "mpv-plus", round: true, pax: "6 passengers · 6 luggage", total: 420 },
-    { ref: "KL-48213", status: "confirmed", pay: "completed", method: "card", created: day(-2, 18, 40), paid: day(-2, 18, 41), pickup: day(3, 9, 30), from: "Heathrow Airport Terminal 5, Hounslow TW6 2GA", via: "", to: "The Savoy, Strand, London WC2R 0EZ", veh: "Saloon Car", vid: "saloon-cars", round: false, flight: "BA117", pax: "2 passengers · 2 luggage", total: 65 },
-    { ref: "KL-48190", status: "confirmed", pay: "completed", method: "paypal", created: day(-4, 11, 5), paid: day(-4, 11, 6), pickup: soon, from: "One Canada Square, Canary Wharf, London E14 5AB", via: "Liverpool Street Station, London EC2M 7PY", to: "London City Airport, Hartmann Road, London E16 2PX", veh: "Executive Saloon", vid: "executive-saloon", round: false, pax: "1 passenger · 1 luggage", total: 72 },
-    { ref: "KL-47902", status: "completed", pay: "completed", method: "card", created: day(-20, 20, 15), paid: day(-20, 20, 16), pickup: day(-12, 14, 0), from: "Gatwick Airport North Terminal, Gatwick RH6 0PJ", via: "", to: "Kensington, London W8 4PT", veh: "MPV", vid: "mpv", round: true, pax: "4 passengers · 4 luggage", total: 220 },
-    { ref: "KL-47655", status: "cancelled", pay: "refunded", method: "card", created: day(-41, 8, 50), paid: day(-41, 8, 51), pickup: day(-30, 7, 45), from: "Stansted Airport, Stansted CM24 1QW", via: "", to: "Marylebone, London NW1 6XE", veh: "Saloon Car", vid: "saloon-cars", round: false, pax: "1 passenger · 2 luggage", total: 80 }
-  ];
   var ST = { pending: "Pending", confirmed: "Confirmed", in_progress: "In Progress", completed: "Completed", cancelled: "Cancelled" };
-  var PAYST = { pending: "Payment pending", completed: "Paid", failed: "Payment failed", refunded: "Refunded" };
-  var MN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var PAYST = { pending: "Payment pending", completed: "Paid", failed: "Payment failed", refunded: "Refunded", to_invoice: "To be invoiced", invoiced: "Invoiced", not_invoiced: "Not invoiced (cancelled)" };
   function ord(n) { var s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
   function PPP(d) { return MN[d.getMonth()] + " " + ord(d.getDate()) + ", " + d.getFullYear(); } // date-fns 'PPP'
   function PP(d) { return MN[d.getMonth()].slice(0, 3) + " " + d.getDate() + ", " + d.getFullYear(); } // date-fns 'PP'
   function hm(d) { return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
   function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
-  function money(n) { return "£" + n.toFixed(2); }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function hrs(o) { return (o.pickup - Date.now()) / H; }
-  function live(o) { return (o.status === "confirmed" || o.status === "pending") && hrs(o) > 0; }
+  function wk(d) { return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }); }
+  function short(a) { return String(a).split(",")[0]; }
+  function hrs(o) { return KAcc.hrs(o); }
+  var live = KAcc.upcoming;
+  function method(o) { return o.biz ? "Monthly invoice" : o.method.toUpperCase(); }
+  function invMonth(o) { return MN[o.pickup.getMonth()] + " " + o.pickup.getFullYear(); }
+  function payLine(o) { return o.biz ? (o.status === "cancelled" ? "Not invoiced" : (o.pay === "invoiced" ? "On " + invMonth(o) + " invoice" : "Goes on " + invMonth(o) + " invoice")) : ""; }
+  function find(ref) { var L = KAcc.orders(); for (var i = 0; i < L.length; i++) if (L[i].ref === ref) return L[i]; }
+  function amendUrl(o) { return "book-a-ride.html?" + new URLSearchParams({ pickup_location: o.from, dropoff_location: o.to, via: o.via, pickup_date: iso(o.pickup), pickup_time: hm(o.pickup), vehicle: o.vid }).toString(); }
+  function until(o) { var h = hrs(o); if (h < 1) return "in under an hour"; if (h < 48) return "in " + Math.round(h) + " hours"; return "in " + Math.round(h / 24) + " days"; }
 
+  function liveActs(o, withReceipt) {
+    var h = hrs(o), canAmend = h > 12, canCancel = h > 24, acts = "";
+    if (withReceipt) acts += '<button type="button" class="od-act" data-rc="' + o.ref + '">' + I.rcpt + 'Receipt</button>';
+    acts += canAmend ? '<a class="od-act" href="' + esc(amendUrl(o)) + '" data-amend="' + o.ref + '">' + I.edit + 'Amend</a>' : '<span class="od-act" aria-disabled="true" title="Amendments close 12 hours before pickup">' + I.edit + 'Amend</span>';
+    acts += canCancel ? '<button type="button" class="od-act" data-cancel="' + o.ref + '">' + I.x + 'Cancel</button>' : '<span class="od-act" aria-disabled="true" title="Free cancellation closes 24 hours before pickup">' + I.x + 'Cancel</span>';
+    return acts;
+  }
+  function liveNote(o) {
+    var h = hrs(o);
+    if (h <= 24 && h > 12) return "Under 24 hours to pickup: free cancellation has closed. You can still amend until 12 hours before.";
+    if (h <= 12) return "Under 12 hours to pickup: please call 020 3876 5544 for any changes.";
+    return "";
+  }
+  function priceBlock(o) {
+    if (!o.biz) return "";
+    return '<dl class="od__price"><div><dt>Fare</dt><dd>' + money(o.fare) + '</dd></div><div class="is-disc"><dt>Business discount (7%)</dt><dd>−' + money(o.disc) + '</dd></div><div class="is-tot"><dt>Total</dt><dd>' + money(o.total) + '</dd></div></dl>';
+  }
   function card(o) {
-    var h = hrs(o), canAmend = h > 12, canCancel = h > 24, acts = "", note = "";
+    var acts = "", note = "";
     acts += '<button type="button" class="od-act" data-rc="' + o.ref + '">' + I.rcpt + 'Receipt</button>';
     acts += '<button type="button" class="od-act" data-pdf="' + o.ref + '">' + I.pdf + 'Download PDF</button>';
-    if (live(o)) {
-      var amendUrl = "book-a-ride.html?" + new URLSearchParams({ pickup_location: o.from, dropoff_location: o.to, via: o.via, pickup_date: iso(o.pickup), pickup_time: hm(o.pickup), vehicle: o.vid }).toString();
-      acts += canAmend ? '<a class="od-act" href="' + esc(amendUrl) + '" data-amend="' + o.ref + '">' + I.edit + 'Amend</a>' : '<span class="od-act" aria-disabled="true" title="Amendments close 12 hours before pickup">' + I.edit + 'Amend</span>';
-      acts += canCancel ? '<button type="button" class="od-act" data-cancel="' + o.ref + '">' + I.x + 'Cancel</button>' : '<span class="od-act" aria-disabled="true" title="Free cancellation closes 24 hours before pickup">' + I.x + 'Cancel</span>';
-      if (!canCancel && canAmend) note = "Under 24 hours to pickup: free cancellation has closed. You can still amend until 12 hours before.";
-      else if (!canAmend) note = "Under 12 hours to pickup: please call 020 3876 5544 for any changes.";
-    }
-    return '<article class="ac-card od" data-ref="' + o.ref + '">' +
+    if (live(o)) { acts += liveActs(o); note = liveNote(o); }
+    else acts += '<button type="button" class="od-act" data-rebook="' + o.ref + '">' + I.redo + 'Rebook</button>';
+    var facts = '<div><dt>Pickup</dt><dd>' + PPP(o.pickup) + '<small>' + hm(o.pickup) + '</small></dd></div><div><dt>Vehicle</dt><dd>' + o.veh + '</dd></div><div><dt>Trip</dt><dd>' + (o.round ? "Round Trip" : "One Way") + '</dd></div>';
+    if (o.biz) facts += '<div><dt>Passenger</dt><dd>' + esc(o.passenger) + '<small>Booked by ' + esc(o.booker) + '</small></dd></div><div><dt>Cost centre / PO</dt><dd>' + (o.po ? esc(o.po) : '<span class="od__none">Not set</span>') + '</dd></div>';
+    return '<article class="ac-card od' + (o.biz ? " od--biz" : "") + '" data-ref="' + o.ref + '">' +
       '<div class="od__top"><div><div class="od__ref"><h3>Booking #' + o.ref + '</h3><span class="od-badge od-badge--' + o.status + '">' + ST[o.status] + '</span></div>' +
       '<p class="od__date">' + I.cal + PPP(o.created) + '</p></div><p class="od__amt">' + money(o.total) + '</p></div>' +
-      '<div class="od__body"><ul class="od__route"><li><span>From:</span><b>' + esc(o.from) + '</b></li>' + (o.via ? '<li class="is-via"><span>Via:</span><b>' + esc(o.via) + '</b></li>' : '') + '<li class="is-to"><span>To:</span><b>' + esc(o.to) + '</b></li></ul>' +
-      '<dl class="od__facts"><div><dt>Pickup</dt><dd>' + PPP(o.pickup) + '<small>' + hm(o.pickup) + '</small></dd></div><div><dt>Vehicle</dt><dd>' + o.veh + '</dd></div><div><dt>Trip</dt><dd>' + (o.round ? "Round Trip" : "One Way") + '</dd></div></dl></div>' +
-      '<div class="od__foot"><p class="od__pay">' + I.card + o.method.toUpperCase() + (o.paid ? ' <i>• ' + PP(o.paid) + '</i>' : '') + '</p><div class="od__acts">' + acts + '</div><p class="od__tot">' + money(o.total) + '</p>' + (note ? '<p class="od__note">' + note + '</p>' : '') + '</div>' +
+      '<div class="od__body"><div class="od__left"><ul class="od__route"><li><span>From:</span><b>' + esc(o.from) + '</b></li>' + (o.via ? '<li class="is-via"><span>Via:</span><b>' + esc(o.via) + '</b></li>' : '') + '<li class="is-to"><span>To:</span><b>' + esc(o.to) + '</b></li></ul>' + priceBlock(o) + '</div>' +
+      '<div class="od__side"><dl class="od__facts">' + facts + '</dl></div></div>' +
+      '<div class="od__foot"><p class="od__pay">' + (o.biz ? I.inv : I.card) + method(o) + (o.paid ? ' <i>• ' + PP(o.paid) + '</i>' : '') + (o.biz ? ' <i>• ' + payLine(o) + '</i>' : '') + '</p><div class="od__acts">' + acts + '</div><p class="od__tot">' + money(o.total) + '</p>' + (note ? '<p class="od__note">' + note + '</p>' : '') + '</div>' +
       '</article>';
   }
 
+  /* next trip feature card */
+  function nextCard(o) {
+    if (!o) return '<div class="ac-card nx nx--none"><p class="nx__eyebrow">Your next trip</p><h2>No upcoming trips</h2><p class="nx__muted">Book a ride and it will show here with your driver details.</p><a class="x-btn x-btn--red" href="#book" data-tobook>Book a ride</a></div>';
+    var note = liveNote(o);
+    return '<article class="ac-card nx" data-next="' + o.ref + '">' +
+      '<div class="nx__hd"><div><p class="nx__eyebrow">Your next trip</p><h2>' + wk(o.pickup) + ' · ' + hm(o.pickup) + '</h2><p class="nx__muted">' + I.clock + 'Pickup ' + until(o) + ' · Booking #' + o.ref + '</p></div><span class="od-badge od-badge--' + o.status + '">' + ST[o.status] + '</span></div>' +
+      '<ul class="od__route nx__route"><li><span>From:</span><b>' + esc(o.from) + '</b></li>' + (o.via ? '<li class="is-via"><span>Via:</span><b>' + esc(o.via) + '</b></li>' : '') + '<li class="is-to"><span>To:</span><b>' + esc(o.to) + '</b></li></ul>' +
+      '<dl class="nx__facts"><div><dt>Vehicle</dt><dd>' + o.veh + '</dd></div><div><dt>' + (o.biz ? "Passenger" : "Passengers") + '</dt><dd>' + (o.biz ? esc(o.passenger) : o.pax) + '</dd></div><div><dt>' + (o.flight ? "Flight" : "Trip") + '</dt><dd>' + (o.flight || (o.round ? "Round Trip" : "One Way")) + '</dd></div><div><dt>Total</dt><dd>' + money(o.total) + (o.biz ? '<small>7% discount applied</small>' : '') + '</dd></div></dl>' +
+      '<div class="nx__drv"><span class="nx__drv-ic">' + I.car + '</span><div><b>Driver details <i class="ac-tag">Placeholder</i></b><span>Your driver\'s name, mobile and vehicle registration will show here once a driver is assigned.</span></div></div>' +
+      '<div class="nx__acts">' + liveActs(o, true) + '</div>' + (note ? '<p class="od__note nx__note">' + note + '</p>' : '') +
+      '</article>';
+  }
+
+  function lastTrip() { var L = KAcc.orders().filter(function (o) { return !live(o); }).sort(function (a, b) { return b.pickup - a.pickup; }); for (var i = 0; i < L.length; i++) if (L[i].status === "completed") return L[i]; return L[0]; }
+  function tiles() {
+    var lt = lastTrip(), biz = KAcc.isBiz();
+    function t(tag, attrs, ic, title, sub, dis) { return '<' + tag + ' class="ac-tile"' + attrs + (dis ? ' aria-disabled="true"' : '') + '><span class="ac-tile__ic">' + ic + '</span><span class="ac-tile__tx"><b>' + title + '</b><small>' + sub + '</small></span>' + I.arrow + '</' + tag + '>'; }
+    return t("a", ' href="#book" data-tobook', I.plus, "Book a ride", "Get a fixed price") +
+      (lt ? t("button", ' type="button" data-rebook="' + lt.ref + '"', I.redo, "Rebook last trip", esc(short(lt.from)) + " → " + esc(short(lt.to))) : t("button", ' type="button" data-norebook', I.redo, "Rebook last trip", "No past trips yet", true)) +
+      t("a", ' href="' + KAcc.withType("settings.html") + '"', I.user, "Manage account", biz ? "Company details, billing, password" : "Profile, password, preferences") +
+      t("a", ' href="get-help.html"', I.help, "Get help", "FAQs or call 020 3876 5544");
+  }
+
+  /* business invoices (Example data): last 4 months, newest Due, older Paid */
+  var POOL = [
+    ["Canary Wharf, London E14", "Heathrow Airport T5", "Saloon Car", 65], ["London City Airport", "Mayfair, London W1J", "Executive Saloon", 72], ["Mayfair, London W1J", "Gatwick Airport South", "MPV", 110],
+    ["Stansted Airport", "Liverpool Street, London EC2M", "Saloon Car", 80], ["Canary Wharf, London E14", "London City Airport", "Saloon Car", 50], ["Heathrow Airport T3", "Mayfair, London W1J", "Executive MPV", 95], ["Luton Airport", "Canary Wharf, London E14", "Saloon Car", 80]
+  ];
+  var PAXN = ["Priya Shah", "Daniel Okafor", "Tom Ellis", "Alex Morgan"], POS = ["PO-4402", "CC-SALES-UK", "", "CC-OPS", "PO-4389", ""];
+  var COUNTS = [7, 5, 9, 6], invs = null;
+  function invoices() {
+    if (invs) return invs; invs = [];
+    var n = new Date();
+    for (var k = 1; k <= 4; k++) {
+      var m = new Date(n.getFullYear(), n.getMonth() - k, 1), cnt = COUNTS[k - 1], lines = [], fare = 0, disc = 0;
+      for (var i = 0; i < cnt; i++) {
+        var p = POOL[(i * 3 + k) % POOL.length], d = new Date(m.getFullYear(), m.getMonth(), 2 + Math.floor(i * 26 / cnt), 7 + (i * 5) % 12, (i % 2) * 30);
+        var ds = Math.round(p[3] * 7) / 100;
+        lines.push({ date: d, ref: "KL-" + (47000 - k * 200 + i * 7), from: p[0], to: p[1], veh: p[2], pax: PAXN[(i + k) % PAXN.length], po: POS[(i + k) % POS.length], fare: p[3], disc: ds, total: Math.round((p[3] - ds) * 100) / 100 });
+        fare += p[3]; disc += ds;
+      }
+      fare = Math.round(fare * 100) / 100; disc = Math.round(disc * 100) / 100;
+      invs.push({ no: "KL-INV-" + m.getFullYear() + String(m.getMonth() + 1).padStart(2, "0"), month: MN[m.getMonth()] + " " + m.getFullYear(), issued: new Date(m.getFullYear(), m.getMonth() + 1, 1), count: cnt, fare: fare, disc: disc, amount: Math.round((fare - disc) * 100) / 100, status: k === 1 ? "due" : "paid", lines: lines });
+    }
+    return invs;
+  }
+  function invList() {
+    var L = invoices();
+    return '<div class="ac-card iv"><div class="iv__hd"><div><h3>Monthly invoices</h3><p>One invoice per month for all company bookings, with the 7% business discount applied. Next invoice: ' + (function (d) { return d.getDate() + " " + MN[d.getMonth()] + " " + d.getFullYear(); })(KAcc.nextInvoice()) + '.</p></div><span class="ac-tag">Example data</span></div>' +
+      '<div class="iv__row iv__row--hd" aria-hidden="true"><span>Month</span><span>Invoice</span><span>Bookings</span><span>Amount</span><span>Status</span><span></span></div>' +
+      L.map(function (v) {
+        return '<div class="iv__row" data-inv="' + v.no + '"><span class="iv__m"><b>' + v.month + '</b><small>Issued ' + PP(v.issued) + '</small></span><span class="iv__no"><i>Invoice</i>' + v.no + '</span><span class="iv__n"><i>Bookings</i>' + v.count + '</span><span class="iv__amt"><i>Amount</i>' + money(v.amount) + '<small>incl. ' + money(v.disc) + ' saved</small></span>' +
+          '<span class="iv__st"><span class="od-badge od-badge--' + (v.status === "paid" ? "confirmed" : "pending") + '">' + (v.status === "paid" ? "Paid" : "Due") + '</span></span><span class="iv__act"><button type="button" class="od-act" data-ipdf="' + v.no + '">' + I.pdf + 'Download PDF</button></span></div>';
+      }).join("") + '</div>';
+  }
+
+  function list() {
+    var L = KAcc.orders(), up = L.filter(live).sort(function (a, b) { return a.pickup - b.pickup; }), past = L.filter(function (o) { return !live(o); }).sort(function (a, b) { return b.pickup - a.pickup; });
+    var biz = KAcc.isBiz(); if (view === "invoices" && !biz) view = "upcoming";
+    function tab(k, label, n) { return '<button type="button" role="tab" aria-selected="' + (view === k) + '" data-view="' + k + '">' + label + (n != null ? ' <span>' + n + '</span>' : '') + '</button>'; }
+    var html = '<div class="ac-listhd"><div class="ac-seg" role="tablist" aria-label="Orders">' + tab("upcoming", "Upcoming", up.length) + tab("past", "Past", past.length) + (biz ? tab("invoices", "Invoices", invoices().length) : '') + '</div>' +
+      '<p class="ac-policy">Amend free up to 12 hours before pickup · Cancel up to 24 hours before for a full refund</p></div>';
+    if (view === "invoices") return html + invList();
+    var cur = view === "past" ? past : up;
+    if (!L.length) html += '<div class="ac-card ac-empty"><div class="ac-empty__ic">' + I.box + '</div><p>No orders found.</p><p>You haven\'t made any bookings yet.</p><a class="x-btn x-btn--red" href="#book" data-tobook>Book a Ride</a></div>';
+    else if (!cur.length) html += '<div class="ac-card ac-empty"><div class="ac-empty__ic">' + I.box + '</div><p>' + (view === "past" ? "No past trips yet." : "No upcoming trips.") + '</p>' + (view === "past" ? "" : '<a class="x-btn x-btn--red" href="#book" data-tobook>Book a Ride</a>') + '</div>';
+    else html += '<div class="ac-orders">' + cur.map(card).join("") + '</div>';
+    return html;
+  }
+
+  var out = document.getElementById("ac-out"), inn = document.getElementById("ac-in");
   function render() {
-    var u = KAcc.user();
     if (state === "signed-out") {
-      main.innerHTML = '<div class="ac-card ac-signin"><div class="ac-card__hd"><div><h2>' + I.lock + 'Sign In Required</h2><p>Please sign in to view your booking history</p></div></div>' +
+      inn.hidden = true; out.hidden = false;
+      out.innerHTML = '<div class="ac-card ac-signin"><div class="ac-card__hd"><div><h2>' + I.lock + 'Sign In Required</h2><p>Please sign in to view your booking history</p></div></div>' +
         '<button type="button" class="x-btn x-btn--lg ac-gbtn" data-google><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8Z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1Z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.8 3.6-4.9 6.7-4.9Z"/></svg>Sign In with Google</button>' +
         '<p class="au-alt" style="margin-top:14px">Or <a class="au-link" href="login.html">Login / Register</a> with email</p></div>';
       return;
     }
-    var list = state === "empty" ? [] : ORDERS;
-    var html = '<div class="ac-card ac-welcome"><div><h2>Welcome back, ' + esc(u.name || u.email) + '!</h2><p>Here are your booking orders</p></div>' + (list.length ? '<span class="ac-tag">Example data</span>' : '') + '</div>';
-    if (!list.length) {
-      html += '<div class="ac-card ac-empty" style="margin-top:20px"><div class="ac-empty__ic">' + I.box + '</div><p>No orders found.</p><p>You haven\'t made any bookings yet.</p><a class="x-btn x-btn--red" href="book-a-ride.html">Book a Ride</a></div>';
-    } else {
-      html += '<div class="ac-listhd"><h2>Your Orders (' + list.length + ')</h2><p class="ac-policy">Amend free up to 12 hours before pickup · Cancel up to 24 hours before for a full refund</p></div><div class="ac-orders">' + list.map(card).join("") + '</div>';
-    }
-    main.innerHTML = html;
+    document.getElementById("ac-tiles").innerHTML = tiles();
+    document.getElementById("ac-next").innerHTML = nextCard(KAcc.stats().next);
+    document.getElementById("ac-list").innerHTML = list();
+    KAcc.paintBar();
   }
-  function find(ref) { for (var i = 0; i < ORDERS.length; i++) if (ORDERS[i].ref === ref) return ORDERS[i]; }
 
+  function kv(k, v) { return v ? '<div><dt>' + k + '</dt><dd>' + esc(v) + '</dd></div>' : ''; }
   function receipt(o) {
     var u = KAcc.user();
-    function kv(k, v) { return v ? '<div><dt>' + k + '</dt><dd>' + esc(v) + '</dd></div>' : ''; }
+    var pay = o.biz ? kv("Method", "Monthly invoice") + kv("Status", PAYST[o.pay] + (o.status !== "cancelled" ? " · " + invMonth(o) + " invoice" : "")) + kv("Fare", money(o.fare)) + kv("Discount", "−" + money(o.disc) + " (7% business discount)") : kv("Method", o.method.toUpperCase()) + kv("Status", PAYST[o.pay] + (o.paid && o.pay !== "pending" ? " · " + PP(o.paid) : ""));
+    var pax = o.biz ? kv("Company", u.company) + kv("Passenger", o.passenger) + kv("Booked by", o.booker + " · " + u.email) + kv("Cost centre / PO", o.po) : kv("Name", u.name) + kv("Email", u.email) + kv("Mobile", u.phone);
     KAcc.open('<h2 id="ac-modal-h">Booking #' + o.ref + '</h2><p class="au-modal__sub">Receipt · booked ' + PPP(o.created) + ' · <span class="od-badge od-badge--' + o.status + '" style="vertical-align:1px">' + ST[o.status] + '</span></p>' +
       '<div class="rc-sec"><h3>Journey</h3><dl class="rc-kv">' + kv("From", o.from) + kv("Via", o.via) + kv("To", o.to) + kv("Pickup", PPP(o.pickup) + " at " + hm(o.pickup)) + kv("Trip", o.round ? "Round Trip" : "One Way") + kv("Flight", o.flight) + '</dl></div>' +
       '<div class="rc-sec"><h3>Vehicle</h3><dl class="rc-kv">' + kv("Vehicle", o.veh) + kv("Passengers", o.pax) + '</dl></div>' +
-      '<div class="rc-sec"><h3>Passenger</h3><dl class="rc-kv">' + kv("Name", u.name) + kv("Email", u.email) + kv("Mobile", u.phone) + '</dl></div>' +
-      '<div class="rc-sec"><h3>Payment</h3><dl class="rc-kv">' + kv("Method", o.method.toUpperCase()) + kv("Status", PAYST[o.pay] + (o.paid && o.pay !== "pending" ? " · " + PP(o.paid) : "")) + '</dl></div>' +
+      '<div class="rc-sec"><h3>Passenger</h3><dl class="rc-kv">' + pax + '</dl></div>' +
+      '<div class="rc-sec"><h3>Payment</h3><dl class="rc-kv">' + pay + '</dl></div>' +
       '<div class="rc-tot"><span>Total</span><span>' + money(o.total) + '</span></div>' +
       '<div class="rc-acts"><button type="button" class="od-act" data-print>' + I.print + 'Print</button><button type="button" class="od-act" data-pdf="' + o.ref + '">' + I.pdf + 'Download PDF</button></div>', true);
   }
 
+  function withPdf(go) {
+    if (window.jspdf) return go();
+    var s = document.createElement("script"); s.src = "vendor/jspdf.umd.min.js"; s.onload = go; s.onerror = function () { KA.toast("err", "Download failed", "Could not load the PDF tool."); }; document.head.appendChild(s);
+  }
+  function pdfHead(d, title, ref) {
+    var W = 595, x = 48, R = W - 48;
+    d.setFillColor(11, 11, 12); d.rect(0, 0, W, 92, "F"); d.setTextColor(255, 255, 255); d.setFont("helvetica", "bold"); d.setFontSize(20); d.text("KURV LONDON", x, 52);
+    d.setFont("helvetica", "normal"); d.setFontSize(10); d.text(title, R, 46, { align: "right" }); d.text(ref, R, 62, { align: "right" });
+    d.setFillColor(200, 16, 46); d.rect(0, 92, W, 3, "F");
+  }
   function pdf(o) {
-    function go() {
+    withPdf(function () {
       var u = KAcc.user(), d = new window.jspdf.jsPDF({ unit: "pt", format: "a4" }), W = 595, x = 48, y, R = W - 48;
-      d.setFillColor(11, 11, 12); d.rect(0, 0, W, 92, "F"); d.setTextColor(255, 255, 255); d.setFont("helvetica", "bold"); d.setFontSize(20); d.text("KURV LONDON", x, 52);
-      d.setFont("helvetica", "normal"); d.setFontSize(10); d.text("Booking receipt", R, 46, { align: "right" }); d.text("Ref " + o.ref, R, 62, { align: "right" });
-      d.setFillColor(200, 16, 46); d.rect(0, 92, W, 3, "F"); y = 130; d.setTextColor(17, 17, 17);
-      d.setFont("helvetica", "bold"); d.setFontSize(16); d.text("Booking #" + o.ref + " · " + ST[o.status], x, y); y += 18; d.setFont("helvetica", "normal"); d.setFontSize(10); d.setTextColor(90, 90, 95);
+      pdfHead(d, "Booking receipt", "Ref " + o.ref); y = 130; d.setTextColor(17, 17, 17);
+      d.setFont("helvetica", "bold"); d.setFontSize(16); d.text("Booking #" + o.ref + " \u00b7 " + ST[o.status], x, y); y += 18; d.setFont("helvetica", "normal"); d.setFontSize(10); d.setTextColor(90, 90, 95);
       d.text("Kurv London Ltd \u00b7 TfL licence 010281 \u00b7 450 Bath Road, London UB7 0EB \u00b7 020 3876 5544 \u00b7 info@kurvlondon.com", x, y); y += 28;
       function sec(t) { d.setTextColor(200, 16, 46); d.setFont("helvetica", "bold"); d.setFontSize(9); d.text(t.toUpperCase(), x, y); y += 8; d.setDrawColor(230, 230, 232); d.line(x, y, R, y); y += 18; }
-      function row(k, v) { if (!v) return; d.setFont("helvetica", "normal"); d.setFontSize(10); d.setTextColor(110, 110, 115); d.text(k, x, y); d.setTextColor(17, 17, 17); var L = d.splitTextToSize(v, R - x - 140); d.text(L, x + 140, y); y += 16 * L.length + 2; }
+      function row(k, v) { if (!v) return; d.setFont("helvetica", "normal"); d.setFontSize(10); d.setTextColor(110, 110, 115); d.text(k, x, y); d.setTextColor(17, 17, 17); var L = d.splitTextToSize(String(v), R - x - 140); d.text(L, x + 140, y); y += 16 * L.length + 2; }
       sec("Journey"); row("Pickup", o.from); row("Via", o.via); row("Drop-off", o.to); row("Date", PPP(o.pickup)); row("Time", hm(o.pickup)); row("Trip", o.round ? "Round Trip" : "One Way"); row("Flight", o.flight); y += 8;
       sec("Vehicle"); row("Vehicle", o.veh); row("Passengers", o.pax); y += 8;
-      sec("Passenger"); row("Name", u.name); row("Email", u.email); row("Mobile", u.phone); y += 8;
-      sec("Payment"); row("Method", o.method.toUpperCase()); row("Status", PAYST[o.pay] + (o.paid && o.pay !== "pending" ? " \u00b7 " + PP(o.paid) : "")); row("Booked", PPP(o.created));
+      if (o.biz) { sec("Passenger"); row("Company", u.company); row("Passenger", o.passenger); row("Booked by", o.booker + " \u00b7 " + u.email); row("Cost centre / PO", o.po); y += 8;
+        sec("Payment"); row("Method", "Monthly invoice"); row("Status", PAYST[o.pay] + (o.status !== "cancelled" ? " \u00b7 " + invMonth(o) + " invoice" : "")); row("Booked", PPP(o.created)); row("Fare", money(o.fare)); row("Business discount", "-" + money(o.disc) + " (7%)"); }
+      else { sec("Passenger"); row("Name", u.name); row("Email", u.email); row("Mobile", u.phone); y += 8;
+        sec("Payment"); row("Method", o.method.toUpperCase()); row("Status", PAYST[o.pay] + (o.paid && o.pay !== "pending" ? " \u00b7 " + PP(o.paid) : "")); row("Booked", PPP(o.created)); }
       d.setDrawColor(200, 16, 46); d.line(x, y, R, y); y += 20; d.setFont("helvetica", "bold"); d.setFontSize(13); d.setTextColor(17, 17, 17); d.text("Total", x, y); d.text(money(o.total), R, y, { align: "right" }); y += 36;
       d.setFont("helvetica", "italic"); d.setFontSize(9); d.setTextColor(150, 120, 0); d.text("Example data - sample booking for the design mockup.", x, y);
       d.setFont("helvetica", "normal"); d.setFontSize(9); d.setTextColor(130, 130, 135); d.text("Thank you for travelling with Kurv London. Amend free up to 12 hours before pickup; cancel up to 24 hours before for a full refund.", x, 800);
       d.save("Kurv-London-receipt-" + o.ref + ".pdf");
-    }
-    if (window.jspdf) return go();
-    var s = document.createElement("script"); s.src = "vendor/jspdf.umd.min.js"; s.onload = go; s.onerror = function () { KA.toast("err", "Download failed", "Could not load the PDF tool."); }; document.head.appendChild(s);
+    });
+  }
+  function invPdf(v) {
+    withPdf(function () {
+      var u = KAcc.user(), b = u.billing || { email: "accounts@example.com", address: "1 Example Street\nLondon\nEC1A 1AA", vat: "" };
+      var d = new window.jspdf.jsPDF({ unit: "pt", format: "a4" }), W = 595, x = 48, R = W - 48, y;
+      pdfHead(d, "Invoice", v.no); y = 130;
+      d.setTextColor(17, 17, 17); d.setFont("helvetica", "bold"); d.setFontSize(16); d.text("Invoice " + v.no + " \u00b7 " + v.month, x, y); y += 18;
+      d.setFont("helvetica", "normal"); d.setFontSize(10); d.setTextColor(90, 90, 95); d.text("Kurv London Ltd \u00b7 TfL licence 010281 \u00b7 450 Bath Road, London UB7 0EB \u00b7 020 3876 5544 \u00b7 info@kurvlondon.com", x, y); y += 30;
+      d.setFont("helvetica", "bold"); d.setFontSize(9); d.setTextColor(200, 16, 46); d.text("BILL TO", x, y); d.text("INVOICE", x + 300, y); y += 16;
+      d.setFont("helvetica", "normal"); d.setFontSize(10); d.setTextColor(17, 17, 17);
+      var left = [u.company || KAcc.SAMPLE_CO].concat(String(b.address).split(/\n+/)).concat([b.email]).concat(b.vat ? ["VAT no. " + b.vat] : []);
+      var right = ["Number: " + v.no, "Period: " + v.month, "Issued: " + PP(v.issued), "Bookings: " + v.count, "Status: " + (v.status === "paid" ? "Paid" : "Due")];
+      var y0 = y; left.forEach(function (l) { d.text(l, x, y); y += 14; }); var y1 = y; y = y0; right.forEach(function (l) { d.text(l, x + 300, y); y += 14; }); y = Math.max(y, y1) + 18;
+      var C = [x, x + 52, x + 112, x + 300, x + 372, R]; // date, ref, journey, passenger/PO, fare, total
+      d.setFillColor(244, 244, 245); d.rect(x - 6, y - 12, R - x + 12, 20, "F"); d.setFont("helvetica", "bold"); d.setFontSize(8.5); d.setTextColor(90, 90, 95);
+      d.text("DATE", C[0], y + 1); d.text("REF", C[1], y + 1); d.text("JOURNEY", C[2], y + 1); d.text("PASSENGER / PO", C[3], y + 1); d.text("FARE", C[4] + 40, y + 1, { align: "right" }); d.text("TOTAL", C[5], y + 1, { align: "right" }); y += 22;
+      d.setFont("helvetica", "normal"); d.setFontSize(8.5);
+      v.lines.forEach(function (l) {
+        d.setTextColor(17, 17, 17); d.text(l.date.getDate() + " " + MN[l.date.getMonth()].slice(0, 3), C[0], y); d.text(l.ref, C[1], y);
+        var j = d.splitTextToSize(l.from + " to " + l.to + " (" + l.veh + ")", C[3] - C[2] - 10); d.text(j, C[2], y);
+        d.text(l.pax, C[3], y); if (l.po) { d.setTextColor(110, 110, 115); d.text(l.po, C[3], y + 11); d.setTextColor(17, 17, 17); }
+        d.text(money(l.fare), C[4] + 40, y, { align: "right" }); d.text(money(l.total), C[5], y, { align: "right" });
+        y += Math.max(j.length, l.po ? 2 : 1) * 11 + 9; d.setDrawColor(235, 235, 237); d.line(x, y - 7, R, y - 7);
+      });
+      y += 8; d.setFontSize(10);
+      function tot(k, val, bold) { d.setFont("helvetica", bold ? "bold" : "normal"); d.setTextColor(bold ? 17 : 90, bold ? 17 : 90, bold ? 17 : 95); d.text(k, x + 300, y); d.text(val, R, y, { align: "right" }); y += 16; }
+      tot("Fares", money(v.fare)); tot("Business discount (7%)", "-" + money(v.disc)); d.setDrawColor(200, 16, 46); d.line(x + 300, y - 8, R, y - 8); y += 4; d.setFontSize(12); tot("Total", money(v.amount), true);
+      y += 18; d.setFont("helvetica", "italic"); d.setFontSize(9); d.setTextColor(150, 120, 0); d.text("Example data - sample invoice for the design mockup. Not a real invoice.", x, y);
+      d.setFont("helvetica", "normal"); d.setFontSize(9); d.setTextColor(130, 130, 135); d.text("Business account: monthly invoicing with a 7% discount on every booking. Questions: info@kurvlondon.com \u00b7 020 3876 5544", x, 800);
+      d.save("Kurv-London-invoice-" + v.no + ".pdf");
+    });
   }
 
   function askCancel(o) {
-    KAcc.open('<h2 id="ac-modal-h">Cancel booking #' + o.ref + '?</h2><p class="au-modal__sub">Pickup ' + PPP(o.pickup) + ' at ' + hm(o.pickup) + '. Cancellations made at least 24 hours before pickup get a full refund of ' + money(o.total) + ' to your ' + (o.method === "paypal" ? "PayPal account" : "card") + '.</p>' +
+    var how = o.biz ? "It will not appear on your monthly invoice." : "Cancellations made at least 24 hours before pickup get a full refund of " + money(o.total) + " to your " + (o.method === "paypal" ? "PayPal account" : "card") + ".";
+    KAcc.open('<h2 id="ac-modal-h">Cancel booking #' + o.ref + '?</h2><p class="au-modal__sub">Pickup ' + PPP(o.pickup) + ' at ' + hm(o.pickup) + '. ' + how + '</p>' +
       '<div class="au-modal__acts"><button type="button" class="x-btn" data-close>Keep booking</button><button type="button" class="x-btn x-btn--red" data-docancel="' + o.ref + '">Cancel booking</button></div>');
   }
+  function rebook(o) {
+    if (!o) return;
+    var f = document.getElementById("book"); if (!f || !window.kurvGoBook) { location.href = amendUrl(o).replace(/&pickup_date=[^&]*&pickup_time=[^&]*/, ""); return; }
+    f.querySelector('.x-tabs [data-mode="' + (o.round ? "return" : "oneway") + '"]').click();
+    var via = f.querySelector("#f-via");
+    if (o.via) { f.querySelector("#f-viabtn").click(); via.value = o.via; } else if (!f.querySelector("#f-via-w").classList.contains("x-hide")) f.querySelector("#f-viarm").click();
+    var pax = parseInt(o.pax, 10); if (pax) { var ps = f.querySelector("#f-pax"); ps.value = pax > 12 ? "13-16" : (pax > 8 ? "9-12" : String(pax)); }
+    window.kurvGoBook({ vehicle: o.vid, pick: o.from, drop: o.to });
+    KA.toast("info", "Rebook #" + o.ref, "Route and vehicle filled in. Pick a date and time.");
+  }
+  function toBook() { var f = document.getElementById("book"); if (!f) return; f.scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(function () { try { f.querySelector("#f-pick").focus({ preventScroll: true }); } catch (e) {} }, 300); }
+
+  // hand the account's passenger details to Book a Ride (filled in at checkout)
+  var bf = document.getElementById("book");
+  if (bf) bf.addEventListener("submit", function () { var u = KAcc.user(); try { sessionStorage.setItem("kurv_prefill", JSON.stringify({ name: u.name || "", email: u.email || "", phone: u.phone || "" })); } catch (e) {} });
 
   document.addEventListener("click", function (e) {
     var b;
     if ((b = e.target.closest("[data-rc]"))) receipt(find(b.getAttribute("data-rc")));
     else if ((b = e.target.closest("[data-pdf]"))) pdf(find(b.getAttribute("data-pdf")));
+    else if ((b = e.target.closest("[data-ipdf]"))) { var no = b.getAttribute("data-ipdf"); invPdf(invoices().filter(function (v) { return v.no === no; })[0]); }
+    else if ((b = e.target.closest("[data-rebook]"))) rebook(find(b.getAttribute("data-rebook")));
+    else if (e.target.closest("[data-norebook]")) KA.toast("info", "No past trips yet", "Your completed trips will show here to rebook in one tap.");
+    else if ((b = e.target.closest("[data-tobook]"))) { e.preventDefault(); toBook(); }
+    else if ((b = e.target.closest("[data-view]"))) { view = b.getAttribute("data-view"); var p = new URLSearchParams(location.search); if (view === "upcoming") p.delete("view"); else p.set("view", view); history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : "") + location.hash); document.getElementById("ac-list").innerHTML = list(); var t = document.querySelector('[data-view="' + view + '"]'); if (t) t.focus(); }
     else if ((b = e.target.closest("[data-cancel]"))) askCancel(find(b.getAttribute("data-cancel")));
     else if ((b = e.target.closest("[data-docancel]"))) {
       var o = find(b.getAttribute("data-docancel")); KA.busy(b, true, "Cancelling...");
-      setTimeout(function () { o.status = "cancelled"; o.pay = o.pay === "completed" ? "refunded" : o.pay; KAcc.close(); render(); KA.toast("ok", "Booking cancelled", "Booking #" + o.ref + ". Refund of " + money(o.total) + " on its way (mockup: nothing was cancelled)."); }, 700);
+      setTimeout(function () { o.status = "cancelled"; o.pay = o.biz ? "not_invoiced" : (o.pay === "completed" ? "refunded" : o.pay); KAcc.close(); render(); KA.toast("ok", "Booking cancelled", "Booking #" + o.ref + (o.biz ? ". Removed from your monthly invoice" : ". Refund of " + money(o.total) + " on its way") + " (mockup: nothing was cancelled)."); }, 700);
     } else if (e.target.closest("[data-print]")) { document.body.classList.add("au-printing"); window.print(); setTimeout(function () { document.body.classList.remove("au-printing"); }, 500); }
     else if (e.target.closest('.od-act[aria-disabled="true"]')) KA.toast("info", e.target.closest(".od-act").getAttribute("title"), "Call 020 3876 5544 and we will help where we can.");
   });
