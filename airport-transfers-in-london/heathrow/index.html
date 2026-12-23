@@ -692,7 +692,7 @@
       @media (max-width: 920px) { .s-steps--5 { grid-template-columns: minmax(0,1fr); } .s-steps--5 .s-step, .s-steps--5 .s-step:nth-child(4), .s-steps--5 .s-step:nth-child(5) { grid-column: auto; } }
       @media (max-width: 700px) { #faq.s-faq-sec { padding-bottom: 56px; } .s-cta { padding-bottom: 24px; } .s-bul li { font-size: 14px; } .s-ideal__card .s-bul + .x-btn { margin-top: 24px; } }
 
-      /* Heathrow airport subpage additions */
+      /* Heathrow airport subpage additions (Heathrow format) */
       .s-hero__p a, .k-copy a, .s-panel__copy p a, .x-cta__p a, .x-faq details p a { color: #fff; font-weight: 600; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color .2s, text-decoration-color .2s; }
       .s-hero__p a:hover, .k-copy a:hover, .s-panel__copy p a:hover, .x-cta__p a:hover, .x-faq details p a:hover { color: #fff; text-decoration-color: rgba(255,255,255,.55); }
       .s-hero__p + .s-hero__p { margin-top: 10px; }
@@ -742,6 +742,11 @@
       .x-cta__p a { white-space: nowrap; }
       .x-faq summary h3 { font: inherit; margin: 0; }
       .k-reviews .x-sechead { margin-bottom: 32px; }
+      .k-head p a, .k-note a, .k-tbl td a, .s-bul a, .k-help a { color: #fff; font-weight: 600; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color .2s, text-decoration-color .2s; }
+      .k-head p a:hover, .k-note a:hover, .k-tbl td a:hover, .s-bul a:hover, .k-help a:hover { color: #fff; text-decoration-color: rgba(255,255,255,.55); }
+      .k-tbl td a { white-space: nowrap; }
+      .k-tbl td strong { color: #fff; font-weight: 600; }
+      .k-veh-grid .s-media img { object-position: 62% 50%; }
       @media (max-width: 920px) { .k-terms { grid-template-columns: minmax(0,1fr); } .k-veh-grid { grid-template-columns: minmax(0,1fr); } .k-veh-grid .s-media { aspect-ratio: 16 / 10; } }
       @media (max-width: 700px) {
         .k-tbl table { font-size: 14px; }
@@ -1011,7 +1016,7 @@
         <div class="a-hero__media" aria-hidden="true"><img src="../../at-hero.jpg" alt="" width="2000" height="608" /></div>
         <div class="x-wrap a-hero__in s-hero__grid">
           <div>
-            <ol class="a-crumb" aria-label="Breadcrumb"><li><a href="../../index.html">Home</a></li><li><a href="../../airport-transfers-in-london/">Airport Transfers London</a></li><li aria-current="page">Heathrow</li></ol>
+            <ol aria-label="Breadcrumb" class="a-crumb"><li><a href="../../index.html">Home</a></li><li><a href="../../airport-transfers-in-london/">Airport Transfers London</a></li><li aria-current="page">Heathrow</li></ol>
             <h1>Heathrow Airport Transfers – Fixed-Fare Minicab to and from All <span class="x-hl">Terminals</span></h1>
             <p class="s-hero__p">Kurv London runs Heathrow airport transfers from our base at 450 Bath Road, a short drive from the airport. Your driver tracks your flight, meets you in arrivals with a name board, and takes you straight to your door at a price fixed when you book.</p>
             <p class="s-hero__p">Flying from another airport? See all our <a href="../../airport-transfers-in-london/">airport transfers in London</a>.</p>
@@ -1169,7 +1174,7 @@
             <li class="s-step s-step--plain"><p>Your driver waits in the arrivals hall with a board showing your name.</p></li>
             <li class="s-step s-step--plain"><p>Your driver helps with your bags and walks you to the car, parked a short walk away.</p></li>
           </ol>
-          <p class="k-help">Can’t see your driver? Call or <a href="https://wa.me/442038765544" target="_blank" rel="noopener">WhatsApp</a> <a href="tel:+442038765544">+44 20 3876 5544</a> and we will guide you to them.</p>
+          <p class="k-help">Can’t see your driver? Call or <a href="https://wa.me/442038765544" rel="noopener" target="_blank">WhatsApp</a> <a href="tel:+442038765544">+44 20 3876 5544</a> and we will guide you to them.</p>
         </div>
       </section>
 
@@ -1238,7 +1243,10 @@
               <thead><tr><th scope="col">Vehicle</th><th scope="col">Passengers</th><th scope="col">Large suitcases</th><th scope="col">Best for</th></tr></thead>
               <tbody>
                 <tr><td><span class="k-veh"><img src="../../fleet-saloon-hd.png" alt="" width="1120" height="370" loading="lazy" />Saloon</span></td><td>Up to 3</td><td><strong>2</strong></td><td>Solo travellers and couples</td></tr>
+                <tr><td><span class="k-veh"><img src="../../fleet-executive-hd.png" alt="" width="1120" height="370" loading="lazy" />Executive Saloon</span></td><td>Up to 3</td><td><strong>2</strong></td><td>Business travel and executives</td></tr>
                 <tr><td><span class="k-veh"><img src="../../fleet-mpv-hd.png" alt="" width="1120" height="435" loading="lazy" />MPV</span></td><td>Up to 5</td><td><strong>4</strong></td><td>Families and small groups</td></tr>
+                <tr><td><span class="k-veh"><img src="../../fleet-execmpv-hd.png" alt="" width="1120" height="439" loading="lazy" />Executive MPV</span></td><td>Up to 6</td><td><strong>6</strong></td><td>Premium group and corporate travel</td></tr>
+                <tr><td><span class="k-veh"><img src="../../fleet-mpv8-hd.png" alt="" width="1120" height="424" loading="lazy" />MPV8 Minibus</span></td><td>Up to 8</td><td><strong>6</strong></td><td>Larger families and groups</td></tr>
                 <tr><td><span class="k-veh"><img src="../../fleet-minibus12-hd.png" alt="" width="1120" height="495" loading="lazy" />12-seat minibus</span></td><td>Up to 12</td><td><strong>Plenty of luggage space</strong></td><td>Groups, teams, weddings</td></tr>
                 <tr><td><span class="k-veh"><img src="../../fleet-minibus16-hd.png" alt="" width="1120" height="458" loading="lazy" />16-seat minibus</span></td><td>Up to 16</td><td><strong>Large luggage capacity</strong></td><td>Large groups and corporate travel</td></tr>
               </tbody>
@@ -1253,10 +1261,22 @@
 
       <section class="x-sec" data-sec="connect" style="padding-top:0">
         <div class="x-wrap">
-          <div class="k-card">
+          <div class="k-head">
             <span class="s-rule" aria-hidden="true"></span>
             <h2 class="x-h2">Heathrow to Gatwick and Other Airport Transfers</h2>
             <p>Connecting between airports? We run direct transfers from <a href="../../airport-transfers-in-london/gatwick/">Heathrow to Gatwick</a>, <a href="../../airport-transfers-in-london/stansted/">Stansted</a>, <a href="../../airport-transfers-in-london/luton/">Luton</a>, <a href="../../airport-transfers-in-london/london-city/">London City</a> and <a href="../../airport-transfers-in-london/southend/">Southend</a>. Heathrow to Gatwick usually takes 60 to 80 minutes. Allow plenty of time between flights.</p>
+          </div>
+          <div class="k-tbl " role="region" aria-label="Route table" tabindex="0">
+            <table>
+              <thead><tr><th scope="col">Route</th><th scope="col">Typical time</th></tr></thead>
+              <tbody>
+                <tr><td><a href="../../airport-transfers-in-london/luton/">Heathrow to Luton transfers</a></td><td>45 to 65 minutes</td></tr>
+                <tr><td><a href="../../airport-transfers-in-london/gatwick/">Heathrow to Gatwick transfers</a></td><td>60 to 80 minutes</td></tr>
+                <tr><td><a href="../../airport-transfers-in-london/london-city/">Heathrow to London City transfers</a></td><td>60 to 90 minutes</td></tr>
+                <tr><td><a href="../../airport-transfers-in-london/stansted/">Heathrow to Stansted transfers</a></td><td>75 to 100 minutes</td></tr>
+                <tr><td><a href="../../airport-transfers-in-london/southend/">Heathrow to Southend transfers</a></td><td>90 to 120 minutes</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
@@ -1296,7 +1316,7 @@
         <div class="x-wrap">
           <div class="x-cta">
             <h2 class="x-cta__title">Book Your Heathrow Airport Transfers Today</h2>
-            <p class="x-cta__p">Get your fixed fare in under two minutes. Book online, call <a href="tel:+442038765544"><strong>+44 20 3876 5544</strong></a>, WhatsApp <a href="https://wa.me/442038765544" target="_blank" rel="noopener"><strong>+44 20 3876 5544</strong></a> or email <a href="mailto:info@kurvlondon.com"><strong>info@kurvlondon.com</strong></a>.</p>
+            <p class="x-cta__p">Get your fixed fare in under two minutes. Book online, call <a href="tel:+442038765544"><strong>+44 20 3876 5544</strong></a>, WhatsApp <a href="https://wa.me/442038765544" rel="noopener" target="_blank"><strong>+44 20 3876 5544</strong></a> or email <a href="mailto:info@kurvlondon.com"><strong>info@kurvlondon.com</strong></a>.</p>
             <div class="x-cta__btns">
               <a class="x-btn x-btn--red x-btn--lg" href="#book">Book Now</a>
             </div>

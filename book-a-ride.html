@@ -1252,6 +1252,15 @@
       var S=function(id){return document.getElementById(id);};
       var q=new URLSearchParams(location.search), pick=q.get("pickup_location"), drop=q.get("dropoff_location"), hourly=q.get("booking_type")==="hourly", hrs=Math.max(2,parseInt(q.get("hours")||"2",10)||2);
       var steps={1:"step-start",2:"step-quotes",3:"step-form"}, cur=1, chosen=null;
+      // restricted fleet (?fleet=chauffeur from the Chauffeur Travel page): only these vehicles are offered, kept through every step
+      var FLEETS={chauffeur:["executive-saloon","executive-mpv","luxury-saloon"]}, fk=q.get("fleet"), FL=FLEETS[fk]||null;
+      window.kurvFleetAllow=FL;
+      if(FL){
+        var bf=document.getElementById("book"); if(bf&&!bf.querySelector('input[name="fleet"]')){var fi=document.createElement("input");fi.type="hidden";fi.name="fleet";fi.value=fk;bf.insertBefore(fi,bf.firstChild);}
+        document.querySelectorAll(".q-card").forEach(function(c){if(FL.indexOf(c.dataset.vid)<0)c.remove();});
+        document.querySelectorAll(".q-filters button").forEach(function(b){if(b.dataset.f!=="all"&&!document.querySelector('.q-card[data-type="'+b.dataset.f+'"]'))b.remove();});
+        var fa=document.querySelector('.q-filters [data-f="all"]'); if(fa)fa.textContent="All chauffeur vehicles";
+      }
       function show(n,push){n=+n;if(n===3&&!chosen)n=2;if(n>=2&&!(pick&&(drop||hourly)))n=1;cur=n;
         Object.keys(steps).forEach(function(k){S(steps[k]).hidden=+k!==n;});
         document.body.classList.toggle("q-on3",n===3);
@@ -1312,7 +1321,7 @@
         location.href="book-a-ride-success.html?session_id=mock_"+ref.replace("KL-","")+"&ref="+encodeURIComponent(ref);});
       var h=(location.hash.match(/step-(\d)/)||[])[1]; show(h==="1"?1:2,false); history.replaceState({s:cur},"","#step-"+cur);
       // preselect the vehicle carried from "Book this vehicle" / "Book this route" (?vehicle=<fleet id>); user can still pick another
-      var pv=q.get("vehicle"), pc=pv&&document.querySelector('.q-card[data-vid="'+pv+'"]');
+      var pv=q.get("vehicle"); if(FL&&FL.indexOf(pv)<0)pv=null; var pc=pv&&document.querySelector('.q-card[data-vid="'+pv+'"]');
       if(pc&&pc._pick){pc._pick(false); if(cur===2)setTimeout(function(){pc.scrollIntoView({behavior:"smooth",block:"center"});},350);}
     })();
     </script>
@@ -1480,7 +1489,7 @@ els.forEach(function(e){io.observe(e);});
 </style><script>(function(){
 var V={"saloon-cars":"Saloon Car","electric-saloon":"Electric Saloon","executive-saloon":"Executive Saloon","luxury-saloon":"Luxury Saloon","mpv":"MPV","mpv-plus":"MPV8 Minibus","executive-mpv":"Executive MPV","12-seater-minibuses":"12-Seater Minibuses","16-seater-minibuses":"16-Seater Minibuses"},RV={saloon:"saloon-cars",mpv8:"mpv-plus",m16:"16-seater-minibuses"};
 var f=document.getElementById("book");if(!f||f.tagName!=="FORM")f=null;var hid,chip;
-function setV(id){if(!f)return;if(!id||!V[id])id="";hid.value=id;hid.disabled=!id;chip.hidden=!id;chip.querySelector("b").textContent=id?V[id]:"";}
+function setV(id){if(!f)return;if(!id||!V[id]||(window.kurvFleetAllow&&window.kurvFleetAllow.indexOf(id)<0))id="";hid.value=id;hid.disabled=!id;chip.hidden=!id;chip.querySelector("b").textContent=id?V[id]:"";}
 window.kurvSetVehicle=setV;
 if(f){hid=document.createElement("input");hid.type="hidden";hid.name="vehicle";hid.id="f-vehicle";hid.disabled=true;
 chip=document.createElement("div");chip.className="x-vchip";chip.id="f-vchip";chip.hidden=true;

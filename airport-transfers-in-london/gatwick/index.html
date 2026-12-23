@@ -692,70 +692,72 @@
       @media (max-width: 920px) { .s-steps--5 { grid-template-columns: minmax(0,1fr); } .s-steps--5 .s-step, .s-steps--5 .s-step:nth-child(4), .s-steps--5 .s-step:nth-child(5) { grid-column: auto; } }
       @media (max-width: 700px) { #faq.s-faq-sec { padding-bottom: 56px; } .s-cta { padding-bottom: 24px; } .s-bul li { font-size: 14px; } .s-ideal__card .s-bul + .x-btn { margin-top: 24px; } }
 
-      /* Gatwick airport subpage additions */
-      .x-faq summary h3 { font: inherit; letter-spacing: inherit; color: inherit; margin: 0; }
-      mark.ph { background: rgba(245,179,1,.16); color: #f7d774; padding: 0 5px; border-radius: 4px; border: 1px dashed rgba(245,179,1,.45); }
-      .g-price { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 20px; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--x-line2); background: rgba(11,11,12,.55); color: #d6d6db; font-size: 14px; }
-      .g-price b { color: #fff; font: 600 18px/1 var(--x-head); }
-      .g-price span[aria-hidden] { color: #55555c; }
-      .s-hero__p a, .g-copy a, .s-panel__copy a, .s-bul a, .x-faq a, .g-tbl a { color: #fff; font-weight: 600; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color .2s, text-decoration-color .2s; }
-      .s-hero__p a:hover, .g-copy a:hover, .s-panel__copy a:hover, .s-bul a:hover, .x-faq a:hover, .g-tbl a:hover { color: #fff; text-decoration-color: rgba(255,255,255,.55); }
+      /* Gatwick airport subpage additions (Heathrow format) */
+      .s-hero__p a, .k-copy a, .s-panel__copy p a, .x-cta__p a, .x-faq details p a { color: #fff; font-weight: 600; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color .2s, text-decoration-color .2s; }
+      .s-hero__p a:hover, .k-copy a:hover, .s-panel__copy p a:hover, .x-cta__p a:hover, .x-faq details p a:hover { color: #fff; text-decoration-color: rgba(255,255,255,.55); }
       .s-hero__p + .s-hero__p { margin-top: 10px; }
-      .g-head { max-width: 820px; margin-bottom: 32px; }
-      .g-head .x-h2 { margin-bottom: 16px; }
-      .g-copy p { color: #c4c4cb; line-height: 1.75; }
-      .g-copy p + p { margin-top: 14px; }
-      .g-after { margin-top: 24px; color: #c4c4cb; line-height: 1.75; max-width: 820px; }
-      .g-after + .g-after { margin-top: 12px; }
-      .g-tbl { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--x-line); border-radius: var(--x-r2); background: var(--x-card); max-width: 100%; }
-      .g-tbl table { width: 100%; border-collapse: collapse; font-size: 15px; }
-      .g-tbl--4 table { min-width: 720px; }
-      .g-tbl--3 table { min-width: 620px; }
-      .g-tbl--2 table { min-width: 0; }
-      .g-tbl th { text-align: left; font: 600 13px/1.4 var(--x-head); letter-spacing: .04em; text-transform: uppercase; color: #fff; padding: 16px 20px; background: linear-gradient(180deg, rgba(200,16,46,.14), rgba(200,16,46,.06)); border-bottom: 2px solid var(--x-red); white-space: nowrap; }
-      .g-tbl td { padding: 15px 20px; border-top: 1px solid var(--x-line); color: #d6d6db; vertical-align: top; line-height: 1.55; }
-      .g-tbl tr:first-child td { border-top: 0; }
-      .g-tbl td:first-child { color: #fff; font-weight: 500; }
-      .g-tbl tbody tr { transition: background .2s; }
-      .g-tbl tbody tr:hover { background: rgba(255,255,255,.025); }
-      .g-veh { display: flex; align-items: center; gap: 14px; white-space: nowrap; }
-      .g-veh img { width: 88px; height: auto; flex: none; }
-      .g-terms { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-top: 16px; }
-      .g-term { padding: 28px; border-radius: var(--x-r2); border: 1px solid var(--x-line); background: radial-gradient(420px 220px at 0% 0%, rgba(200,16,46,.12), transparent 70%), linear-gradient(170deg, #18181b 0%, #111113 100%); transition: border-color .25s, transform .25s var(--x-ease); }
-      .g-term:hover { border-color: rgba(224,33,63,.45); transform: translateY(-3px); }
-      .g-term h3 { font-size: 20px; margin-bottom: 12px; }
-      .g-term p { color: #c4c4cb; line-height: 1.7; }
-      .g-term strong, .g-copy strong, .s-panel__copy strong, .s-bul strong { color: #fff; font-weight: 600; }
-      .g-steps .s-step p { color: #d6d6db; }
-      .g-steps .s-step::before { margin-bottom: 14px; }
-      .g-help { margin-top: 28px; color: #d6d6db; text-align: center; }
-      .g-help a { color: #fff; font-weight: 600; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color .2s, text-decoration-color .2s; white-space: nowrap; }
-      .g-help a:hover { color: #fff; text-decoration-color: rgba(255,255,255,.55); }
-      .g-photos { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-top: 24px; }
-      .g-photos figure { margin: 0; position: relative; border-radius: var(--x-r2); overflow: hidden; border: 1px solid var(--x-line); aspect-ratio: 16 / 10; }
-      .g-photos img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--x-ease); }
-      .g-photos figure:hover img { transform: scale(1.03); }
-      .g-why { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px 32px; }
-      .g-cta-p a { color: #fff; font-weight: 600; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color .2s, text-decoration-color .2s; white-space: nowrap; }
-      .g-cta-p a:hover { color: #fff; text-decoration-color: rgba(255,255,255,.55); }
-      .g-other { text-align: center; padding: 40px 32px; border-radius: var(--x-r2); border: 1px solid var(--x-line); background: var(--x-card); }
-      .g-other .x-h2 { margin-bottom: 14px; }
-      .g-other p { color: #c4c4cb; line-height: 1.8; max-width: 820px; margin: 0 auto; }
-      .g-other a { color: #fff; font-weight: 600; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color .2s, text-decoration-color .2s; }
-      .g-other a:hover { color: #fff; text-decoration-color: rgba(255,255,255,.55); }
-      .g-revs .x-h2 { margin-bottom: 32px; }
-      @media (max-width: 920px) { .g-terms, .g-why { grid-template-columns: minmax(0,1fr); } }
+      .k-from { display: inline-block; line-height: 1.5; margin-top: 22px; padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(224,33,63,.45); background: rgba(200,16,46,.12); color: #e4e4e7; font-size: 15px; }
+      .k-from strong { font: 600 22px/1 var(--x-head); color: #fff; }
+      mark.ph { background: rgba(245,179,1,.12); color: inherit; border-bottom: 1px dashed rgba(245,179,1,.75); border-radius: 3px; padding: 0 2px; }
+      .k-head { max-width: 820px; margin-bottom: 32px; }
+      .k-head .x-h2 { margin: 0; }
+      .k-head p, .k-copy p { color: #c4c4cb; line-height: 1.75; margin-top: 14px; }
+      .k-copy { max-width: 820px; }
+      .k-note { color: var(--x-mute) !important; font-size: 14px; margin-top: 14px; }
+      .k-tbl { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--x-line); border-radius: var(--x-r2); background: radial-gradient(520px 260px at 0% 0%, rgba(200,16,46,.10), transparent 70%), var(--x-card); }
+      .k-tbl table { width: 100%; border-collapse: collapse; font-size: 15px; }
+      .k-tbl th { text-align: left; font: 600 14px/1.4 var(--x-head); letter-spacing: .01em; color: #fff; padding: 16px 20px; border-bottom: 2px solid var(--x-red); background: rgba(200,16,46,.08); white-space: nowrap; }
+      .k-tbl td { padding: 15px 20px; border-top: 1px solid var(--x-line); color: #d6d6db; line-height: 1.55; vertical-align: middle; }
+      .k-tbl tbody tr:first-child td { border-top: 0; }
+      .k-tbl tbody tr { transition: background .2s; }
+      .k-tbl tbody tr:hover { background: rgba(255,255,255,.025); }
+      .k-tbl td:first-child { color: #fff; font-weight: 500; }
+      .k-tbl--wide table { min-width: 760px; }
+      .k-tbl--mid table { min-width: 620px; }
+      .k-tbl--wide td:first-child { white-space: nowrap; }
+      .k-veh { display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+      .k-veh img { width: 92px; height: 40px; object-fit: contain; flex: none; }
+      .k-terms { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-top: 24px; }
+      .k-term { padding: 28px; border-radius: var(--x-r2); border: 1px solid var(--x-line); background: radial-gradient(420px 240px at 0% 0%, rgba(200,16,46,.12), transparent 70%), linear-gradient(160deg, #18181b 0%, #0f0f11 100%); transition: border-color .25s, transform .25s var(--x-ease); }
+      .k-term:hover { border-color: rgba(224,33,63,.45); transform: translateY(-3px); }
+      .k-term__code { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; font: 600 15px var(--x-head); color: #fff; background: rgba(200,16,46,.14); border: 1px solid rgba(224,33,63,.35); margin-bottom: 18px; }
+      .k-term h3 { font-size: 19px; margin-bottom: 10px; }
+      .k-term p { color: var(--x-mute); line-height: 1.7; }
+      .k-term p strong, .k-copy strong, .s-bul strong, .s-panel__copy strong, .x-faq strong { color: #fff; font-weight: 600; }
+      .s-step--plain::before { margin-bottom: 14px; }
+      .s-step--plain p { color: #d6d6db; }
+      .k-help { margin-top: 28px; color: #d6d6db; text-align: center; }
+      .k-help a { color: #fff; font-weight: 600; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color .2s, text-decoration-color .2s; white-space: nowrap; }
+      .k-help a:hover { color: #fff; text-decoration-color: rgba(255,255,255,.55); }
+      .k-veh-grid { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,.8fr); gap: 24px; align-items: stretch; }
+      .k-veh-grid .s-media { min-height: 0; }
+      .k-card { padding: clamp(28px, 4.5vw, 48px); border-radius: var(--x-r2); border: 1px solid var(--x-line); background: radial-gradient(620px 320px at 100% 0%, rgba(200,16,46,.16), transparent 70%), linear-gradient(160deg, #18181b 0%, #0f0f11 100%); }
+      .k-card .x-h2 { margin: 0 0 16px; }
+      .k-card p { color: #c4c4cb; line-height: 1.75; max-width: 820px; }
+      .k-card p a { color: #fff; font-weight: 600; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color .2s, text-decoration-color .2s; }
+      .k-card p a:hover { color: #fff; text-decoration-color: rgba(255,255,255,.55); }
+      .s-ap { color: inherit; }
+      a.s-ap:hover p { color: #fff; }
+      .s-ap--hub .s-ap__code { background: var(--x-red); border-color: var(--x-red); }
+      .x-cta__p a { white-space: nowrap; }
+      .x-faq summary h3 { font: inherit; margin: 0; }
+      .k-reviews .x-sechead { margin-bottom: 32px; }
+      .k-head p a, .k-note a, .k-tbl td a, .s-bul a, .k-help a { color: #fff; font-weight: 600; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color .2s, text-decoration-color .2s; }
+      .k-head p a:hover, .k-note a:hover, .k-tbl td a:hover, .s-bul a:hover, .k-help a:hover { color: #fff; text-decoration-color: rgba(255,255,255,.55); }
+      .k-tbl td a { white-space: nowrap; }
+      .k-tbl td strong { color: #fff; font-weight: 600; }
+      .k-veh-grid .s-media img { object-position: 62% 50%; }
+      @media (max-width: 920px) { .k-terms { grid-template-columns: minmax(0,1fr); } .k-veh-grid { grid-template-columns: minmax(0,1fr); } .k-veh-grid .s-media { aspect-ratio: 16 / 10; } }
       @media (max-width: 700px) {
-        .g-price { border-radius: 16px; font-size: 13px; }
-        .g-tbl { border-radius: var(--x-r); }
-        .g-tbl table { font-size: 14px; }
-        .g-tbl th { padding: 14px 16px; }
-        .g-tbl td { padding: 13px 16px; }
-        .g-veh img { width: 64px; }
-        .g-term { padding: 24px 22px; }
-        .g-photos { grid-template-columns: minmax(0,1fr); }
-        .g-other { padding: 32px 22px; }
-        .s-cta { padding-bottom: 56px; }
+        .k-tbl table { font-size: 14px; }
+        .k-tbl th { padding: 14px 16px; }
+        .k-tbl td { padding: 13px 16px; }
+        .k-term { padding: 24px 22px; }
+        .k-from { font-size: 14px; padding: 9px 16px; }
+        .k-from strong { font-size: 19px; }
+        .k-help { text-align: left; }
+        .k-tbl--veh table { min-width: 720px; }
+        section.s-cta[data-sec="cta"] { padding-bottom: 56px; }
       }
           /* Booking form (matches live BookingForm) */
       .x-field--ic { position: relative; }
@@ -1030,11 +1032,11 @@
         <div class="a-hero__media" aria-hidden="true"><img src="../../at-hero.jpg" alt="" width="2000" height="608" /></div>
         <div class="x-wrap a-hero__in s-hero__grid">
           <div>
-            <ol class="a-crumb" aria-label="Breadcrumb"><li><a href="../../index.html">Home</a></li><li><a href="../../airport-transfers-in-london/">Airport Transfers London</a></li><li aria-current="page">Gatwick</li></ol>
+            <ol aria-label="Breadcrumb" class="a-crumb"><li><a href="../../index.html">Home</a></li><li><a href="../../airport-transfers-in-london/">Airport Transfers London</a></li><li aria-current="page">Gatwick</li></ol>
             <h1>Gatwick Airport Transfers – Fixed-Fare Minicab to and from London <span class="x-hl">Gatwick</span></h1>
             <p class="s-hero__p">Kurv London runs Gatwick airport transfers between London Gatwick Airport and any address in London and the South East. Your driver tracks your flight, meets you in arrivals at the North or South Terminal with a name board, and drives you to your door at a price fixed when you book.</p>
             <p class="s-hero__p">Flying from another airport? See all our <a href="../../airport-transfers-in-london/">airport transfers in London</a>.</p>
-            <p class="g-price">Gatwick to central London from <b>£80</b> in a saloon <span aria-hidden="true">·</span> prices checked December 2026</p>
+            <p class="k-from">Gatwick to central London from <strong>£80</strong> in a saloon</p>
             <!-- Trustpilot rating: add the live Trustpilot widget here once the client sends the code (never hard-code a score) -->
             <span class="a-hero__rule" aria-hidden="true"></span>
           </div>
@@ -1123,12 +1125,12 @@
 
       <section class="x-sec" data-sec="times" style="padding-top:0">
         <div class="x-wrap">
-          <div class="g-head g-copy">
+          <div class="k-head">
             <span class="s-rule" aria-hidden="true"></span>
             <h2 class="x-h2">Airport Transfer from Gatwick to London: Journey Times</h2>
             <p>London Gatwick is about 30 miles south of central London, near Crawley in West Sussex. The drive from Gatwick to central London usually takes the M23 and A23, or the M25 for west and east London. Times below are typical outside rush hour; allow more on weekday mornings and Friday evenings.</p>
           </div>
-          <div class="g-tbl g-tbl--2" role="region" aria-label="Gatwick journey times" tabindex="0">
+          <div class="k-tbl " role="region" aria-label="Gatwick to table" tabindex="0">
             <table>
               <thead><tr><th scope="col">Gatwick to</th><th scope="col">Typical time by car</th></tr></thead>
               <tbody>
@@ -1144,18 +1146,18 @@
               </tbody>
             </table>
           </div>
-          <p class="g-after">Need somewhere not listed? Enter any UK address in the booking form for a fixed fare.</p>
+          <p class="k-note">Need somewhere not listed? Enter any UK address in the booking form for a fixed fare.</p>
         </div>
       </section>
 
       <section class="x-sec" data-sec="terminals" style="padding-top:0">
         <div class="x-wrap">
-          <div class="g-head g-copy">
+          <div class="k-head">
             <span class="s-rule" aria-hidden="true"></span>
             <h2 class="x-h2">London Gatwick Airport North and South Terminal: Where We Pick You Up</h2>
             <p>London Gatwick has two terminals, North and South. They are linked by a free shuttle train that takes about two minutes. Some airlines, including easyJet, fly from both, so add your flight number and we will send your driver to the right one.</p>
           </div>
-          <div class="g-tbl g-tbl--4" role="region" aria-label="Gatwick terminals" tabindex="0">
+          <div class="k-tbl k-tbl--wide" role="region" aria-label="Terminal table" tabindex="0">
             <table>
               <thead><tr><th scope="col">Terminal</th><th scope="col">Main airlines</th><th scope="col">Rail link</th><th scope="col">Where your driver meets you</th></tr></thead>
               <tbody>
@@ -1164,15 +1166,10 @@
               </tbody>
             </table>
           </div>
-          <div class="g-terms">
-            <div class="g-term">
-              <h3>Gatwick North Terminal Pickup</h3>
-              <p>Gatwick North Terminal handles most easyJet flights and a mix of long-haul airlines. It has no railway station of its own, so train passengers first take the shuttle to the South Terminal. With a transfer, your driver meets you right at North Terminal arrivals. <strong>Driver's tip:</strong> easyJet uses both terminals, so check the terminal on your booking the day before you fly.</p>
-            </div>
-            <div class="g-term">
-              <h3>Gatwick South Terminal Pickup</h3>
-              <p>Gatwick South Terminal is home to British Airways and many short-haul airlines, and it sits next to Gatwick railway station. Arrivals get busy when morning flights land together. <strong>Driver's tip:</strong> your 60 minutes of free waiting starts at landing, so there is no need to rush through passport control or baggage reclaim.</p>
-            </div>
+
+          <div class="k-terms">
+            <div class="k-term"><span class="k-term__code" aria-hidden="true">N</span><h3>Gatwick North Terminal Pickup</h3><p>Gatwick North Terminal handles most easyJet flights and a mix of long-haul airlines. It has no railway station of its own, so train passengers first take the shuttle to the South Terminal. With a transfer, your driver meets you right at North Terminal arrivals. <strong>Driver's tip:</strong> easyJet uses both terminals, so check the terminal on your booking the day before you fly.</p></div>
+            <div class="k-term"><span class="k-term__code" aria-hidden="true">S</span><h3>Gatwick South Terminal Pickup</h3><p>Gatwick South Terminal is home to British Airways and many short-haul airlines, and it sits next to Gatwick railway station. Arrivals get busy when morning flights land together. <strong>Driver's tip:</strong> your 60 minutes of free waiting starts at landing, so there is no need to rush through passport control or baggage reclaim.</p></div>
           </div>
         </div>
       </section>
@@ -1184,14 +1181,14 @@
           <div class="s-how__head">
             <h2 class="x-h2">Gatwick Airport Pickup: How Meet and Greet Works</h2>
           </div>
-          <div class="s-steps s-steps--5 g-steps">
-            <div class="s-step"><p>Book with your flight number and terminal. You get a confirmation email straight away.</p></div>
-            <div class="s-step"><p>Before you land, we send your driver's name, phone number and car details.</p></div>
-            <div class="s-step"><p>We track your flight and adjust the pickup to your real landing time.</p></div>
-            <div class="s-step"><p>Your driver waits in the arrivals hall of your terminal with a board showing your name.</p></div>
-            <div class="s-step"><p>Your driver helps with your bags and walks you to the car, parked a short walk away.</p></div>
-          </div>
-          <p class="g-help">Can't see your driver? Call <a href="tel:+442038765544">+44 20 3876 5544</a> or WhatsApp <a href="https://wa.me/442038765544" target="_blank" rel="noopener">+44 20 3876 5544</a> and we will guide you to them.</p>
+          <ol class="s-steps s-steps--5" style="list-style:none;margin:0;padding:0">
+            <li class="s-step s-step--plain"><p>Book with your flight number and terminal. You get a confirmation email straight away.</p></li>
+            <li class="s-step s-step--plain"><p>Before you land, we send your driver's name, phone number and car details.</p></li>
+            <li class="s-step s-step--plain"><p>We track your flight and adjust the pickup to your real landing time.</p></li>
+            <li class="s-step s-step--plain"><p>Your driver waits in the arrivals hall of your terminal with a board showing your name.</p></li>
+            <li class="s-step s-step--plain"><p>Your driver helps with your bags and walks you to the car, parked a short walk away.</p></li>
+          </ol>
+          <p class="k-help">Can't see your driver? Call <a href="tel:+442038765544">+44 20 3876 5544</a> or WhatsApp <a href="https://wa.me/442038765544" rel="noopener" target="_blank">+44 20 3876 5544</a> and we will guide you to them.</p>
         </div>
       </section>
 
@@ -1203,7 +1200,6 @@
               <h2 class="x-h2">Minicab to Gatwick Airport for Your Flight</h2>
               <p>We also take you to Gatwick from your home, hotel or office. Many Gatwick flights leave before 7am, when trains are less frequent, so a pre-booked car is often the easiest way to make check-in. We suggest a pickup time based on your terminal, the time of day and whether you are checking bags. As a guide, most airlines ask you to arrive 2 hours before short-haul flights and 3 hours before long-haul.</p>
               <p>Your driver drops you right outside departures at the North or South Terminal forecourt.</p>
-              <a class="x-btn x-btn--red x-btn--lg" href="#book">Book Now</a>
             </div>
             <div class="s-panel__media"><img src="../../at-ideal.jpg" alt="Aircraft wing over the runway at dusk" width="900" height="1040" loading="lazy" /></div>
           </div>
@@ -1227,12 +1223,12 @@
 
       <section class="x-sec" data-sec="compare" style="padding-top:0">
         <div class="x-wrap">
-          <div class="g-head g-copy">
+          <div class="k-head">
             <span class="s-rule" aria-hidden="true"></span>
             <h2 class="x-h2">Gatwick Minicab, Black Cab, Train or Coach: Which Suits You?</h2>
             <p>There are three main ways to make the trip into town. The right airport transfer from Gatwick to London depends on your group, your luggage and where you are staying.</p>
           </div>
-          <div class="g-tbl g-tbl--3" role="region" aria-label="Ways to travel from Gatwick" tabindex="0">
+          <div class="k-tbl k-tbl--mid" role="region" aria-label="You are table" tabindex="0">
             <table>
               <thead><tr><th scope="col">You are</th><th scope="col">Best option</th><th scope="col">Why</th></tr></thead>
               <tbody>
@@ -1246,44 +1242,47 @@
               </tbody>
             </table>
           </div>
-          <p class="g-after">App-based rides and a black cab from the rank are other options, but app prices can rise when several flights land at once and black cabs are metered. A pre-booked fare is fixed before you fly.</p>
-          <!-- Blog link "choosing the best way to the airport" goes here once the post exists -->
+          <div class="k-copy"><p>App-based rides and a black cab from the rank are other options, but app prices can rise when several flights land at once and black cabs are metered. A pre-booked fare is fixed before you fly.</p></div>
         </div>
       </section>
 
       <section class="x-sec" data-sec="vehicles" style="padding-top:0">
         <div class="x-wrap">
-          <div class="g-head">
+          <div class="k-head">
             <span class="s-rule" aria-hidden="true"></span>
             <h2 class="x-h2">Choose Your Vehicle</h2>
           </div>
-          <div class="g-tbl g-tbl--4" role="region" aria-label="Vehicles" tabindex="0">
+          <div class="k-veh-grid">
+            <div>
+          <div class="k-tbl k-tbl--mid k-tbl--veh" role="region" aria-label="Vehicle table" tabindex="0">
             <table>
               <thead><tr><th scope="col">Vehicle</th><th scope="col">Passengers</th><th scope="col">Large suitcases</th><th scope="col">Best for</th></tr></thead>
               <tbody>
-                <tr><td><span class="g-veh"><img src="../../fleet-saloon-hd.png" alt="Kurv London saloon" width="1120" height="370" loading="lazy" />Saloon</span></td><td>Up to 3</td><td>2</td><td>Solo travellers and couples</td></tr>
-                <tr><td><span class="g-veh"><img src="../../fleet-mpv-hd.png" alt="Kurv London mpv" width="1120" height="435" loading="lazy" />MPV</span></td><td>Up to 5</td><td>4</td><td>Families and small groups</td></tr>
-                <tr><td><span class="g-veh"><img src="../../fleet-minibus12-hd.png" alt="Kurv London 12-seat minibus" width="1120" height="495" loading="lazy" />12-seat minibus</span></td><td>Up to 12</td><td>Plenty of luggage space</td><td>Groups, teams, weddings</td></tr>
-                <tr><td><span class="g-veh"><img src="../../fleet-minibus16-hd.png" alt="Kurv London 16-seat minibus" width="1120" height="458" loading="lazy" />16-seat minibus</span></td><td>Up to 16</td><td>Large luggage capacity</td><td>Large groups and corporate travel</td></tr>
+                <tr><td><span class="k-veh"><img src="../../fleet-saloon-hd.png" alt="" width="1120" height="370" loading="lazy" />Saloon</span></td><td>Up to 3</td><td><strong>2</strong></td><td>Solo travellers and couples</td></tr>
+                <tr><td><span class="k-veh"><img src="../../fleet-executive-hd.png" alt="" width="1120" height="370" loading="lazy" />Executive Saloon</span></td><td>Up to 3</td><td><strong>2</strong></td><td>Business travel and executives</td></tr>
+                <tr><td><span class="k-veh"><img src="../../fleet-mpv-hd.png" alt="" width="1120" height="435" loading="lazy" />MPV</span></td><td>Up to 5</td><td><strong>4</strong></td><td>Families and small groups</td></tr>
+                <tr><td><span class="k-veh"><img src="../../fleet-execmpv-hd.png" alt="" width="1120" height="439" loading="lazy" />Executive MPV</span></td><td>Up to 6</td><td><strong>6</strong></td><td>Premium group and corporate travel</td></tr>
+                <tr><td><span class="k-veh"><img src="../../fleet-mpv8-hd.png" alt="" width="1120" height="424" loading="lazy" />MPV8 Minibus</span></td><td>Up to 8</td><td><strong>6</strong></td><td>Larger families and groups</td></tr>
+                <tr><td><span class="k-veh"><img src="../../fleet-minibus12-hd.png" alt="" width="1120" height="495" loading="lazy" />12-seat minibus</span></td><td>Up to 12</td><td><strong>Plenty of luggage space</strong></td><td>Groups, teams, weddings</td></tr>
+                <tr><td><span class="k-veh"><img src="../../fleet-minibus16-hd.png" alt="" width="1120" height="458" loading="lazy" />16-seat minibus</span></td><td>Up to 16</td><td><strong>Large luggage capacity</strong></td><td>Large groups and corporate travel</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="g-after">Child seats and booster seats are available free on request in our MPVs (not in saloons).</p>
-          <div class="g-photos">
-            <figure><img src="../../at-about.jpg" alt="Kurv London driver holding a name board in Gatwick North Terminal arrivals" width="1000" height="667" loading="lazy" /></figure>
-            <figure><img src="../../airport-transfers-s.jpg" alt="Kurv London MPV at London Gatwick Airport South Terminal" width="1207" height="880" loading="lazy" /></figure>
+              <div class="k-copy"><p>Child seats and booster seats are available free on request in our MPVs (not in saloons).</p></div>
+            </div>
+            <div class="s-media"><img src="../../airport-transfers-s.jpg" alt="Kurv London MPV at London Gatwick Airport South Terminal" width="1207" height="880" loading="lazy" /></div>
           </div>
         </div>
       </section>
 
-      <section class="x-sec" data-sec="a2a" style="padding-top:0">
+      <section class="x-sec" data-sec="connect" style="padding-top:0">
         <div class="x-wrap">
-          <div class="g-head g-copy">
+          <div class="k-head">
             <span class="s-rule" aria-hidden="true"></span>
             <h2 class="x-h2">Gatwick to Heathrow and Other Airport Transfers</h2>
             <p>Connecting between airports? We run direct transfers from Gatwick to every London airport. Leave plenty of time between flights, as the M25 can be slow.</p>
           </div>
-          <div class="g-tbl g-tbl--2" role="region" aria-label="Airport-to-airport transfers" tabindex="0">
+          <div class="k-tbl " role="region" aria-label="Route table" tabindex="0">
             <table>
               <thead><tr><th scope="col">Route</th><th scope="col">Typical time</th></tr></thead>
               <tbody>
@@ -1298,28 +1297,62 @@
         </div>
       </section>
 
-      <section class="x-sec" data-sec="safety" style="padding-top:0">
-        <div class="x-wrap">
-          <div class="s-ideal__card">
-            <span class="s-rule" aria-hidden="true"></span>
-            <h2 class="x-h2" style="margin-bottom:24px">How to Book a Gatwick Minicab Safely</h2>
-            <ul class="s-bul g-why">
+      <section class="x-sec" data-sec="safely" style="padding-top:0">
+        <div class="x-wrap s-ideal">
+          <div>
+            <h2 class="x-h2">How to Book a Gatwick Minicab Safely</h2>
+            <div class="s-ideal__card">
+              <ul class="s-bul">
                 <li><strong>Only use a licensed operator.</strong> Check any company on the TfL licence checker. Ours is 010281.</li>
                 <li><strong>Know the price first.</strong> A fixed fare at booking means no surprises at the end.</li>
                 <li><strong>Never accept a ride from someone approaching you in arrivals.</strong> Licensed private hire drivers only collect passengers who have booked.</li>
                 <li><strong>Check your driver's details.</strong> You get a name, phone number and car registration before pickup.</li>
-            </ul>
+              </ul>
+              <a class="x-btn x-btn--red x-btn--lg" href="#book">Book Now</a>
+            </div>
           </div>
+          <div class="s-media"><img src="../../about-us-car-1.jpg" alt="Kurv London private hire car outside a London hotel" width="898" height="1100" loading="lazy" /></div>
         </div>
       </section>
 
-      <section class="x-sec g-revs" id="reviews" data-sec="reviews" style="padding-top:0">
+      <section class="x-sec k-reviews" data-sec="reviews" style="padding-top:0">
         <div class="x-wrap">
-          <h2 class="x-h2">What Our Gatwick Passengers Say</h2>
+          <div class="x-sechead">
+            <div><span class="s-rule" aria-hidden="true"></span><h2 class="x-h2">What Our Gatwick Passengers Say</h2></div>
+          </div>
           <!-- Trustpilot widget: add the live Trustpilot widget code here when the client supplies it (never hard-code a score or review count) -->
           <div class="x-elfsight" id="elfsight-reviews">
             <!-- Elfsight All-in-One Reviews | All Reviews -->
             <div class="elfsight-app-44ac390c-22c5-45c2-b089-bbe64c9de49e"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="x-sec s-cta" data-sec="cta" style="padding-top:0">
+        <div class="x-wrap">
+          <div class="x-cta">
+            <h2 class="x-cta__title">Book Your Gatwick Airport Transfers Today</h2>
+            <p class="x-cta__p">Get your fixed fare in under two minutes. Book online, call <a href="tel:+442038765544">+44 20 3876 5544</a>, WhatsApp <a href="https://wa.me/442038765544" rel="noopener" target="_blank">+44 20 3876 5544</a> or email <a href="mailto:info@kurvlondon.com">info@kurvlondon.com</a>.</p>
+            <div class="x-cta__btns">
+              <a class="x-btn x-btn--red x-btn--lg" href="#book">Book Now</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="x-sec" data-sec="others" style="padding-top:0">
+        <div class="x-wrap">
+          <div class="s-center">
+            <h2 class="x-h2">Other London Airport Transfers</h2>
+            <p class="x-lead">Flying from somewhere else? See our <a class="s-link" href="../../airport-transfers-in-london/heathrow/">Heathrow airport transfers</a>, <a class="s-link" href="../../airport-transfers-in-london/stansted/">Stansted airport transfers</a>, <a class="s-link" href="../../airport-transfers-in-london/luton/">Luton airport transfers</a>, <a class="s-link" href="../../airport-transfers-in-london/london-city/">London City airport transfers</a> and <a class="s-link" href="../../airport-transfers-in-london/southend/">Southend airport transfers</a>, or view all <a class="s-link" href="../../airport-transfers-in-london/">airport transfers in London</a>.</p>
+          </div>
+          <div class="s-airports">
+            <a class="s-ap" href="../../airport-transfers-in-london/heathrow/"><span class="s-ap__code">LHR</span><p>Heathrow airport transfers</p></a>
+            <a class="s-ap" href="../../airport-transfers-in-london/stansted/"><span class="s-ap__code">STN</span><p>Stansted airport transfers</p></a>
+            <a class="s-ap" href="../../airport-transfers-in-london/luton/"><span class="s-ap__code">LTN</span><p>Luton airport transfers</p></a>
+            <a class="s-ap" href="../../airport-transfers-in-london/london-city/"><span class="s-ap__code">LCY</span><p>London City airport transfers</p></a>
+            <a class="s-ap" href="../../airport-transfers-in-london/southend/"><span class="s-ap__code">SEN</span><p>Southend airport transfers</p></a>
+            <a class="s-ap s-ap--hub" href="../../airport-transfers-in-london/"><span class="s-ap__code">ALL</span><p>Airport transfers in London</p></a>
           </div>
         </div>
       </section>
@@ -1345,27 +1378,6 @@
             <details><summary><h3>Can you take a large group from Gatwick?</h3></summary><p>Yes. Our 12-seat and 16-seat minibuses carry the whole group and luggage in one vehicle, with one fixed fare.</p></details>
             <details><summary><h3>Do you run Gatwick transfers at night?</h3></summary><p>Yes. We run 24/7, including first departures before 6am and late-night arrivals when trains are limited.</p></details>
             <details><summary><h3>Are your Gatwick drivers licensed?</h3></summary><p>Yes. Every driver holds a TfL private hire driver licence, which includes an enhanced DBS check. Kurv London operates under TfL operator licence 010281.</p></details>
-          </div>
-        </div>
-      </section>
-
-      <section class="x-sec s-cta" data-sec="cta" style="padding-top:0">
-        <div class="x-wrap">
-          <div class="x-cta">
-            <h2 class="x-cta__title">Book Your Gatwick Airport Transfers Today</h2>
-            <p class="x-cta__p g-cta-p">Get your fixed fare in under two minutes. Book online, call <a href="tel:+442038765544">+44 20 3876 5544</a>, WhatsApp <a href="https://wa.me/442038765544" target="_blank" rel="noopener">+44 20 3876 5544</a> or email <a href="mailto:info@kurvlondon.com">info@kurvlondon.com</a>.</p>
-            <div class="x-cta__btns">
-              <a class="x-btn x-btn--red x-btn--lg" href="#book">Book Now</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="x-sec" data-sec="other" style="padding-top:0">
-        <div class="x-wrap">
-          <div class="g-other">
-            <h2 class="x-h2">Other London Airport Transfers</h2>
-            <p>Flying from somewhere else? See our <a href="../../airport-transfers-in-london/heathrow/">Heathrow airport transfers</a>, <a href="../../airport-transfers-in-london/stansted/">Stansted airport transfers</a>, <a href="../../airport-transfers-in-london/luton/">Luton airport transfers</a>, <a href="../../airport-transfers-in-london/london-city/">London City airport transfers</a> and <a href="../../airport-transfers-in-london/southend/">Southend airport transfers</a>, or view all <a href="../../airport-transfers-in-london/">airport transfers in London</a>.</p>
           </div>
         </div>
       </section>

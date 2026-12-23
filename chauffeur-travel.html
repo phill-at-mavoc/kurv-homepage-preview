@@ -745,6 +745,57 @@
     </style>
     <!-- /polish:head -->
   <style>/* six:wire */ .x-mx__all { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; padding: 14px 14px 4px; border-top: 1px solid var(--x-line); color: #d6d6db; font: 600 13.5px/1.3 var(--x-head); white-space: nowrap; } .x-mx__all svg { color: var(--x-red2); transition: transform .2s var(--x-ease); } .x-mx__all:hover { color: #fff; } .x-mx__all:hover svg { transform: translateX(3px); }</style>
+<style>/* chauffeur fleet (homepage Fleet Highlights tabs) */
+      .x-vcard { position: relative; display: grid; border-radius: 28px; border: 1px solid var(--x-line); background: radial-gradient(700px 360px at 72% 80%, rgba(255,255,255,.05), transparent 70%), linear-gradient(160deg, #18181b, #0e0e10); overflow: hidden; }
+      /* fleet */
+      .x-fleet { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 20px; align-items: stretch; }
+      .x-vtabs { display: flex; flex-direction: column; gap: 2px; padding: 8px; background: #111113; border: 1px solid var(--x-line); border-radius: 24px; }
+      .x-vtabs button { flex: 1 1 0; display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; padding: 6px 16px; border: 0; border-radius: 14px; background: none; color: var(--x-mute); font: 500 15px/1 var(--x-body); text-align: left; cursor: pointer; white-space: nowrap; transition: background .25s var(--x-ease), color .25s var(--x-ease); }
+      .x-vtabs button { position: relative; }
+      .x-vtabs button + button::before { content: ""; position: absolute; left: 16px; right: 16px; top: -1px; height: 1px; background: linear-gradient(90deg, rgba(200,16,46,.55), rgba(255,255,255,.08) 55%, transparent); pointer-events: none; }
+      .x-vtabs button[aria-selected="true"]::before, .x-vtabs button[aria-selected="true"] + button::before { opacity: 0; }
+      .x-vt { display: flex; flex-direction: column; gap: 4px; }
+      .x-vt__n { font: 600 15px/1.15 var(--x-body); }
+      .x-vt__m { font: 400 12px/1.2 var(--x-body); color: rgba(255,255,255,.42); }
+      .x-vtabs button[aria-selected="true"] .x-vt__m { color: rgba(11,11,12,.6); }
+      .x-vtabs button::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); opacity: 0; transition: opacity .2s; }
+      .x-vtabs button[aria-selected="true"]::after { opacity: 1; }
+      .x-fleet .x-vpanel { grid-template-columns: 1fr; gap: 8px; padding: 40px 44px 44px; }
+      .x-fleet .x-vstage { order: -1; min-height: 290px; padding-bottom: 34px; }
+      .x-fleet .x-vstage img { max-width: 640px; max-height: 260px; }
+      .x-fleet .x-vinfo { display: grid; grid-template-columns: 1fr auto; column-gap: 32px; align-items: end; }
+      .x-fleet .x-vinfo h3, .x-fleet .x-videal { grid-column: 1 / -1; }
+      .x-fleet .x-vspecs { margin-top: 22px; }
+      .x-fleet .x-vbtns { margin-top: 0; }
+      @media (max-width: 1023px) { .x-fleet .x-vinfo { grid-template-columns: 1fr; } .x-fleet .x-vbtns { margin-top: 24px; } }
+      .x-fleetbar { display: none; }
+      @media (max-width: 700px) {
+        .x-fleet .x-vtabs, .x-fleet .x-vnav { display: none; }
+        .x-fleet .x-vcard { display: flex; gap: 16px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; background: none; border: 0; border-radius: 0; overscroll-behavior-x: contain; }
+        .x-fleet .x-vcard::-webkit-scrollbar { display: none; }
+        .x-fleet .x-vpanel { grid-area: auto; flex: 0 0 86%; visibility: visible; opacity: 1; scroll-snap-align: start; border: 1px solid var(--x-line); border-radius: 24px; background: radial-gradient(500px 260px at 70% 30%, rgba(255,255,255,.05), transparent 70%), linear-gradient(160deg, #18181b, #0e0e10); transition: none; }
+        .x-fleet .x-vinfo, .x-fleet .x-vstage img { transform: none; opacity: 1; }
+        .x-fleetbar { display: block; }
+        .x-fleet .x-vpanel .x-vstage { min-height: 150px; padding-bottom: 20px; }
+        .x-fleet .x-vpanel .x-vstage img { max-height: 140px; }
+        .x-fleet .x-vspecs span { font-size: 10px; letter-spacing: .06em; }
+        .x-fleet .x-vbtns { flex-direction: column; align-items: stretch; gap: 4px; }
+        .x-fleet .x-vbtns .x-btn { justify-content: center; }
+      }
+      @media (max-width: 700px) { .x-fleet { grid-template-columns: 1fr; gap: 0; } .x-fleet .x-vpanel { padding: 24px; } .x-fleet .x-vstage { min-height: 200px; } .x-fleet .x-vstage img { max-height: 190px; } }
+      .x-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .x-vnav { position: absolute; top: 20px; right: 20px; z-index: 3; display: flex; align-items: center; gap: 10px; color: var(--x-mute); font: 500 13px/1 var(--x-body); }
+      .x-vnav button { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--x-line2); background: rgba(17,17,19,.8); color: #fff; cursor: pointer; }
+      .x-vnav button:hover { border-color: #fff; }
+      .x-vnav svg { width: 18px; height: 18px; }
+      .x-vtabs button:hover { color: #fff; }
+      .x-vtabs button[aria-selected="true"] { background: #fff; color: #0b0b0c; }
+      /* 3 vehicles: tabs sit in one row above the card instead of a tall column */
+      .k-chfleet .x-fleet { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      .k-chfleet .x-vtabs { flex-direction: row; }
+      .k-chfleet .x-vtabs button { min-height: 64px; padding: 10px 20px; }
+      .k-chfleet .x-vtabs button + button::before { left: -1px; right: auto; top: 14px; bottom: 14px; width: 1px; height: auto; background: linear-gradient(180deg, transparent, rgba(200,16,46,.55), transparent); }
+</style>
 </head>
   <body>
     <!-- polish:loader --><div class="x-loader" id="x-loader" aria-hidden="true"><div class="x-loader__in"><img src="kurv-logo.png" alt="" width="149" height="28" /><span class="x-loader__bar"></span></div></div><!-- /polish:loader -->
@@ -790,6 +841,7 @@
             <span class="a-hero__rule" aria-hidden="true"></span>
           </div>
           <form class="x-book" id="book" action="book-a-ride.html" method="get" aria-label="Get a fixed price" novalidate>
+            <input type="hidden" name="fleet" value="chauffeur" />
             <h2 style="margin-bottom:16px">Get a fixed price</h2>
             <div class="x-tabs" role="tablist">
               <button type="button" role="tab" aria-selected="true" data-mode="oneway">One way</button>
@@ -930,6 +982,69 @@
             </div>
           </div>
           <div class="s-media"><img src="chauffeur-travel-ideal.jpg" alt="Chauffeur at the wheel of a car" width="474" height="738" loading="lazy" /></div>
+        </div>
+      </section>
+
+      <section class="x-sec k-chfleet" id="fleet" data-sec="fleet" style="padding-top:0">
+        <div class="x-wrap">
+          <div class="x-sechead">
+            <div><p class="x-eyebrow"><b>Chauffeur fleet</b></p><h2 class="x-h2" style="margin-top:10px">Our Chauffeur Vehicles</h2><p class="x-lead">Chauffeur journeys are available in our Executive Saloon, Executive MPV and Luxury Saloon.</p></div>
+          </div>
+          <div class="x-fleet">
+          <div class="x-vtabs" role="tablist" aria-label="Vehicle type" id="vtabs" aria-orientation="vertical">
+            <button type="button" role="tab" id="vt-exec" aria-controls="vp-exec" aria-selected="true"><span class="x-vt"><span class="x-vt__n">Executive Saloon</span><span class="x-vt__m">3 passengers · 2 cases</span></span></button>
+            <button type="button" role="tab" id="vt-execmpv" aria-controls="vp-execmpv" aria-selected="false" tabindex="-1"><span class="x-vt"><span class="x-vt__n">Executive MPV</span><span class="x-vt__m">6 passengers · 6 cases</span></span></button>
+            <button type="button" role="tab" id="vt-lux" aria-controls="vp-lux" aria-selected="false" tabindex="-1"><span class="x-vt"><span class="x-vt__n">Luxury Saloon</span><span class="x-vt__m">3 passengers · 2 cases</span></span></button>
+          </div>
+          <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+            <symbol id="i-pax" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+            <symbol id="i-case" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="14" rx="2"/><path d="M9.5 6V3.5h5V6M10 10v6M14 10v6"/></symbol>
+            <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2M4 13h16"/></symbol>
+          </svg>
+          <div class="x-vcard">
+            <div class="x-vnav"><span id="vcount">1 / 3</span><button type="button" id="vprev" aria-label="Previous vehicle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" id="vnext" aria-label="Next vehicle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div>
+            <div class="x-vpanel is-active" role="tabpanel" id="vp-exec" aria-labelledby="vt-exec" tabindex="0">
+              <div class="x-vinfo">
+                <h3>Executive Saloon</h3>
+                <p class="x-videal">Mercedes-Benz E-Class, BMW 5 Series</p>
+                <ul class="x-vspecs">
+                  <li><svg><use href="#i-pax"/></svg><b>03</b><span>Passengers</span></li>
+                  <li><svg><use href="#i-case"/></svg><b>02</b><span>Luggage</span></li>
+                  <li><svg><use href="#i-bag"/></svg><b>02</b><span>Hand carry</span></li>
+                </ul>
+                <div class="x-vbtns"><a class="x-btn x-btn--red" href="?vehicle=executive-saloon&amp;fleet=chauffeur#book" data-vehicle="executive-saloon">Book this vehicle</a><a class="x-btn x-ghost" href="our-fleet.html">View Our Fleet</a></div>
+              </div>
+              <div class="x-vstage"><img src="fleet-executive-hd.png" alt="Executive saloon" width="1120" height="342" /></div>
+            </div>
+            <div class="x-vpanel" role="tabpanel" id="vp-execmpv" aria-labelledby="vt-execmpv" tabindex="0">
+              <div class="x-vinfo">
+                <h3>Executive MPV</h3>
+                <p class="x-videal">Mercedes Benz Vito or Similar</p>
+                <ul class="x-vspecs">
+                  <li><svg><use href="#i-pax"/></svg><b>06</b><span>Passengers</span></li>
+                  <li><svg><use href="#i-case"/></svg><b>06</b><span>Luggage</span></li>
+                  <li><svg><use href="#i-bag"/></svg><b>06</b><span>Hand carry</span></li>
+                </ul>
+                <div class="x-vbtns"><a class="x-btn x-btn--red" href="?vehicle=executive-mpv&amp;fleet=chauffeur#book" data-vehicle="executive-mpv">Book this vehicle</a><a class="x-btn x-ghost" href="our-fleet.html">View Our Fleet</a></div>
+              </div>
+              <div class="x-vstage"><img src="fleet-execmpv-hd.png" alt="Executive MPV" width="1120" height="406" loading="lazy" /></div>
+            </div>
+            <div class="x-vpanel" role="tabpanel" id="vp-lux" aria-labelledby="vt-lux" tabindex="0">
+              <div class="x-vinfo">
+                <h3>Luxury Saloon</h3>
+                <p class="x-videal">Mercedes-Benz S-Class</p>
+                <ul class="x-vspecs">
+                  <li><svg><use href="#i-pax"/></svg><b>03</b><span>Passengers</span></li>
+                  <li><svg><use href="#i-case"/></svg><b>02</b><span>Luggage</span></li>
+                  <li><svg><use href="#i-bag"/></svg><b>02</b><span>Hand carry</span></li>
+                </ul>
+                <div class="x-vbtns"><a class="x-btn x-btn--red" href="?vehicle=luxury-saloon&amp;fleet=chauffeur#book" data-vehicle="luxury-saloon">Book this vehicle</a><a class="x-btn x-ghost" href="our-fleet.html">View Our Fleet</a></div>
+              </div>
+              <div class="x-vstage"><img src="fleet-luxury-hd.png" alt="Luxury saloon" width="1120" height="329" loading="lazy" /></div>
+            </div>
+          </div>
+          </div>
+          <div class="x-svcbar x-fleetbar" aria-hidden="true"><span id="fleet-bar"></span></div>
         </div>
       </section>
 
@@ -1105,6 +1220,47 @@ function loopW(){return orig[orig.length-1].offsetLeft+orig[orig.length-1].offse
 function tick(t){if(last&&!paused&&vis&&!document.hidden){x+=SPEED*Math.min(t-last,64)/1000;var w=loopW();if(w>0&&x>=w)x-=w;wrap.style.transform="translate3d("+(-x)+"px,0,0)";}last=t;requestAnimationFrame(tick);}
 requestAnimationFrame(tick);return true;}
 if(start())return;var n=0,iv=setInterval(function(){if(start()||++n>200)clearInterval(iv);},300);})();</script>
+<script>(function(){
+        var vtabs = Array.prototype.slice.call(document.querySelectorAll("#vtabs [role=tab]"));
+        function selectVehicle(tab, focus) {
+          vtabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute("aria-selected", on);
+            t.tabIndex = on ? 0 : -1;
+            document.getElementById(t.getAttribute("aria-controls")).classList.toggle("is-active", on);
+          });
+          if (focus) tab.focus();
+          var idx = vtabs.indexOf(tab);
+          vcount.textContent = (idx + 1) + " / " + vtabs.length;
+        }
+        var vcount = document.getElementById("vcount");
+        var vrail = document.querySelector(".x-fleet .x-vcard"), vbar = document.getElementById("fleet-bar");
+        function paintFleet() {
+          var max = vrail.scrollWidth - vrail.clientWidth, vis = vrail.clientWidth / vrail.scrollWidth;
+          var p = max > 0 ? vrail.scrollLeft / max : 1;
+          vbar.style.transform = "scaleX(" + Math.min(1, vis + (1 - vis) * p) + ")";
+        }
+        vrail.addEventListener("scroll", paintFleet, { passive: true });
+        window.addEventListener("resize", paintFleet);
+        paintFleet();
+        function stepVehicle(d) {
+          var cur = vtabs.findIndex(function (t) { return t.getAttribute("aria-selected") === "true"; });
+          selectVehicle(vtabs[(cur + d + vtabs.length) % vtabs.length], false);
+        }
+        document.getElementById("vprev").addEventListener("click", function () { stepVehicle(-1); });
+        document.getElementById("vnext").addEventListener("click", function () { stepVehicle(1); });
+        vtabs.forEach(function (t, i) {
+          t.addEventListener("click", function () { selectVehicle(t, false); });
+          t.addEventListener("keydown", function (e) {
+            var n = null;
+            if (e.key === "ArrowRight" || e.key === "ArrowDown") n = vtabs[(i + 1) % vtabs.length];
+            else if (e.key === "ArrowLeft" || e.key === "ArrowUp") n = vtabs[(i - 1 + vtabs.length) % vtabs.length];
+            else if (e.key === "Home") n = vtabs[0];
+            else if (e.key === "End") n = vtabs[vtabs.length - 1];
+            if (n) { e.preventDefault(); selectVehicle(n, true); }
+          });
+        });
+})();</script>
 <!-- polish:js --><script>(function(){
 var L=document.getElementById("x-loader"),t0=Date.now();
 function done(){if(!L||L.classList.contains("is-done"))return;var w=Math.max(0,350-(Date.now()-t0));setTimeout(function(){L.classList.add("is-done");setTimeout(function(){L&&L.remove();},600);},w);}
@@ -1127,7 +1283,7 @@ els.forEach(function(e){io.observe(e);});
 .x-vchip button{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:17px;line-height:1;cursor:pointer}
 .x-vchip button:hover{background:rgba(255,255,255,.2)}
 </style><script>(function(){
-var V={"saloon-cars":"Saloon Car","electric-saloon":"Electric Saloon","executive-saloon":"Executive Saloon","luxury-saloon":"Luxury Saloon","mpv":"MPV","mpv-plus":"MPV8 Minibus","executive-mpv":"Executive MPV","12-seater-minibuses":"12-Seater Minibuses","16-seater-minibuses":"16-Seater Minibuses"},RV={saloon:"saloon-cars",mpv8:"mpv-plus",m16:"16-seater-minibuses"};
+var V={"executive-saloon":"Executive Saloon","executive-mpv":"Executive MPV","luxury-saloon":"Luxury Saloon"}/* chauffeur page: only the chauffeur fleet */,RV={saloon:"saloon-cars",mpv8:"mpv-plus",m16:"16-seater-minibuses"};
 var f=document.getElementById("book");if(!f||f.tagName!=="FORM")f=null;var hid,chip;
 function setV(id){if(!f)return;if(!id||!V[id])id="";hid.value=id;hid.disabled=!id;chip.hidden=!id;chip.querySelector("b").textContent=id?V[id]:"";}
 window.kurvSetVehicle=setV;
