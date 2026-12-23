@@ -781,7 +781,7 @@
         </nav>
         <div class="x-hactions">
           <a class="x-btn x-chat" href="https://wa.me/442038765544" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.5 6.5 0 0 0 1.4 3.4 14.6 14.6 0 0 0 5.6 4.9c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.3ZM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8ZM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.6 1.4A11.8 11.8 0 0 0 20.5 3.5Z"/></svg><span class="x-chat-text">Chat<span class="x-chat-more"> with us</span></span></a>
-          <a class="x-btn x-btn--red" href="#" data-toast>Book Now</a>
+          <a class="x-btn x-btn--red" href="../../index.html#book">Book Now</a>
           <button class="x-burger" type="button" aria-label="Menu" aria-expanded="false" id="burger"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
         </div>
       </div>
@@ -870,7 +870,7 @@
             <a class="x-foot2__ci" href="mailto:info@kurvlondon.com"><span class="i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span><small>Email</small>info@kurvlondon.com</span></a>
             <address class="x-foot2__ci"><span class="i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span><small>Address</small>450 Bath Road, London, UB7 0EB</span></address>
             <a class="x-foot2__ci" href="https://wa.me/442038765544" target="_blank" rel="noopener"><span class="i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg></span><span><small>Chat with us</small>WhatsApp +44 20 3876 5544</span></a>
-            <div class="x-foot2__btns"><a class="x-btn x-btn--red" href="#" data-toast>Book a Ride</a><a class="x-btn" href="tel:02038765544">Call Now</a></div>
+            <div class="x-foot2__btns"><a class="x-btn x-btn--red" href="../../index.html#book">Book a Ride</a><a class="x-btn" href="tel:02038765544">Call Now</a></div>
           </div>
         </div>
         <div class="x-foot2__links">
@@ -1006,5 +1006,41 @@ var groups=new Map();els.forEach(function(e){var p=e.parentElement,i=groups.get(
 var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("is-in");io.unobserve(x.target);}});},{rootMargin:"0px 0px -8% 0px",threshold:.08});
 els.forEach(function(e){io.observe(e);});
 })();</script><!-- /polish:js -->
+
+<!-- links:js --><style>
+#book{scroll-margin-top:96px}
+.x-vchip{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:6px 6px 6px 14px;border:1px solid rgba(224,33,63,.45);background:rgba(200,16,46,.12);border-radius:999px;font-size:13px;line-height:1.3;color:#d6d6db}
+.x-vchip[hidden]{display:none}
+.x-vchip b{color:#fff;font-weight:600}
+.x-vchip button{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:17px;line-height:1;cursor:pointer}
+.x-vchip button:hover{background:rgba(255,255,255,.2)}
+</style><script>(function(){
+var V={"saloon-cars":"Saloon Car","electric-saloon":"Electric Saloon","executive-saloon":"Executive Saloon","luxury-saloon":"Luxury Saloon","mpv":"MPV","mpv-plus":"MPV8 Minibus","executive-mpv":"Executive MPV","12-seater-minibuses":"12-Seater Minibuses","16-seater-minibuses":"16-Seater Minibuses"},RV={saloon:"saloon-cars",mpv8:"mpv-plus",m16:"16-seater-minibuses"};
+var f=document.getElementById("book");if(!f||f.tagName!=="FORM")f=null;var hid,chip;
+function setV(id){if(!f)return;if(!id||!V[id])id="";hid.value=id;hid.disabled=!id;chip.hidden=!id;chip.querySelector("b").textContent=id?V[id]:"";}
+window.kurvSetVehicle=setV;
+if(f){hid=document.createElement("input");hid.type="hidden";hid.name="vehicle";hid.id="f-vehicle";hid.disabled=true;
+chip=document.createElement("div");chip.className="x-vchip";chip.id="f-vchip";chip.hidden=true;
+chip.innerHTML='<span>Vehicle: <b></b></span><button type="button" aria-label="Remove vehicle">\u00d7</button>';
+var sb=f.querySelector('button[type="submit"]');f.insertBefore(hid,sb);f.insertBefore(chip,sb);
+chip.querySelector("button").addEventListener("click",function(){setV("");});}
+function routeVeh(){var t=document.querySelector('[data-veh-tab][aria-selected="true"]');return t?RV[t.getAttribute("data-veh-tab")]:null;}
+function syncRoutes(){var v=routeVeh();document.querySelectorAll("a[data-route]").forEach(function(a){var u=new URL(a.getAttribute("href"),location.href),s=u.searchParams;if(v)s.set("vehicle",v);a.setAttribute("href","?"+s.toString().replace(/\+/g,"%20")+"#book");});}
+document.querySelectorAll("[data-veh-tab]").forEach(function(b){b.addEventListener("click",function(){setTimeout(syncRoutes,0);});});syncRoutes();
+function go(o){if(!f)return;var st=f.closest(".q-step");if(st&&st.hidden){var g=document.querySelector('[data-go="1"]');if(g)g.click();}
+if(o.vehicle)setV(o.vehicle);var p=f.querySelector("#f-pick"),d=f.querySelector("#f-drop"),tg=p;
+if(o.pick&&o.drop){var hr=f.querySelector('.x-tabs [data-mode="hourly"]');if(hr&&hr.getAttribute("aria-selected")==="true"){var ow=f.querySelector('.x-tabs [data-mode="oneway"]');if(ow)ow.click();}
+p.value=o.pick;d.value=o.drop;[p,d].forEach(function(e){e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));});tg=f.querySelector("#f-date")||p;}
+setTimeout(function(){f.scrollIntoView({behavior:o.instant?"auto":"smooth",block:"start"});try{tg.focus({preventScroll:true});}catch(e){tg.focus();}},30);}
+window.kurvGoBook=go;
+document.addEventListener("click",function(e){var a=e.target.closest("a[href]");if(!a||!f||e.defaultPrevented)return;
+if(a.hash!=="#book"||a.pathname!==location.pathname||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;
+e.preventDefault();var hr=a.getAttribute("href"),s=new URLSearchParams(hr.indexOf("?")>=0?hr.split("#")[0].split("?")[1]:"");
+go({vehicle:a.hasAttribute("data-route")?(routeVeh()||s.get("vehicle")):(a.getAttribute("data-vehicle")||s.get("vehicle")),pick:s.get("pickup_location"),drop:s.get("dropoff_location")});});
+if(f){var s=new URLSearchParams(location.search),v=s.get("vehicle");
+if(location.hash==="#book"&&!document.getElementById("step-start")){go({vehicle:v,pick:s.get("pickup_location"),drop:s.get("dropoff_location"),instant:1});
+if(s.has("vehicle")||s.has("pickup_location"))history.replaceState(history.state,"",location.pathname+"#book");}
+else if(v)setV(v);}
+})();</script><!-- /links:js -->
 </body>
 </html>
