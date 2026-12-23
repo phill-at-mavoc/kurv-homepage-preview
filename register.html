@@ -754,11 +754,7 @@
       /* hourly rates end */
     </style>
                         <!-- polish:head -->
-    <link rel="preconnect" href="https://elfsightcdn.com" crossorigin />
-    <link rel="preconnect" href="https://core.service.elfsight.com" crossorigin />
-    <link rel="preconnect" href="https://static.elfsight.com" crossorigin />
-    <link rel="preconnect" href="https://phosphor.utils.elfsightcdn.com" crossorigin />
-    <script src="https://elfsightcdn.com/platform.js" async></script>
+    
     <script>document.documentElement.classList.add("js-anim");</script>
     <style>
       .x-loader { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: #0b0b0c; transition: opacity .45s cubic-bezier(.2,.7,.2,1), visibility .45s; }
@@ -970,18 +966,6 @@ select.au-in { appearance: none; padding-right: 40px; background-image: url("dat
 .ac-user > div { min-width: 0; }
 .ac-user b { display: block; color: #fff; font: 600 15px/1.25 var(--x-head); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ac-user > div > span { display: block; color: var(--x-mute); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ac-tabs { display: flex; gap: 6px; flex: none; }
-.ac-tabs a, .ac-tabs button { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border-radius: 999px; border: 1px solid transparent; background: none; color: #c9c9cf; font: 500 14px var(--x-body); white-space: nowrap; cursor: pointer; text-decoration: none; transition: all .2s; }
-.ac-tabs svg { width: 16px; height: 16px; color: #8b8b93; }
-.ac-tabs a:hover, .ac-tabs button:hover { color: #fff; background: rgba(255,255,255,.05); }
-.ac-tabs a[aria-current="page"] { color: #fff; background: rgba(200,16,46,.14); border-color: rgba(224,33,63,.45); }
-.ac-tabs a[aria-current="page"] svg { color: #f0566b; }
-@media (max-width: 860px) {
-  .ac-bar { flex-direction: column; align-items: stretch; padding: 12px; }
-  .ac-tabs { overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 0 12px; }
-  .ac-tabs::-webkit-scrollbar { display: none; }
-}
-@media (max-width: 480px) { .ac-tabs { gap: 4px; } .ac-tabs a, .ac-tabs button { padding: 0 12px; font-size: 13.5px; } .ac-tabs svg { display: none; } }
 .ac-card { position: relative; padding: 28px; border-radius: var(--x-r2); border: 1px solid var(--x-line); background: var(--x-card); }
 .ac-card + .ac-card { margin-top: 20px; }
 .ac-card__hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
@@ -1085,17 +1069,6 @@ select.au-in { appearance: none; padding-right: 40px; background-image: url("dat
 .st-ben p { margin: 0; color: var(--x-mute); font-size: 14px; }
 .st-ben p + p { margin-top: 6px; }
 .st-ben strong { color: #fff; font-weight: 600; }
-.st-tg { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid var(--x-line); }
-.st-tg:first-of-type { border-top: 0; padding-top: 0; }
-.st-tg b { display: block; color: #fff; font-weight: 500; font-size: 15px; }
-.st-tg span { display: block; color: var(--x-mute); font-size: 13px; margin-top: 2px; }
-.st-sw { position: relative; flex: none; width: 46px; height: 26px; }
-.st-sw input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 1; }
-.st-sw i { position: absolute; inset: 0; border-radius: 999px; background: #2a2a2f; border: 1px solid var(--x-line2); transition: all .2s; }
-.st-sw i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #a1a1aa; transition: all .2s; }
-.st-sw input:checked + i { background: var(--x-red); border-color: var(--x-red); }
-.st-sw input:checked + i::after { left: 23px; background: #fff; }
-.st-sw input:focus-visible + i { outline: 2px solid #e0213f; outline-offset: 2px; }
 .st-note { color: #77777f; font-size: 13px; margin: 14px 0 0; }
 .st-half { max-width: calc(50% - 10px); }
 @media (max-width: 700px) { .st-half { max-width: none; } .st-grid { grid-template-columns: minmax(0,1fr); } .ac-card__hd { flex-direction: column; } .st-acts .x-btn { flex: 1 1 auto; } }
@@ -1161,11 +1134,9 @@ select.au-in { appearance: none; padding-right: 40px; background-image: url("dat
 .ac-biz__mgr span { color: var(--x-mute); }
 .ac-biz__mgr b { color: #e4e4e7; font-weight: 500; overflow-wrap: anywhere; }
 .ac-biz__mgr .ac-tag { font-style: normal; padding: 2px 8px; font-size: 10px; }
-.ac-bar .ac-tabs { flex: none; }
 @media (max-width: 860px) {
   .ac-bar { padding: 20px 18px; }
   .ac-bar__top { flex-direction: column; align-items: stretch; gap: 16px; }
-  .ac-bar .ac-tabs { margin: 0; padding: 0; border-top: 1px solid var(--x-line); padding-top: 12px; }
 }
 @media (max-width: 600px) {
   .ac-bar .ac-av { width: 48px; height: 48px; font-size: 16px; }
@@ -1286,41 +1257,128 @@ select.au-in { appearance: none; padding-right: 40px; background-image: url("dat
 .st-ta { min-height: 96px; padding: 12px 16px; resize: vertical; line-height: 1.5; font: 400 15px/1.5 var(--x-body); }
 .st-opt { color: #77777f; font-weight: 400; }
 
+/* ===== account app shell (2026-12-23): no site header / footer. Slim top bar, sidebar tabs (mobile: fixed bottom bar), raised content surface, one-line legal footer ===== */
+body.ap-page { background: #0b0b0c; }
+.ap-top { position: sticky; top: 0; z-index: 60; height: 64px; border-bottom: 1px solid var(--x-line); background: rgba(11,11,12,.84); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); }
+.ap-top__in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 24px; }
+.ap-logo { display: inline-flex; flex: none; }
+.ap-logo img { display: block; width: 120px; height: auto; }
+.ap-logo:focus-visible { outline: 2px solid #e0213f; outline-offset: 4px; border-radius: 4px; }
+.ap-top__r { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.ap-book { min-height: 40px; padding: 0 18px 0 14px; gap: 8px; white-space: nowrap; }
+.ap-book svg { width: 16px; height: 16px; }
+.ap-login { display: none; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--x-line2); color: #fff; font: 500 14px var(--x-body); text-decoration: none; white-space: nowrap; }
+.ap-login svg { width: 16px; height: 16px; }
+.ap-me { position: relative; }
+.ap-me__btn { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 4px 12px 4px 4px; border-radius: 999px; border: 1px solid var(--x-line2); background: #141416; color: #fff; font: inherit; cursor: pointer; transition: border-color .2s, background .2s; }
+.ap-me__btn:hover, .ap-me__btn[aria-expanded="true"] { border-color: rgba(255,255,255,.22); background: #1a1a1d; }
+.ap-me__btn:focus-visible { outline: 2px solid #e0213f; outline-offset: 2px; }
+.ap-me__btn > svg { width: 16px; height: 16px; color: #8b8b93; transition: transform .2s; }
+.ap-me__btn[aria-expanded="true"] > svg { transform: rotate(180deg); }
+.ap-av { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(145deg, #c8102e, #7d0a1d); color: #fff; font: 600 12px var(--x-head); }
+.ap-me__n { display: grid; text-align: left; line-height: 1.2; max-width: 180px; }
+.ap-me__n b { font: 600 13.5px/1.25 var(--x-head); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ap-me__n small { color: var(--x-mute); font-size: 11.5px; white-space: nowrap; }
+.ap-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 70; width: 268px; padding: 8px; border-radius: 16px; background: #161618; border: 1px solid var(--x-line2); box-shadow: 0 24px 60px rgba(0,0,0,.55); }
+.ap-menu[hidden] { display: none; }
+.ap-menu__u { display: grid; gap: 2px; padding: 10px 12px 12px; margin-bottom: 6px; border-bottom: 1px solid var(--x-line); min-width: 0; }
+.ap-menu__u b { color: #fff; font: 600 15px/1.3 var(--x-head); overflow-wrap: anywhere; }
+.ap-menu__u span { color: var(--x-mute); font-size: 12.5px; overflow-wrap: anywhere; }
+.ap-menu__u #ap-mtype { color: #f0566b; font-weight: 600; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.ap-menu a, .ap-menu button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 42px; padding: 0 12px; border: 0; border-radius: 10px; background: none; color: #d6d6db; font: 500 14px var(--x-body); text-decoration: none; text-align: left; cursor: pointer; }
+.ap-menu a svg, .ap-menu button svg { width: 17px; height: 17px; color: #8b8b93; }
+.ap-menu a:hover, .ap-menu button:hover, .ap-menu a:focus-visible, .ap-menu button:focus-visible { background: rgba(255,255,255,.06); color: #fff; outline: none; }
+
+.ap-body { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: calc(100vh - 64px); min-height: calc(100svh - 64px); }
+.ap-side { position: sticky; top: 64px; align-self: start; height: calc(100vh - 64px); height: calc(100svh - 64px); display: flex; flex-direction: column; gap: 4px; padding: 24px 14px 20px; border-right: 1px solid var(--x-line); background: #0d0d0e; }
+.ap-side__lbl { margin: 0 12px 10px; color: #6b6b73; font: 600 11px/1.4 var(--x-body); letter-spacing: .14em; text-transform: uppercase; }
+.ap-side .ac-tabs { display: flex; flex-direction: column; gap: 4px; }
+.ac-tab, .ap-help { position: relative; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 12px; color: #b9b9bf; font: 500 14.5px var(--x-body); text-decoration: none; white-space: nowrap; transition: color .2s, background .2s; }
+.ac-tab svg, .ap-help svg { flex: none; width: 18px; height: 18px; color: #8b8b93; transition: color .2s; }
+.ac-tab:hover, .ap-help:hover { color: #fff; background: rgba(255,255,255,.04); }
+.ac-tab:focus-visible, .ap-help:focus-visible { outline: 2px solid #e0213f; outline-offset: 1px; }
+.ac-tab[hidden] { display: none; }
+.ac-tab[aria-selected="true"] { color: #fff; background: rgba(200,16,46,.12); box-shadow: inset 0 0 0 1px rgba(224,33,63,.32); }
+.ac-tab[aria-selected="true"] svg { color: #f0566b; }
+.ac-tab[aria-selected="true"]::before { content: ""; position: absolute; left: -14px; top: 10px; bottom: 10px; width: 3px; border-radius: 0 3px 3px 0; background: var(--x-red); }
+.ap-help { margin-top: auto; border-top: 1px solid var(--x-line); border-radius: 0 0 12px 12px; padding-top: 4px; }
+.ap-main { min-width: 0; display: flex; flex-direction: column; padding: 28px 32px 0; }
+.ap-surface { flex: 1 0 auto; width: 100%; max-width: 1180px; margin: 0 auto; padding: 28px; border-radius: 24px; border: 1px solid var(--x-line); background: linear-gradient(180deg, #111113, #0f0f11); box-shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 24px 60px rgba(0,0,0,.25); box-sizing: border-box; }
+.ap-foot { width: 100%; max-width: 1180px; margin: 0 auto; padding: 18px 4px 26px; box-sizing: border-box; }
+.ap-foot p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; color: #6b6b73; font-size: 12.5px; }
+.ap-foot a { color: #9b9ba3; text-decoration: none; white-space: nowrap; }
+.ap-foot a:hover { color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,.55); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.ac-dash.ac-sec { padding: 0; }
+.ac-panel:focus { outline: none; }
+.ac-dash .ac-states { margin-top: 32px; }
+
+/* compact account header */
+.ac-bar.ac-bar--c { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; padding: 20px 22px; margin-bottom: 24px; }
+.ac-bar--c .ac-av { width: 52px; height: 52px; font-size: 18px; }
+.ac-bar--c .ac-hi { font-size: clamp(20px, 2.1vw, 24px); }
+.ac-bar--c .ac-meta { margin-top: 8px; }
+.ac-bar--c .ac-stats { margin: 0; }
+.ac-bar--c .ac-stats__g { display: flex; gap: 8px; }
+.ac-bar--c .ac-stat { padding: 10px 14px; min-width: 96px; }
+.ac-bar--c .ac-stat dt { font-size: 11.5px; margin-bottom: 4px; }
+.ac-bar--c .ac-stat dd { font-size: 17px; white-space: nowrap; }
+.ac-bar--c .ac-stat dd small { display: inline; margin: 0 0 0 6px; font-size: 12px; }
+#ac-bizstrip:empty { display: none; }
+#ac-bizstrip .ac-biz { margin: 0 0 24px; padding: 18px 20px; border-radius: var(--x-r2); border: 1px solid var(--x-line); border-top: 1px solid var(--x-line); background: var(--x-card); }
+@media (max-width: 1180px) {
+  .ac-dash .ac-lay { grid-template-columns: minmax(0,1fr); grid-template-areas: "next" "book"; }
+  .ac-dash .ac-tiles { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 1100px) { .ap-body { grid-template-columns: 208px minmax(0,1fr); } .ap-main { padding: 24px 24px 0; } .ap-surface { padding: 22px; } }
+
+/* signed out: no tabs or account menu */
+body.is-out .ap-side, body.is-out .ap-me, body.is-out .ap-book { display: none; }
+body.is-out .ap-login { display: inline-flex; }
+body.is-out .ap-body { grid-template-columns: minmax(0,1fr); }
+
+/* mobile: bottom tab bar */
+@media (max-width: 860px) {
+  .ap-top { height: 58px; }
+  .ap-top__in { padding: 0 16px; gap: 10px; }
+  .ap-logo img { width: 104px; }
+  .ap-top__r { gap: 8px; }
+  .ap-book { min-height: 38px; padding: 0 14px 0 11px; font-size: 13.5px; }
+  .ap-me__btn { padding: 3px; gap: 0; min-height: 0; }
+  .ap-me__btn > svg, .ap-me__n { display: none; }
+  .ap-av { width: 34px; height: 34px; }
+  .ap-body { display: block; min-height: 0; }
+  .ap-side { position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 60; height: auto; flex-direction: row; gap: 2px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); border-right: 0; border-top: 1px solid var(--x-line2); background: rgba(13,13,14,.94); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); }
+  .ap-side__lbl { display: none; }
+  .ap-side .ac-tabs { flex: 3 1 0; flex-direction: row; gap: 2px; min-width: 0; }
+  body.is-biz .ap-side .ac-tabs { flex-grow: 4; }
+  .ac-tab, .ap-help { flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; gap: 4px; min-height: 54px; padding: 0 2px; font-size: 11px; font-weight: 500; border-radius: 12px; }
+  .ac-tab span, .ap-help span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .ac-tab svg, .ap-help svg { width: 20px; height: 20px; }
+  .ac-tab[aria-selected="true"] { box-shadow: none; background: rgba(200,16,46,.14); }
+  .ac-tab[aria-selected="true"]::before { left: 30%; right: 30%; top: -7px; bottom: auto; width: auto; height: 3px; border-radius: 0 0 3px 3px; }
+  .ap-help { margin-top: 0; border-top: 0; border-radius: 12px; padding-top: 0; }
+  .ap-main { padding: 16px 16px calc(84px + env(safe-area-inset-bottom)); }
+  body.is-out .ap-main { padding-bottom: 0; }
+  .ap-surface { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .ap-foot { padding: 22px 0 16px; }
+  .ap-foot p { justify-content: center; }
+  .ap-page .au-toasts { bottom: calc(80px + env(safe-area-inset-bottom)); }
+  .ac-bar.ac-bar--c { padding: 18px 16px; gap: 14px; margin-bottom: 18px; }
+  .ac-bar--c .ac-stats { width: 100%; }
+  .ac-bar--c .ac-stats__g { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .ac-bar--c .ac-stat { min-width: 0; padding: 10px 12px; }
+  .ac-bar--c .ac-stat dd { font-size: 16px; white-space: normal; }
+  .ac-bar--c .ac-stat dd small { display: block; margin: 2px 0 0; }
+  #ac-bizstrip .ac-biz { padding: 16px; margin-bottom: 18px; }
+}
+@media (max-width: 400px) { .ap-logo img { width: 92px; } .ap-book { padding: 0 12px 0 10px; } }
+
 </style>
 </head>
-  <body data-acct-hide>
+  <body class="au-page" data-acct-hide>
     <!-- polish:loader --><div class="x-loader" id="x-loader" aria-hidden="true"><div class="x-loader__in"><img src="kurv-logo.png" alt="" width="149" height="28" /><span class="x-loader__bar"></span></div></div><!-- /polish:loader -->
-    
-    
-    
-    <div class="x-ribbon" id="ribbon"><b>Design mockup</b> – for review<button type="button" aria-label="Dismiss" onclick="this.parentNode.remove()">×</button></div>
 
-    <header class="x-header">
-      <div class="x-wrap">
-        <a class="x-logo" href="index.html" aria-label="Kurv London home"><img src="kurv-logo.png" alt="Kurv London" width="149" height="28" /></a>
-        <nav class="x-nav" aria-label="Main">
-          <a href="index.html">Home</a>
-          <a href="about.html">About Us</a>
-          <div class="x-dd">
-            <button type="button" aria-haspopup="true">Services <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></button>
-            <div class="x-dd__menu x-mx"><div class="x-mx__tabs"><a class="x-mx__tab is-on" href="airport-transfers-in-london/" data-pane="air"><span class="x-mx__ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="x-mx__tt">Airport Transfers in London</span><svg class="x-mx__go" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="x-mx__tab" href="seaport-transfers.html" data-pane="sea"><span class="x-mx__ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4"/><path d="M12 2v3"/></svg></span><span class="x-mx__tt">Seaport Transfers in London</span><svg class="x-mx__go" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="x-mx__tab" href="private-tours.html" data-pane="tour"><span class="x-mx__ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span><span class="x-mx__tt">Private Tours in London</span><svg class="x-mx__go" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="x-mx__tab" href="local-transfers.html" data-pane="loc"><span class="x-mx__ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="x-mx__tt">Local Transfers in London</span><svg class="x-mx__go" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="x-mx__tab" href="chauffeur-travel.html" data-pane="chf"><span class="x-mx__ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></span><span class="x-mx__tt">Chauffeur Travel in London</span><svg class="x-mx__go" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="x-mx__tab" href="day-hire.html" data-pane="day"><span class="x-mx__ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span class="x-mx__tt">Day Hire in London</span><svg class="x-mx__go" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="x-mx__tab" href="festival-transport.html" data-pane="fes"><span class="x-mx__ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><span class="x-mx__tt">Festival Transport Services in London</span><svg class="x-mx__go" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="x-mx__tab" href="seasonal-event-transport-in-london.html" data-pane="sea2"><span class="x-mx__ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg></span><span class="x-mx__tt">Seasonal &amp; Event Transport</span><svg class="x-mx__go" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="x-mx__all" href="services.html">All services<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="x-mx__panes"><div class="x-mx__pane is-on" data-pane="air"><div class="x-mx__head"><b>Airport Transfers in London</b><p>Fixed-fare meet and greet at all six London airports, with live flight tracking.</p></div><p class="x-mx__eyebrow">Choose your airport</p><div class="x-mx__aps"><a class="x-mx__ap" href="airport-transfers-in-london/heathrow/"><span>LHR</span>Heathrow<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="x-mx__ap" href="airport-transfers-in-london/gatwick/"><span>LGW</span>Gatwick<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="x-mx__ap" href="airport-transfers-in-london/stansted/"><span>STN</span>Stansted<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="x-mx__ap" href="airport-transfers-in-london/luton/"><span>LTN</span>Luton<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="x-mx__ap" href="airport-transfers-in-london/london-city/"><span>LCY</span>London City<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="x-mx__ap" href="airport-transfers-in-london/southend/"><span>SEN</span>Southend<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div><div class="x-mx__acts"><a class="x-btn x-btn--red" href="airport-transfers-in-london/">View all airport transfers</a></div></div><div class="x-mx__pane" data-pane="sea"><div class="x-mx__head"><b>Seaport Transfers in London</b><p>Door-to-terminal transfers for cruise and ferry ports across the UK.</p></div><div class="x-mx__img"><img src="seaport-transfers-s.jpg" alt="" loading="lazy" width="400" height="225" /></div><div class="x-mx__acts"><a class="x-btn x-btn--red" href="seaport-transfers.html">Explore service</a></div></div><div class="x-mx__pane" data-pane="tour"><div class="x-mx__head"><b>Private Tours in London</b><p>See the city’s landmarks at your own pace with a private driver.</p></div><div class="x-mx__img"><img src="private-tours-s.jpg" alt="" loading="lazy" width="400" height="225" /></div><div class="x-mx__acts"><a class="x-btn x-btn--red" href="private-tours.html">Explore service</a></div></div><div class="x-mx__pane" data-pane="loc"><div class="x-mx__head"><b>Local Transfers in London</b><p>Everyday journeys across London, booked in minutes at a fixed price.</p></div><div class="x-mx__img"><img src="local-transfer-s.jpg" alt="" loading="lazy" width="400" height="225" /></div><div class="x-mx__acts"><a class="x-btn x-btn--red" href="local-transfers.html">Explore service</a></div></div><div class="x-mx__pane" data-pane="chf"><div class="x-mx__head"><b>Chauffeur Travel in London</b><p>Executive and luxury cars for meetings, events and special occasions.</p></div><div class="x-mx__img"><img src="cheuffer-travel-s.jpg" alt="" loading="lazy" width="400" height="225" /></div><div class="x-mx__acts"><a class="x-btn x-btn--red" href="chauffeur-travel.html">Explore service</a></div></div><div class="x-mx__pane" data-pane="day"><div class="x-mx__head"><b>Day Hire in London</b><p>A car and driver for as long as you need, by the hour or the day.</p></div><div class="x-mx__img"><img src="day-hire-s.jpg" alt="" loading="lazy" width="400" height="225" /></div><div class="x-mx__acts"><a class="x-btn x-btn--red" href="day-hire.html">Explore service</a></div></div><div class="x-mx__pane" data-pane="fes"><div class="x-mx__head"><b>Festival Transport Services in London</b><p>Group transport to and from festivals and major events.</p></div><div class="x-mx__img"><img src="festival-transport-s.jpg" alt="" loading="lazy" width="400" height="225" /></div><div class="x-mx__acts"><a class="x-btn x-btn--red" href="festival-transport.html">Explore service</a></div></div><div class="x-mx__pane" data-pane="sea2"><div class="x-mx__head"><b>Seasonal &amp; Event Transport</b><p>Christmas, Halloween and nights out across London.</p></div><div class="x-mx__aps x-mx__aps--sea"><a class="x-mx__ap" href="christmas-lights-tour-london.html"><span>01</span>Christmas Lights Tour<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="x-mx__ap" href="christmas-party-transport-in-london.html"><span>02</span>Christmas Party Transport<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="x-mx__ap" href="corporate-christmas-party-transport-london.html"><span>03</span>Corporate Christmas Parties<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="x-mx__ap" href="family-christmas-transport-london.html"><span>04</span>Family Christmas Transport<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="x-mx__ap" href="halloween-party-transport-london.html"><span>05</span>Halloween Party Transport<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="x-mx__ap" href="night-out-transportation-london.html"><span>06</span>Night Out Transport<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="x-mx__ap" href="seasonal-event-transport-in-london.html"><span>07</span>Seasonal Event Transport<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div></div></div>
-          </div>
-          <a href="become-a-driver.html">Become a Driver</a>
-          <a href="blogs/">Our Blogs</a>
-          <a href="our-fleet.html">Our Fleet</a>
-          <a href="contact-us.html">Contact Us</a>
-        </nav>
-        <div class="x-hactions">
-          <a class="x-btn x-chat" href="https://wa.me/442038765544" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.5 6.5 0 0 0 1.4 3.4 14.6 14.6 0 0 0 5.6 4.9c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.3ZM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8ZM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.6 1.4A11.8 11.8 0 0 0 20.5 3.5Z"/></svg><span class="x-chat-text">Chat<span class="x-chat-more"> with us</span></span></a>
-          <a class="x-hacct" href="login.html" aria-label="Login / Register" title="Login / Register"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
-          <a class="x-btn x-btn--red" href="index.html#book">Book Now</a>
-          <button class="x-burger" type="button" aria-label="Menu" aria-expanded="false" id="burger"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-        </div>
-      </div>
-      <nav class="x-mnav" id="mnav" aria-label="Mobile">
-        <a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a class="x-sub x-msub" href="airport-transfers-in-london/"><span class="x-msub__ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span>Airport Transfers in London</a><div class="x-mrail" aria-label="London airports"><a class="x-mchip" href="airport-transfers-in-london/heathrow/"><b>LHR</b> Heathrow</a><a class="x-mchip" href="airport-transfers-in-london/gatwick/"><b>LGW</b> Gatwick</a><a class="x-mchip" href="airport-transfers-in-london/stansted/"><b>STN</b> Stansted</a><a class="x-mchip" href="airport-transfers-in-london/luton/"><b>LTN</b> Luton</a><a class="x-mchip" href="airport-transfers-in-london/london-city/"><b>LCY</b> London City</a><a class="x-mchip" href="airport-transfers-in-london/southend/"><b>SEN</b> Southend</a></div><a class="x-sub x-msub" href="seaport-transfers.html"><span class="x-msub__ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4"/><path d="M12 2v3"/></svg></span>Seaport Transfers in London</a><a class="x-sub x-msub" href="private-tours.html"><span class="x-msub__ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span>Private Tours in London</a><a class="x-sub x-msub" href="local-transfers.html"><span class="x-msub__ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>Local Transfers in London</a><a class="x-sub x-msub" href="chauffeur-travel.html"><span class="x-msub__ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></span>Chauffeur Travel in London</a><a class="x-sub x-msub" href="day-hire.html"><span class="x-msub__ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>Day Hire in London</a><a class="x-sub x-msub" href="festival-transport.html"><span class="x-msub__ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>Festival Transport Services in London</a><a href="become-a-driver.html">Become a Driver</a><a href="blogs/">Our Blogs</a><a href="our-fleet.html">Our Fleet</a><a href="contact-us.html">Contact Us</a>
-      <a class="x-mlogin" href="login.html">Login / Register</a></nav>
-    </header>
+    
 
     <main id="top">
       <section class="au-sec au2" data-sec="register">
@@ -1328,10 +1386,10 @@ select.au-in { appearance: none; padding-right: 40px; background-image: url("dat
 /* auth v2 (2026-12-23): split-screen Login / Register / Forgot password */
 .au2.au-sec { padding: 0; overflow: visible; }
 .au2.au-sec::before { display: none; }
-.au2-grid { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr); min-height: calc(100vh - 73px); min-height: calc(100svh - 73px); }
+.au2-grid { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr); min-height: 100vh; min-height: 100svh; }
 
 /* visual panel */
-.au2-vis { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 48px clamp(32px, 4.6vw, 72px) 52px; background: #0b0b0c; min-width: 0; position: sticky; top: 73px; align-self: start; height: calc(100vh - 73px); height: calc(100svh - 73px); min-height: 560px; }
+.au2-vis { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 48px clamp(32px, 4.6vw, 72px) 52px; background: #0b0b0c; min-width: 0; position: sticky; top: 0; align-self: start; height: 100vh; height: 100svh; min-height: 560px; }
 .au2-vis__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; transform-origin: 60% 60%; }
 .au2-vis::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
@@ -1339,7 +1397,12 @@ select.au-in { appearance: none; padding-right: 40px; background-image: url("dat
     linear-gradient(180deg, rgba(11,11,12,.62) 0%, rgba(11,11,12,.30) 30%, rgba(11,11,12,.72) 62%, rgba(11,11,12,.96) 100%),
     linear-gradient(90deg, rgba(11,11,12,.25) 0%, transparent 55%, rgba(11,11,12,.55) 100%); }
 .au2-vis::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 1px; background: linear-gradient(180deg, transparent, rgba(255,255,255,.12) 30%, rgba(255,255,255,.12) 70%, transparent); }
+.au2-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .au2-logo { display: inline-flex; align-self: flex-start; }
+.au2-back { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: rgba(11,11,12,.45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #fff; font: 500 13px var(--x-body); text-decoration: none; white-space: nowrap; transition: background .2s, border-color .2s; }
+.au2-back svg { width: 16px; height: 16px; }
+.au2-back:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.3); }
+.au2-back:focus-visible, .au2-logo:focus-visible { outline: 2px solid #e0213f; outline-offset: 3px; }
 .au2-logo img { width: 132px; height: auto; display: block; }
 .au2-vis__in { max-width: 520px; }
 .au2-vis .x-eyebrow { display: block; margin: 0 0 14px; }
@@ -1446,7 +1509,10 @@ select.au-in { appearance: none; padding-right: 40px; background-image: url("dat
   .au2-vis { position: relative; top: auto; height: auto; min-height: 230px; padding: 28px 24px 56px; justify-content: flex-end; gap: 0; }
   .au2-vis__img { object-position: 50% 62%; }
   .au2-vis::before { background: radial-gradient(90% 80% at 0% 100%, rgba(200,16,46,.22), transparent 60%), linear-gradient(180deg, rgba(11,11,12,.78) 0%, rgba(11,11,12,.62) 40%, rgba(11,11,12,.98) 100%); }
-  .au2-vis::after, .au2-logo, .au2-vis__p, .au2-trust { display: none; }
+  .au2-vis::after, .au2-vis__p, .au2-trust { display: none; }
+  .au2-vis { padding-top: 84px; }
+  .au2-top { position: absolute; top: 20px; left: 24px; right: 24px; z-index: 1; }
+  .au2-logo img { width: 112px; }
   .au2-vis__h { font-size: clamp(24px, 5.6vw, 34px); }
   .au2-vis .x-eyebrow { margin-bottom: 8px; }
   .au2-ticks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
@@ -1458,7 +1524,10 @@ select.au-in { appearance: none; padding-right: 40px; background-image: url("dat
   .au2 .au-card { max-width: 560px; }
 }
 @media (max-width: 600px) {
-  .au2-vis { min-height: 0; padding: 24px 20px 52px; }
+  .au2-vis { min-height: 0; padding: 76px 20px 52px; }
+  .au2-top { top: 16px; left: 20px; right: 20px; }
+  .au2-logo img { width: 104px; }
+  .au2-back { min-height: 34px; padding: 0 12px 0 8px; font-size: 12.5px; }
   .au2 .au-card { padding: 28px 20px 24px; border-radius: 22px; }
   .au2 .au-head { margin-bottom: 20px; }
   .au2-cards { gap: 10px; }
@@ -1468,7 +1537,7 @@ select.au-in { appearance: none; padding-right: 40px; background-image: url("dat
 }
 
 </style>
-        <div class="au2-grid"><aside class="au2-vis" aria-label="Why travel with Kurv London"><img class="au2-vis__img" src="auth-night-sedan.jpg" alt="" width="1000" height="1500" fetchpriority="high" decoding="async" /><a class="au2-logo" href="index.html" aria-label="Kurv London home"><img src="kurv-logo.png" alt="Kurv London" width="149" height="28" /></a><div class="au2-vis__in"><span class="x-eyebrow">Personal and business accounts</span><p class="au2-vis__h">Travel London on fixed fares.</p><p class="au2-vis__p">Create your account in a minute and book airport transfers, chauffeur trips and local journeys faster.</p><ul class="au2-ticks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Fixed fares<em>, quoted before you book</em></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Flight tracking<em> on every airport pickup</em></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>7% business discount<em> with monthly invoicing</em></span></li></ul><div class="au2-trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>TfL-licensed private hire, licence 010281</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><a href="index.html#reviews">Read passenger reviews</a></span></div></div></aside><div class="au2-main">
+        <div class="au2-grid"><aside class="au2-vis" aria-label="Why travel with Kurv London"><img class="au2-vis__img" src="auth-night-sedan.jpg" alt="" width="1000" height="1500" fetchpriority="high" decoding="async" /><div class="au2-top"><a class="au2-logo" href="index.html" aria-label="Kurv London home"><img src="kurv-logo.png" alt="Kurv London" width="149" height="28" /></a><a class="au2-back" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back to website</a></div><div class="au2-vis__in"><span class="x-eyebrow">Personal and business accounts</span><p class="au2-vis__h">Travel London on fixed fares.</p><p class="au2-vis__p">Create your account in a minute and book airport transfers, chauffeur trips and local journeys faster.</p><ul class="au2-ticks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Fixed fares<em>, quoted before you book</em></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Flight tracking<em> on every airport pickup</em></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>7% business discount<em> with monthly invoicing</em></span></li></ul><div class="au2-trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>TfL-licensed private hire, licence 010281</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><a href="index.html#reviews">Read passenger reviews</a></span></div></div></aside><div class="au2-main">
           <div class="au-card"><div class="au-head"><span class="au-rule" aria-hidden="true"></span><h1>Register</h1><p>Create a new account to get started with Kurv London.</p></div><form class="au-f" id="f-reg" novalidate><fieldset class="au2-type"><legend class="au-lbl">Account Type</legend><div class="au2-cards"><input type="radio" name="account_type" id="r-ind" value="individual" checked /><label for="r-ind" class="au2-tc"><span class="au2-tc__art"><svg viewBox="0 0 160 64" fill="none" aria-hidden="true"><path d="M0 52h160" stroke="rgba(255,255,255,.08)"/><circle cx="62" cy="20" r="8" fill="#2a2a30" stroke="#f0566b" stroke-width="1.6"/><path d="M48 52c0-11 6-18 14-18s14 7 14 18" fill="#2a2a30" stroke="#f0566b" stroke-width="1.6"/><rect x="86" y="30" width="20" height="22" rx="4" fill="#c8102e"/><path d="M92 30v-5h8v5M86 41h20" stroke="#fff" stroke-opacity=".7" stroke-width="1.6"/><circle cx="90" cy="54" r="1.6" fill="#fff"/><circle cx="102" cy="54" r="1.6" fill="#fff"/></svg></span><b>Personal</b><small>Airport runs and everyday journeys</small><span class="au2-tc__chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></label><input type="radio" name="account_type" id="r-com" value="company" /><label for="r-com" class="au2-tc"><span class="au2-tc__art"><svg viewBox="0 0 160 64" fill="none" aria-hidden="true"><path d="M0 52h160" stroke="rgba(255,255,255,.08)"/><rect x="44" y="12" width="30" height="40" rx="3" fill="#2a2a30" stroke="#f0566b" stroke-width="1.6"/><path d="M51 20h4M63 20h4M51 28h4M63 28h4M51 36h4M63 36h4M56 52v-8h6v8" stroke="#f0566b" stroke-width="1.6" stroke-linecap="round"/><rect x="78" y="26" width="18" height="26" rx="3" fill="#2a2a30" stroke="rgba(255,255,255,.35)" stroke-width="1.4"/><path d="M83 33h8M83 39h8M83 45h8" stroke="rgba(255,255,255,.35)" stroke-width="1.4" stroke-linecap="round"/><rect x="100" y="36" width="24" height="16" rx="3" fill="#c8102e"/><path d="M107 36v-4h10v4M100 43h24" stroke="#fff" stroke-opacity=".7" stroke-width="1.6"/></svg></span><b>Business</b><small>Monthly invoicing and 7% off</small><span class="au2-tc__chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></label></div></fieldset><div class="au-fld"><div class="au2-ctl"><svg class="au2-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><input class="au-in" id="g-name" name="name" autocomplete="name" type="text" placeholder=" " /><label for="g-name">Name</label></div><p class="au-err" id="g-name-err" role="alert"></p></div><div class="au-fld"><div class="au2-ctl"><svg class="au2-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><input class="au-in" id="g-email" name="email" autocomplete="email" inputmode="email" type="email" placeholder=" " /><label for="g-email">Email</label></div><p class="au-err" id="g-email-err" role="alert"></p></div><div class="au-fld"><div class="au2-ctl au-pw"><svg class="au2-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input class="au-in" id="g-pass" name="password" autocomplete="new-password" type="password" placeholder=" " /><label for="g-pass">Password</label><button type="button" class="au-eye" aria-label="Show password" aria-pressed="false"><svg class="au-eye__on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="au-eye__off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.7 5.1A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-2.2 3.2M6.6 6.6A17.4 17.4 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="m2 2 20 20"/></svg></button></div><p class="au-err" id="g-pass-err" role="alert"></p><div class="au2-meter" id="g-meter" data-s="0"><div class="au2-meter__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="au2-meter__t" id="g-meter-t" aria-live="polite"></span></div></div><div class="au-fld" id="g-co-w" hidden><div class="au2-ctl"><svg class="au2-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"/></svg><input class="au-in" id="g-co" name="company_name" autocomplete="organization" type="text" placeholder=" " /><label for="g-co">Company Name</label></div><p class="au-err" id="g-co-err" role="alert"></p></div><div class="au-alert" id="g-done" role="status" hidden><b>Please verify your email address.</b><p>Confirmation Email sent to your email address. Please check your inbox and click the verification link to activate your account.</p></div><button class="x-btn x-btn--red x-btn--lg au-submit" type="submit">Register</button><p class="au-alt">Already have an account? <a class="au-link" href="login.html">Login here</a></p></form></div>
           <p class="au-mock">Mockup: no account is created and no email is sent.</p>
         </div></div>
@@ -1476,37 +1545,7 @@ select.au-in { appearance: none; padding-right: 40px; background-image: url("dat
     </main>
 
 
-    <footer class="x-foot x-foot2" id="contact">
-      <div class="x-wrap">
-        <div class="x-foot2__top">
-          <div class="x-foot2__brand">
-            <img src="kurv-logo.png" alt="Kurv London" width="149" height="28" />
-            <p>Private hire, airport transfers and chauffeur travel across London.</p>
-            <div class="x-social" style="margin-top:0">
-              <a href="https://www.facebook.com/kurvlondonltd" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8Z"/></svg></a>
-              <a href="https://www.instagram.com/kurvlondonltd_/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
-            </div>
-          </div>
-          <div class="x-foot2__contact">
-            <a class="x-foot2__ci" href="tel:02038765544"><span class="i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><small>Phone</small>020 3876 5544</span></a>
-            <a class="x-foot2__ci" href="mailto:info@kurvlondon.com"><span class="i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span><small>Email</small>info@kurvlondon.com</span></a>
-            <address class="x-foot2__ci"><span class="i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span><small>Address</small>450 Bath Road, London, UB7 0EB</span></address>
-            <a class="x-foot2__ci" href="https://wa.me/442038765544" target="_blank" rel="noopener"><span class="i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg></span><span><small>Chat with us</small>WhatsApp +44 20 3876 5544</span></a>
-            <div class="x-foot2__btns"><a class="x-btn x-btn--red" href="index.html#book">Book a Ride</a><a class="x-btn" href="tel:02038765544">Call Now</a></div>
-          </div>
-        </div>
-        <div class="x-foot2__links">
-          <div class="x-fcol"><h3><button type="button" class="x-ftog" aria-expanded="false">Quick Links</button></h3><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="become-a-driver.html">Become a Driver</a></li><li><a href="blogs/">Our Blogs</a></li><li><a href="our-fleet.html">Our Fleet</a></li><li><a href="contact-us.html">Contact Us</a></li><li><a href="get-help.html">Get Help</a></li><li><a href="account-benefits.html">Account Benefits</a></li><li><a href="complaint-procedure.html">Complaint Procedure</a></li></ul></div>
-          <div class="x-fcol"><h3><button type="button" class="x-ftog" aria-expanded="false">Services</button></h3><ul><li><a href="airport-transfers-in-london/">Airport Transfers in London</a></li><li><a href="seaport-transfers.html">Seaport Transfers in London</a></li><li><a href="private-tours.html">Private Tours in London</a></li><li><a href="local-transfers.html">Local Transfers in London</a></li><li><a href="chauffeur-travel.html">Chauffeur Travel in London</a></li><li><a href="day-hire.html">Day Hire in London</a></li><li><a href="festival-transport.html">Festival Transport Services in London</a></li><li><a href="services.html">All Services</a></li></ul></div>
-          <div class="x-fcol"><h3><button type="button" class="x-ftog" aria-expanded="false">Airport Transfers</button></h3><ul><li><a href="airport-transfers-in-london/heathrow/">Heathrow</a></li><li><a href="airport-transfers-in-london/gatwick/">Gatwick</a></li><li><a href="airport-transfers-in-london/stansted/">Stansted</a></li><li><a href="airport-transfers-in-london/luton/">Luton</a></li><li><a href="airport-transfers-in-london/london-city/">London City</a></li><li><a href="airport-transfers-in-london/southend/">Southend</a></li></ul></div>
-          <div class="x-fcol x-fcol--last"><h3><button type="button" class="x-ftog" aria-expanded="false">Seasonal &amp; Event Transport</button></h3><ul><li><a href="christmas-lights-tour-london.html">Christmas Lights Tour</a></li><li><a href="christmas-party-transport-in-london.html">Christmas Party Transport</a></li><li><a href="corporate-christmas-party-transport-london.html">Corporate Christmas Parties</a></li><li><a href="family-christmas-transport-london.html">Family Christmas Transport</a></li><li><a href="halloween-party-transport-london.html">Halloween Party Transport</a></li><li><a href="night-out-transportation-london.html">Night Out Transport</a></li><li><a href="seasonal-event-transport-in-london.html">Seasonal Event Transport</a></li></ul></div>
-        </div>
-        <div class="x-foot__bar">
-          <span><b style="color:#a1a1aa;font-weight:500">Company Details:</b> Kurv London Ltd · TfL operator licence 010281 · Company no. 12859715</span>
-          <span class="x-foot__legal"><a href="privacy-policy.html">Privacy Policy</a><span aria-hidden="true">·</span><a href="terms-and-conditions.html">Terms &amp; Conditions</a></span>
-        </div>
-      </div>
-    </footer>
+    
 
     <div class="x-toast" id="toast" role="status" aria-live="polite">Mockup only</div>
 
@@ -1521,6 +1560,7 @@ select.au-in { appearance: none; padding-right: 40px; background-image: url("dat
           clearTimeout(t);
           t = setTimeout(function () { toast.classList.remove("is-on"); }, 2200);
         });
+        if (document.querySelector(".x-dd")) {
         var dd = document.querySelector(".x-dd"), ddBtn = dd.querySelector("button");
         ddBtn.setAttribute("aria-expanded", "false");
         ddBtn.addEventListener("click", function (e) { e.stopPropagation(); var open = dd.classList.toggle("is-open"); ddBtn.setAttribute("aria-expanded", open); });
@@ -1535,6 +1575,7 @@ select.au-in { appearance: none; padding-right: 40px; background-image: url("dat
             b.setAttribute("aria-expanded", open);
           });
         });
+        }
         document.querySelectorAll(".x-tabs button").forEach(function (btn) {
           btn.addEventListener("click", function () {
             var m = btn.dataset.mode;
@@ -1686,8 +1727,8 @@ else if(v)setV(v);}
   var SV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
   var menu=document.createElement("div"); menu.className="x-hmenu";
   menu.innerHTML='<div class="x-hmenu__u"><b></b><span class="t"></span><span class="c"></span></div>'+
-    '<a href="'+p+'my-orders.html">'+SV+'<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>My Orders</a>'+
-    '<a href="'+p+'settings.html">'+SV+'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account Settings</a>'+
+    '<a href="'+p+'my-orders.html?tab=trips">'+SV+'<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>My Orders</a>'+
+    '<a href="'+p+'my-orders.html?tab=settings">'+SV+'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account Settings</a>'+
     '<button type="button" data-hlogout>'+SV+'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>Logout</button>';
   menu.querySelector("b").textContent=u.name||u.email; menu.querySelector(".t").textContent=L[u.type]||"Individual";
   var c=menu.querySelector(".c"); if(u.company) c.textContent=u.company; else c.remove();
@@ -1698,7 +1739,7 @@ else if(v)setV(v);}
   function out(){ try{ sessionStorage.removeItem("kurv_user"); }catch(e){} location.href=p+"index.html"; }
   menu.querySelector("[data-hlogout]").addEventListener("click",out);
   if(m){ var f=document.createDocumentFragment();
-    [["my-orders.html","My Orders"],["settings.html","Account Settings"]].forEach(function(x){ var l=document.createElement("a"); l.href=p+x[0]; l.textContent=x[1]; l.className="x-mlogin"; f.appendChild(l); });
+    [["my-orders.html?tab=trips","My Orders"],["my-orders.html?tab=settings","Account Settings"]].forEach(function(x){ var l=document.createElement("a"); l.href=p+x[0]; l.textContent=x[1]; l.className="x-mlogin"; f.appendChild(l); });
     var lo=document.createElement("a"); lo.href=p+"index.html"; lo.textContent="Logout"; lo.addEventListener("click",function(e){ e.preventDefault(); out(); }); f.appendChild(lo);
     m.parentNode.replaceChild(f,m); }
 })();

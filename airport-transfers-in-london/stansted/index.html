@@ -1587,8 +1587,8 @@ else if(v)setV(v);}
   var SV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
   var menu=document.createElement("div"); menu.className="x-hmenu";
   menu.innerHTML='<div class="x-hmenu__u"><b></b><span class="t"></span><span class="c"></span></div>'+
-    '<a href="'+p+'my-orders.html">'+SV+'<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>My Orders</a>'+
-    '<a href="'+p+'settings.html">'+SV+'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account Settings</a>'+
+    '<a href="'+p+'my-orders.html?tab=trips">'+SV+'<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>My Orders</a>'+
+    '<a href="'+p+'my-orders.html?tab=settings">'+SV+'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account Settings</a>'+
     '<button type="button" data-hlogout>'+SV+'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>Logout</button>';
   menu.querySelector("b").textContent=u.name||u.email; menu.querySelector(".t").textContent=L[u.type]||"Individual";
   var c=menu.querySelector(".c"); if(u.company) c.textContent=u.company; else c.remove();
@@ -1599,7 +1599,7 @@ else if(v)setV(v);}
   function out(){ try{ sessionStorage.removeItem("kurv_user"); }catch(e){} location.href=p+"index.html"; }
   menu.querySelector("[data-hlogout]").addEventListener("click",out);
   if(m){ var f=document.createDocumentFragment();
-    [["my-orders.html","My Orders"],["settings.html","Account Settings"]].forEach(function(x){ var l=document.createElement("a"); l.href=p+x[0]; l.textContent=x[1]; l.className="x-mlogin"; f.appendChild(l); });
+    [["my-orders.html?tab=trips","My Orders"],["my-orders.html?tab=settings","Account Settings"]].forEach(function(x){ var l=document.createElement("a"); l.href=p+x[0]; l.textContent=x[1]; l.className="x-mlogin"; f.appendChild(l); });
     var lo=document.createElement("a"); lo.href=p+"index.html"; lo.textContent="Logout"; lo.addEventListener("click",function(e){ e.preventDefault(); out(); }); f.appendChild(lo);
     m.parentNode.replaceChild(f,m); }
 })();
