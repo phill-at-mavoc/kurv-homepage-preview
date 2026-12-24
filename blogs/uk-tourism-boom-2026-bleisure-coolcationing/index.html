@@ -825,6 +825,7 @@
 @media (max-width: 1139px) {
   .x-mnav.is-open { position: fixed; left: 0; right: 0; top: var(--kv-mtop, 72px); bottom: 0; z-index: 49; max-height: calc(100dvh - var(--kv-mtop, 72px)); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; background: #0b0b0c; padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)); }
   html.kv-lock { overflow: hidden; }
+  html.kv-lock .x-header::before { background: #0b0b0c; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 /* tables: desktop tidy */
 .k-tbl tbody tr:nth-child(even) { background: rgba(255,255,255,.018); }
