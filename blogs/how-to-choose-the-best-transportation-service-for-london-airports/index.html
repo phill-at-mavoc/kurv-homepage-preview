@@ -878,6 +878,18 @@
 </style>
 <style>/* port:nav */ @media (min-width: 1101px) { .x-foot2 .x-foot2__links { grid-template-columns: .8fr 1.15fr .75fr .95fr 1fr; gap: 28px; } } .x-mx__aps--port a.x-mx__ap span { font-size: 11px; letter-spacing: .06em; }</style>
 <style>/* menu:fix25 */ .x-dd__menu.x-mx a.x-mx__all { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; padding: 12px 10px 4px; border-radius: 0; border-top: 1px solid var(--x-line); background: none; color: #d6d6db; font: 500 14px/1.3 var(--x-body); white-space: nowrap; } .x-dd__menu.x-mx a.x-mx__all:hover, .x-dd__menu.x-mx a.x-mx__all:focus-visible { background: none; color: #fff; } .x-dd__menu.x-mx a.x-mx__all svg { flex: none; display: block; } .x-mnav .x-mgrp--top > .x-mgrp__row > a { flex: 1; min-width: 0; border-bottom: 0; display: flex; align-items: center; gap: 8px; } .x-mgrp__row.is-in > a.x-mtop::after { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: #e0213f; box-shadow: 0 0 0 3px rgba(224,33,63,.18); } .x-mgrp__tg--down[aria-expanded="true"] svg { transform: rotate(180deg); } .x-mgrp__nest { display: block; } .x-mgrp__nest[hidden] { display: none; } .x-mgrp__nest.kv-sliding { overflow: hidden; } .x-mnav a.x-mlogin--cta { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; margin-top: 20px; padding: 0 20px; border: 1px solid rgba(224,33,63,.65); border-radius: 999px; background: rgba(200,16,46,.14); color: #fff; font: 600 15px/1 var(--x-body); transition: background .2s, border-color .2s; } .x-mnav a.x-mlogin--cta:hover, .x-mnav a.x-mlogin--cta:focus-visible { background: rgba(200,16,46,.26); border-color: var(--x-red2); } .x-mnav a.x-mlogin--cta svg { flex: none; width: 18px; height: 18px; color: var(--x-red2); }</style>
+<style>/* foot:copy */
+.x-foot__copy { margin: 14px 0 0; font-size: 12.5px; line-height: 1.6; color: #6e6e75; }
+.x-foot__copy a, .x-lfoot__copy a, .ap-foot .x-dev a { color: #a1a1aa; text-decoration: underline; text-decoration-color: rgba(161,161,170,.35); text-underline-offset: 2px; transition: color .2s; }
+.x-foot__copy a:hover, .x-lfoot__copy a:hover, .ap-foot .x-dev a:hover { color: #fff; }
+.x-foot__copy .x-dev, .x-lfoot__copy .x-dev, .ap-foot .x-dev { white-space: nowrap; }
+.ap-foot .ap-foot__c { white-space: normal; text-align: center; }
+.x-lfoot p.x-lfoot__copy { flex-basis: 100%; font-size: 12.5px; line-height: 1.6; }
+</style>
+<style>/* protect:v1 */
+body { -webkit-user-select: none; -moz-user-select: none; user-select: none; }
+input,textarea,select,[contenteditable]:not([contenteditable="false"]),[contenteditable] *,[data-allow-copy] { -webkit-user-select: text; -moz-user-select: text; user-select: text; }
+</style><script>/* protect:v1 */(function(){if(window.__kurvProtect)return;window.__kurvProtect=1;var OK='input,textarea,select,[contenteditable]:not([contenteditable="false"]),[contenteditable] *,[data-allow-copy]',LNK='a[href^="tel:"],a[href^="mailto:"],a[href*="wa.me/"],a[href*="whatsapp.com"]';function el(t){return t&&t.nodeType===3?t.parentNode:t;}function ok(t){t=el(t);return !!(t&&t.closest&&t.closest(OK));}function stop(e){if(!ok(e.target))e.preventDefault();}document.addEventListener("copy",stop,true);document.addEventListener("cut",stop,true);document.addEventListener("selectstart",stop,true);document.addEventListener("contextmenu",function(e){var t=el(e.target);if(ok(t)||(t&&t.closest&&t.closest(LNK)))return;e.preventDefault();},true);document.addEventListener("keydown",function(e){var c=e.code||"",k=(e.key||"").toLowerCase(),m=e.ctrlKey||e.metaKey,L=c.indexOf("Key")===0?c.slice(3).toLowerCase():k;if(e.key==="F12"||c==="F12"||(m&&e.shiftKey&&"ijck".indexOf(L)>=0&&L)||(e.metaKey&&e.altKey&&"ijc".indexOf(L)>=0&&L)||(m&&!e.shiftKey&&!e.altKey&&(L==="u"||L==="s"))){e.preventDefault();e.stopPropagation();}},true);})();</script>
 </head>
   <body>
     <!-- polish:loader --><div class="x-loader" id="x-loader" aria-hidden="true"><div class="x-loader__in"><img src="../../kurv-logo.png" alt="" width="149" height="28" /><span class="x-loader__bar"></span></div></div><!-- /polish:loader -->
@@ -902,7 +914,7 @@
           <a href="../../contact-us.html">Contact Us</a>
         </nav>
         <div class="x-hactions">
-          <a class="x-btn x-chat" href="https://wa.me/442038765544" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.5 6.5 0 0 0 1.4 3.4 14.6 14.6 0 0 0 5.6 4.9c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.3ZM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8ZM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.6 1.4A11.8 11.8 0 0 0 20.5 3.5Z"/></svg><span class="x-chat-text">Chat<span class="x-chat-more"> with us</span></span></a>
+          <a class="x-btn x-chat" href="https://wa.me/447949982999" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.5 6.5 0 0 0 1.4 3.4 14.6 14.6 0 0 0 5.6 4.9c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.3ZM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8ZM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.6 1.4A11.8 11.8 0 0 0 20.5 3.5Z"/></svg><span class="x-chat-text">Chat<span class="x-chat-more"> with us</span></span></a>
           <a class="x-hacct" href="../../login.html" aria-label="Login / Register" title="Login / Register"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
           <a class="x-btn x-btn--red" href="../../index.html#book">Book Now</a>
           <button class="x-burger" type="button" aria-label="Menu" aria-expanded="false" id="burger"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -934,7 +946,7 @@
 <p>This planning is especially important for early departures or late arrivals when public transport is limited and reliability matters most.</p>
 <h2 id="reliability-should-come-before-price"><strong>Reliability Should Come Before Price</strong></h2>
 <p>One of the biggest mistakes travelers make is choosing transport based on price alone. Over the years, I’ve picked up countless passengers who were let down by cheap, unlicensed, or poorly managed services.</p>
-<p>A reliable airport taxi service confirms bookings clearly, tracks flight timings, and communicates if anything changes. Reliability means the car arrives when promised, the driver knows the route, and you’re not left waiting outside with luggage wondering where your ride is.</p>
+<p>A reliable airport transfer service confirms bookings clearly, tracks flight timings, and communicates if anything changes. Reliability means the car arrives when promised, the driver knows the route, and you’re not left waiting outside with luggage wondering where your ride is.</p>
 <p>Paying a little extra for consistency often saves you far more stress and missed flights.</p>
 <h2 id="professional-standards-matter-more-than-people-think"><strong>Professional Standards Matter More Than People Think</strong></h2>
 <p>London airport driving is not simple. It involves strict drop-off rules, waiting zones, timing restrictions, and constant traffic management. That’s why working with a provider offering transport serviceis important.</p>
@@ -978,7 +990,7 @@
 <p>Choosing one provider for both legs of the journey reduces confusion and keeps travel plans consistent.</p>
 <h2 id="why-experience-still-matters-in-transport-services"><strong>Why Experience Still Matters in Transport Services</strong></h2>
 <p>Technology has changed booking systems, but experience still matters on the road. Knowing alternative routes, understanding airport rules, and handling real-world issues comes from years behind the wheel.</p>
-<p>That’s why many travelers choose companies offering a <a href="https://www.kurvlondon.com/"><strong>Professional Minibus and Taxi Service</strong></a> with a proven track record rather than newly launched platforms with little local knowledge.</p>
+<p>That’s why many travelers choose companies offering a <a href="https://www.kurvlondon.com/"><strong>Professional Minibus and Private Hire Service</strong></a> with a proven track record rather than newly launched platforms with little local knowledge.</p>
 <p>Experience shows in the details.</p>
 <h2 id="dedicated-transfer-services"><strong>Dedicated Transfer Services</strong></h2>
 <p>For travelers looking for focused airport solutions, <a href="https://www.kurvlondon.com/">Kurv London</a>provides better coordination, proper scheduling, and drivers familiar with airport-specific challenges.</p>
@@ -1029,11 +1041,11 @@
             </div>
           </div>
           <div class="x-foot2__contact">
-            <a class="x-foot2__ci" href="tel:02038765544"><span class="i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><small>Phone</small>020 3876 5544</span></a>
+            <a class="x-foot2__ci" href="tel:+442038765544"><span class="i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><small>Phone</small>020 3876 5544</span></a>
             <a class="x-foot2__ci" href="mailto:info@kurvlondon.com"><span class="i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span><small>Email</small>info@kurvlondon.com</span></a>
             <address class="x-foot2__ci"><span class="i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span><small>Address</small>450 Bath Road, London, UB7 0EB</span></address>
-            <a class="x-foot2__ci" href="https://wa.me/442038765544" target="_blank" rel="noopener"><span class="i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg></span><span><small>Chat with us</small>WhatsApp +44 20 3876 5544</span></a>
-            <div class="x-foot2__btns"><a class="x-btn x-btn--red" href="../../index.html#book">Book a Ride</a><a class="x-btn" href="tel:02038765544">Call Now</a></div>
+            <a class="x-foot2__ci" href="https://wa.me/447949982999" target="_blank" rel="noopener"><span class="i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg></span><span><small>Chat with us</small>WhatsApp +44 7949 982999</span></a>
+            <div class="x-foot2__btns"><a class="x-btn x-btn--red" href="../../index.html#book">Book a Ride</a><a class="x-btn" href="tel:+442038765544">Call Now</a></div>
           </div>
         </div>
         <div class="x-foot2__links">
@@ -1046,6 +1058,7 @@
           <span><b style="color:#a1a1aa;font-weight:500">Company Details:</b> Kurv London Ltd · TfL operator licence 010281 · Company no. 12859715</span>
           <span class="x-foot__legal"><a href="../../privacy-policy.html">Privacy Policy</a><span aria-hidden="true">·</span><a href="../../terms-and-conditions.html">Terms &amp; Conditions</a></span>
         </div>
+        <p class="x-foot__copy">&copy; <span class="x-yr">2026</span> Kurv London Ltd. All rights reserved. <span class="x-dev">Developed by <a href="https://mavoctechnologies.com" target="_blank" rel="noopener">Mavoc Technologies</a></span></p><script>/* foot:copy */(function(){var y=String(new Date().getFullYear());[].forEach.call(document.querySelectorAll(".x-yr"),function(e){e.textContent=y;});})();</script>
       </div>
     </footer>
 

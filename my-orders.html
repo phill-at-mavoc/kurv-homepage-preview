@@ -1436,6 +1436,25 @@ body.is-out .ap-body { grid-template-columns: minmax(0,1fr); background: none; }
   .kv-rail > * { flex: 0 0 calc((100% - 16px) / 1.15); max-width: none; min-width: 0; scroll-snap-align: start; }
 }
 </style>
+<style>/* places:ac */
+.k-ac { position: absolute; left: 0; right: 0; top: 100%; z-index: 60; margin: 6px 0 0; padding: 6px; list-style: none; background: #141416; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,.5); max-height: 280px; overflow-y: auto; }
+.k-ac[hidden] { display: none; }
+.k-ac li { padding: 10px 12px; border-radius: 8px; color: #e4e4e7; font-size: 14.5px; line-height: 1.35; cursor: pointer; }
+.k-ac li[aria-selected="true"], .k-ac li:hover { background: rgba(200,16,46,.18); color: #fff; }
+.k-ac__foot { padding: 6px 12px 2px !important; font-size: 11px !important; color: #6e6e75 !important; cursor: default !important; background: none !important; }
+</style>
+<style>/* foot:copy */
+.x-foot__copy { margin: 14px 0 0; font-size: 12.5px; line-height: 1.6; color: #6e6e75; }
+.x-foot__copy a, .x-lfoot__copy a, .ap-foot .x-dev a { color: #a1a1aa; text-decoration: underline; text-decoration-color: rgba(161,161,170,.35); text-underline-offset: 2px; transition: color .2s; }
+.x-foot__copy a:hover, .x-lfoot__copy a:hover, .ap-foot .x-dev a:hover { color: #fff; }
+.x-foot__copy .x-dev, .x-lfoot__copy .x-dev, .ap-foot .x-dev { white-space: nowrap; }
+.ap-foot .ap-foot__c { white-space: normal; text-align: center; }
+.x-lfoot p.x-lfoot__copy { flex-basis: 100%; font-size: 12.5px; line-height: 1.6; }
+</style>
+<style>/* protect:v1 */
+body { -webkit-user-select: none; -moz-user-select: none; user-select: none; }
+input,textarea,select,[contenteditable]:not([contenteditable="false"]),[contenteditable] *,[data-allow-copy] { -webkit-user-select: text; -moz-user-select: text; user-select: text; }
+</style><script>/* protect:v1 */(function(){if(window.__kurvProtect)return;window.__kurvProtect=1;var OK='input,textarea,select,[contenteditable]:not([contenteditable="false"]),[contenteditable] *,[data-allow-copy]',LNK='a[href^="tel:"],a[href^="mailto:"],a[href*="wa.me/"],a[href*="whatsapp.com"]';function el(t){return t&&t.nodeType===3?t.parentNode:t;}function ok(t){t=el(t);return !!(t&&t.closest&&t.closest(OK));}function stop(e){if(!ok(e.target))e.preventDefault();}document.addEventListener("copy",stop,true);document.addEventListener("cut",stop,true);document.addEventListener("selectstart",stop,true);document.addEventListener("contextmenu",function(e){var t=el(e.target);if(ok(t)||(t&&t.closest&&t.closest(LNK)))return;e.preventDefault();},true);document.addEventListener("keydown",function(e){var c=e.code||"",k=(e.key||"").toLowerCase(),m=e.ctrlKey||e.metaKey,L=c.indexOf("Key")===0?c.slice(3).toLowerCase():k;if(e.key==="F12"||c==="F12"||(m&&e.shiftKey&&"ijck".indexOf(L)>=0&&L)||(e.metaKey&&e.altKey&&"ijc".indexOf(L)>=0&&L)||(m&&!e.shiftKey&&!e.altKey&&(L==="u"||L==="s"))){e.preventDefault();e.stopPropagation();}},true);})();</script>
 </head>
   <body class="ap-page">
     <!-- polish:loader --><div class="x-loader" id="x-loader" aria-hidden="true"><div class="x-loader__in"><img src="kurv-logo.png" alt="" width="149" height="28" /><span class="x-loader__bar"></span></div></div><!-- /polish:loader -->
@@ -1575,7 +1594,7 @@ body.is-out .ap-body { grid-template-columns: minmax(0,1fr); background: none; }
           <p class="ac-states" aria-label="Mockup states"><span>Mockup states:</span><a href="my-orders.html" data-st="orders">Sample orders</a><a href="my-orders.html?state=empty" data-st="empty">No orders</a><a href="my-orders.html?state=signed-out" data-st="signed-out">Signed out</a><span aria-hidden="true">·</span><span>Account:</span><a href="?type=personal" data-ty="personal">Personal</a><a href="?type=business" data-ty="business">Business</a><span>· Example data, nothing is saved.</span></p>
       </section>
           </div>
-          <footer class="ap-foot"><p>© <span id="ap-yr">2026</span> Kurv London<span aria-hidden="true">·</span><a href="privacy-policy.html">Privacy</a><span aria-hidden="true">·</span><a href="terms-and-conditions.html">Terms</a><span aria-hidden="true">·</span><a href="complaint-procedure.html">Complaint procedure</a></p></footer>
+          <footer class="ap-foot"><p class="ap-foot__copy"><span class="ap-foot__c">&copy; <span class="x-yr" id="ap-yr">2026</span> Kurv London Ltd. All rights reserved. <span class="x-dev">Developed by <a href="https://mavoctechnologies.com" target="_blank" rel="noopener">Mavoc Technologies</a></span></span><span aria-hidden="true">·</span><a href="privacy-policy.html">Privacy</a><span aria-hidden="true">·</span><a href="terms-and-conditions.html">Terms</a><span aria-hidden="true">·</span><a href="complaint-procedure.html">Complaint procedure</a></p></footer><script>/* foot:copy */(function(){var y=String(new Date().getFullYear());[].forEach.call(document.querySelectorAll(".x-yr"),function(e){e.textContent=y;});})();</script>
         </main>
       </div>
     </div>
@@ -1914,8 +1933,9 @@ window.KAcc = (function () {
 
   /* ---- account header ---- */
   var SV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function cell(k, v, sub, cls) { return '<div class="ac-stat' + (cls ? " " + cls : "") + '"><dt>' + k + '</dt><dd>' + v + (sub ? '<small>' + sub + '</small>' : '') + '</dd></div>'; }
+  /* esc:v1 */ function escapeHtml(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  window.escapeHtml = escapeHtml; function esc(s) { return escapeHtml(s); }
+  function cell(k, v, sub, cls) { return '<div class="ac-stat' + (cls ? " " + cls : "") + '"><dt>' + esc(k) + '</dt><dd>' + esc(v) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</dd></div>'; }
   function paintBar() {
     var u = user(), bar = document.getElementById("ac-bar"); if (!bar) return;
     bar.hidden = signedOut;
@@ -2018,7 +2038,7 @@ window.KAcc = (function () {
   function short(a) { return String(a).split(",")[0]; }
   function hrs(o) { return KAcc.hrs(o); }
   var live = KAcc.upcoming;
-  function method(o) { return o.biz ? "Monthly invoice" : o.method.toUpperCase(); }
+  function method(o) { return o.biz ? "Monthly invoice" : esc(String(o.method || "").toUpperCase()); }
   function invMonth(o) { return MN[o.pickup.getMonth()] + " " + o.pickup.getFullYear(); }
   function payLine(o) { return o.biz ? (o.status === "cancelled" ? "Not invoiced" : (o.pay === "invoiced" ? "On " + invMonth(o) + " invoice" : "Goes on " + invMonth(o) + " invoice")) : ""; }
   function find(ref) { var L = KAcc.orders(); for (var i = 0; i < L.length; i++) if (L[i].ref === ref) return L[i]; }
@@ -2027,9 +2047,9 @@ window.KAcc = (function () {
 
   function liveActs(o, withReceipt) {
     var h = hrs(o), canAmend = h > 12, canCancel = h > 24, acts = "";
-    if (withReceipt) acts += '<button type="button" class="od-act" data-rc="' + o.ref + '">' + I.rcpt + 'Receipt</button>';
-    acts += canAmend ? '<a class="od-act" href="' + esc(amendUrl(o)) + '" data-amend="' + o.ref + '">' + I.edit + 'Amend</a>' : '<span class="od-act" aria-disabled="true" title="Amendments close 12 hours before pickup">' + I.edit + 'Amend</span>';
-    acts += canCancel ? '<button type="button" class="od-act" data-cancel="' + o.ref + '">' + I.x + 'Cancel</button>' : '<span class="od-act" aria-disabled="true" title="Free cancellation closes 24 hours before pickup">' + I.x + 'Cancel</span>';
+    if (withReceipt) acts += '<button type="button" class="od-act" data-rc="' + esc(o.ref) + '">' + I.rcpt + 'Receipt</button>';
+    acts += canAmend ? '<a class="od-act" href="' + esc(amendUrl(o)) + '" data-amend="' + esc(o.ref) + '">' + I.edit + 'Amend</a>' : '<span class="od-act" aria-disabled="true" title="Amendments close 12 hours before pickup">' + I.edit + 'Amend</span>';
+    acts += canCancel ? '<button type="button" class="od-act" data-cancel="' + esc(o.ref) + '">' + I.x + 'Cancel</button>' : '<span class="od-act" aria-disabled="true" title="Free cancellation closes 24 hours before pickup">' + I.x + 'Cancel</span>';
     return acts;
   }
   function liveNote(o) {
@@ -2044,14 +2064,14 @@ window.KAcc = (function () {
   }
   function card(o) {
     var acts = "", note = "";
-    acts += '<button type="button" class="od-act" data-rc="' + o.ref + '">' + I.rcpt + 'Receipt</button>';
-    acts += '<button type="button" class="od-act" data-pdf="' + o.ref + '">' + I.pdf + 'Download PDF</button>';
+    acts += '<button type="button" class="od-act" data-rc="' + esc(o.ref) + '">' + I.rcpt + 'Receipt</button>';
+    acts += '<button type="button" class="od-act" data-pdf="' + esc(o.ref) + '">' + I.pdf + 'Download PDF</button>';
     if (live(o)) { acts += liveActs(o); note = liveNote(o); }
-    else acts += '<button type="button" class="od-act" data-rebook="' + o.ref + '">' + I.redo + 'Rebook</button>';
-    var facts = '<div><dt>Pickup</dt><dd>' + PPP(o.pickup) + '<small>' + hm(o.pickup) + '</small></dd></div><div><dt>Vehicle</dt><dd>' + o.veh + '</dd></div><div><dt>Trip</dt><dd>' + (o.round ? "Round Trip" : "One Way") + '</dd></div>';
+    else acts += '<button type="button" class="od-act" data-rebook="' + esc(o.ref) + '">' + I.redo + 'Rebook</button>';
+    var facts = '<div><dt>Pickup</dt><dd>' + PPP(o.pickup) + '<small>' + hm(o.pickup) + '</small></dd></div><div><dt>Vehicle</dt><dd>' + esc(o.veh) + '</dd></div><div><dt>Trip</dt><dd>' + (o.round ? "Round Trip" : "One Way") + '</dd></div>';
     if (o.biz) facts += '<div><dt>Passenger</dt><dd>' + esc(o.passenger) + '<small>Booked by ' + esc(o.booker) + '</small></dd></div><div><dt>Cost centre / PO</dt><dd>' + (o.po ? esc(o.po) : '<span class="od__none">Not set</span>') + '</dd></div>';
-    return '<article class="ac-card od' + (o.biz ? " od--biz" : "") + '" data-ref="' + o.ref + '">' +
-      '<div class="od__top"><div><div class="od__ref"><h3>Booking #' + o.ref + '</h3><span class="od-badge od-badge--' + o.status + '">' + ST[o.status] + '</span></div>' +
+    return '<article class="ac-card od' + (o.biz ? " od--biz" : "") + '" data-ref="' + esc(o.ref) + '">' +
+      '<div class="od__top"><div><div class="od__ref"><h3>Booking #' + esc(o.ref) + '</h3><span class="od-badge od-badge--' + esc(o.status) + '">' + esc(ST[o.status]) + '</span></div>' +
       '<p class="od__date">' + I.cal + PPP(o.created) + '</p></div><p class="od__amt">' + money(o.total) + '</p></div>' +
       '<div class="od__body"><div class="od__left"><ul class="od__route"><li><span>From:</span><b>' + esc(o.from) + '</b></li>' + (o.via ? '<li class="is-via"><span>Via:</span><b>' + esc(o.via) + '</b></li>' : '') + '<li class="is-to"><span>To:</span><b>' + esc(o.to) + '</b></li></ul>' + priceBlock(o) + '</div>' +
       '<div class="od__side"><dl class="od__facts">' + facts + '</dl></div></div>' +
@@ -2063,10 +2083,10 @@ window.KAcc = (function () {
   function nextCard(o) {
     if (!o) return '<div class="ac-card nx nx--none"><p class="nx__eyebrow">Your next trip</p><h2>No upcoming trips</h2><p class="nx__muted">Book a ride and it will show here with your driver details.</p><a class="x-btn x-btn--red" href="#book" data-tobook>Book a ride</a></div>';
     var note = liveNote(o);
-    return '<article class="ac-card nx" data-next="' + o.ref + '">' +
-      '<div class="nx__hd"><div><p class="nx__eyebrow">Your next trip</p><h2>' + wk(o.pickup) + ' · ' + hm(o.pickup) + '</h2><p class="nx__muted">' + I.clock + 'Pickup ' + until(o) + ' · Booking #' + o.ref + '</p></div><span class="od-badge od-badge--' + o.status + '">' + ST[o.status] + '</span></div>' +
+    return '<article class="ac-card nx" data-next="' + esc(o.ref) + '">' +
+      '<div class="nx__hd"><div><p class="nx__eyebrow">Your next trip</p><h2>' + wk(o.pickup) + ' · ' + hm(o.pickup) + '</h2><p class="nx__muted">' + I.clock + 'Pickup ' + until(o) + ' · Booking #' + esc(o.ref) + '</p></div><span class="od-badge od-badge--' + esc(o.status) + '">' + esc(ST[o.status]) + '</span></div>' +
       '<ul class="od__route nx__route"><li><span>From:</span><b>' + esc(o.from) + '</b></li>' + (o.via ? '<li class="is-via"><span>Via:</span><b>' + esc(o.via) + '</b></li>' : '') + '<li class="is-to"><span>To:</span><b>' + esc(o.to) + '</b></li></ul>' +
-      '<dl class="nx__facts"><div><dt>Vehicle</dt><dd>' + o.veh + '</dd></div><div><dt>' + (o.biz ? "Passenger" : "Passengers") + '</dt><dd>' + (o.biz ? esc(o.passenger) : o.pax) + '</dd></div><div><dt>' + (o.flight ? "Flight" : "Trip") + '</dt><dd>' + (o.flight || (o.round ? "Round Trip" : "One Way")) + '</dd></div><div><dt>Total</dt><dd>' + money(o.total) + (o.biz ? '<small>7% discount applied</small>' : '') + '</dd></div></dl>' +
+      '<dl class="nx__facts"><div><dt>Vehicle</dt><dd>' + esc(o.veh) + '</dd></div><div><dt>' + (o.biz ? "Passenger" : "Passengers") + '</dt><dd>' + (o.biz ? esc(o.passenger) : esc(o.pax)) + '</dd></div><div><dt>' + (o.flight ? "Flight" : "Trip") + '</dt><dd>' + (esc(o.flight) || (o.round ? "Round Trip" : "One Way")) + '</dd></div><div><dt>Total</dt><dd>' + money(o.total) + (o.biz ? '<small>7% discount applied</small>' : '') + '</dd></div></dl>' +
       '<div class="nx__drv"><span class="nx__drv-ic">' + I.car + '</span><div><b>Driver details <i class="ac-tag">Placeholder</i></b><span>Your driver\'s name, mobile and vehicle registration will show here once a driver is assigned.</span></div></div>' +
       '<div class="nx__acts">' + liveActs(o, true) + '</div>' + (note ? '<p class="od__note nx__note">' + note + '</p>' : '') +
       '</article>';
@@ -2077,7 +2097,7 @@ window.KAcc = (function () {
     var lt = lastTrip(), biz = KAcc.isBiz();
     function t(tag, attrs, ic, title, sub, dis) { return '<' + tag + ' class="ac-tile"' + attrs + (dis ? ' aria-disabled="true"' : '') + '><span class="ac-tile__ic">' + ic + '</span><span class="ac-tile__tx"><b>' + title + '</b><small>' + sub + '</small></span>' + I.arrow + '</' + tag + '>'; }
     return t("a", ' href="#book" data-tobook', I.plus, "Book a ride", "Get a fixed price") +
-      (lt ? t("button", ' type="button" data-rebook="' + lt.ref + '"', I.redo, "Rebook last trip", esc(short(lt.from)) + " → " + esc(short(lt.to))) : t("button", ' type="button" data-norebook', I.redo, "Rebook last trip", "No past trips yet", true)) +
+      (lt ? t("button", ' type="button" data-rebook="' + esc(lt.ref) + '"', I.redo, "Rebook last trip", esc(short(lt.from)) + " → " + esc(short(lt.to))) : t("button", ' type="button" data-norebook', I.redo, "Rebook last trip", "No past trips yet", true)) +
       t("a", ' href="' + KAcc.withType("my-orders.html?tab=settings") + '" data-tabgo="settings"', I.user, "Manage account", biz ? "Company details, billing, password" : "Profile, password, account type") +
       t("a", ' href="get-help.html"', I.help, "Get help", "FAQs or call 020 3876 5544");
   }
@@ -2110,14 +2130,14 @@ window.KAcc = (function () {
     return '<div class="ac-card iv"><div class="iv__hd"><div><h3>Monthly invoices</h3><p>One invoice per month for all company bookings, with the 7% business discount applied. Next invoice: ' + (function (d) { return d.getDate() + " " + MN[d.getMonth()] + " " + d.getFullYear(); })(KAcc.nextInvoice()) + '.</p></div><span class="ac-tag">Example data</span></div>' +
       '<div class="iv__row iv__row--hd" aria-hidden="true"><span>Month</span><span>Invoice</span><span>Bookings</span><span>Amount</span><span>Status</span><span></span></div>' +
       L.map(function (v) {
-        return '<div class="iv__row" data-inv="' + v.no + '"><span class="iv__m"><b>' + v.month + '</b><small>Issued ' + PP(v.issued) + '</small></span><span class="iv__no"><i>Invoice</i>' + v.no + '</span><span class="iv__n"><i>Bookings</i>' + v.count + '</span><span class="iv__amt"><i>Amount</i>' + money(v.amount) + '<small>incl. ' + money(v.disc) + ' saved</small></span>' +
-          '<span class="iv__st"><span class="od-badge od-badge--' + (v.status === "paid" ? "confirmed" : "pending") + '">' + (v.status === "paid" ? "Paid" : "Due") + '</span></span><span class="iv__act"><button type="button" class="od-act" data-ipdf="' + v.no + '">' + I.pdf + 'Download PDF</button></span></div>';
+        return '<div class="iv__row" data-inv="' + esc(v.no) + '"><span class="iv__m"><b>' + esc(v.month) + '</b><small>Issued ' + PP(v.issued) + '</small></span><span class="iv__no"><i>Invoice</i>' + esc(v.no) + '</span><span class="iv__n"><i>Bookings</i>' + esc(v.count) + '</span><span class="iv__amt"><i>Amount</i>' + money(v.amount) + '<small>incl. ' + money(v.disc) + ' saved</small></span>' +
+          '<span class="iv__st"><span class="od-badge od-badge--' + (v.status === "paid" ? "confirmed" : "pending") + '">' + (v.status === "paid" ? "Paid" : "Due") + '</span></span><span class="iv__act"><button type="button" class="od-act" data-ipdf="' + esc(v.no) + '">' + I.pdf + 'Download PDF</button></span></div>';
       }).join("") + '</div>';
   }
 
   function list() {
     var L = KAcc.orders(), up = L.filter(live).sort(function (a, b) { return a.pickup - b.pickup; }), past = L.filter(function (o) { return !live(o); }).sort(function (a, b) { return b.pickup - a.pickup; });
-    function tab(k, label, n) { return '<button type="button" role="tab" aria-selected="' + (view === k) + '" data-view="' + k + '">' + label + (n != null ? ' <span>' + n + '</span>' : '') + '</button>'; }
+    function tab(k, label, n) { return '<button type="button" role="tab" aria-selected="' + (view === k) + '" data-view="' + esc(k) + '">' + label + (n != null ? ' <span>' + esc(n) + '</span>' : '') + '</button>'; }
     var html = '<div class="ac-listhd"><div class="ac-seg" role="tablist" aria-label="Orders">' + tab("upcoming", "Upcoming", up.length) + tab("past", "Past", past.length) + '</div>' +
       '<p class="ac-policy">Amend free up to 12 hours before pickup · Cancel up to 24 hours before for a full refund</p></div>';
     var cur = view === "past" ? past : up;
@@ -2207,18 +2227,18 @@ window.KAcc = (function () {
     if (a && tab !== "overview" && !e.target.closest("#ac-modal")) show("overview", "push");
   }, true);
 
-  function kv(k, v) { return v ? '<div><dt>' + k + '</dt><dd>' + esc(v) + '</dd></div>' : ''; }
+  function kv(k, v) { return v ? '<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>' : ''; }
   function receipt(o) {
     var u = KAcc.user();
     var pay = o.biz ? kv("Method", "Monthly invoice") + kv("Status", PAYST[o.pay] + (o.status !== "cancelled" ? " · " + invMonth(o) + " invoice" : "")) + kv("Fare", money(o.fare)) + kv("Discount", "−" + money(o.disc) + " (7% business discount)") : kv("Method", o.method.toUpperCase()) + kv("Status", PAYST[o.pay] + (o.paid && o.pay !== "pending" ? " · " + PP(o.paid) : ""));
     var pax = o.biz ? kv("Company", u.company) + kv("Passenger", o.passenger) + kv("Booked by", o.booker + " · " + u.email) + kv("Cost centre / PO", o.po) : kv("Name", u.name) + kv("Email", u.email) + kv("Mobile", u.phone);
-    KAcc.open('<h2 id="ac-modal-h">Booking #' + o.ref + '</h2><p class="au-modal__sub">Receipt · booked ' + PPP(o.created) + ' · <span class="od-badge od-badge--' + o.status + '" style="vertical-align:1px">' + ST[o.status] + '</span></p>' +
+    KAcc.open('<h2 id="ac-modal-h">Booking #' + esc(o.ref) + '</h2><p class="au-modal__sub">Receipt · booked ' + PPP(o.created) + ' · <span class="od-badge od-badge--' + esc(o.status) + '" style="vertical-align:1px">' + esc(ST[o.status]) + '</span></p>' +
       '<div class="rc-sec"><h3>Journey</h3><dl class="rc-kv">' + kv("From", o.from) + kv("Via", o.via) + kv("To", o.to) + kv("Pickup", PPP(o.pickup) + " at " + hm(o.pickup)) + kv("Trip", o.round ? "Round Trip" : "One Way") + kv("Flight", o.flight) + '</dl></div>' +
       '<div class="rc-sec"><h3>Vehicle</h3><dl class="rc-kv">' + kv("Vehicle", o.veh) + kv("Passengers", o.pax) + '</dl></div>' +
       '<div class="rc-sec"><h3>Passenger</h3><dl class="rc-kv">' + pax + '</dl></div>' +
       '<div class="rc-sec"><h3>Payment</h3><dl class="rc-kv">' + pay + '</dl></div>' +
       '<div class="rc-tot"><span>Total</span><span>' + money(o.total) + '</span></div>' +
-      '<div class="rc-acts"><button type="button" class="od-act" data-print>' + I.print + 'Print</button><button type="button" class="od-act" data-pdf="' + o.ref + '">' + I.pdf + 'Download PDF</button></div>', true);
+      '<div class="rc-acts"><button type="button" class="od-act" data-print>' + I.print + 'Print</button><button type="button" class="od-act" data-pdf="' + esc(o.ref) + '">' + I.pdf + 'Download PDF</button></div>', true);
   }
 
   function withPdf(go) {
@@ -2285,8 +2305,8 @@ window.KAcc = (function () {
 
   function askCancel(o) {
     var how = o.biz ? "It will not appear on your monthly invoice." : "Cancellations made at least 24 hours before pickup get a full refund of " + money(o.total) + " to your " + (o.method === "paypal" ? "PayPal account" : "card") + ".";
-    KAcc.open('<h2 id="ac-modal-h">Cancel booking #' + o.ref + '?</h2><p class="au-modal__sub">Pickup ' + PPP(o.pickup) + ' at ' + hm(o.pickup) + '. ' + how + '</p>' +
-      '<div class="au-modal__acts"><button type="button" class="x-btn" data-close>Keep booking</button><button type="button" class="x-btn x-btn--red" data-docancel="' + o.ref + '">Cancel booking</button></div>');
+    KAcc.open('<h2 id="ac-modal-h">Cancel booking #' + esc(o.ref) + '?</h2><p class="au-modal__sub">Pickup ' + PPP(o.pickup) + ' at ' + hm(o.pickup) + '. ' + how + '</p>' +
+      '<div class="au-modal__acts"><button type="button" class="x-btn" data-close>Keep booking</button><button type="button" class="x-btn x-btn--red" data-docancel="' + esc(o.ref) + '">Cancel booking</button></div>');
   }
   function rebook(o) {
     if (!o) return;
@@ -2405,5 +2425,52 @@ var an=d.animate({height:[start+"px",end+"px"]},{duration:DUR,easing:EASE});d._k
 var mnav=document.getElementById("mnav"),hdr=document.querySelector(".x-header"),root=document.documentElement;if(mnav&&hdr){var sync=function(){var open=mnav.classList.contains("is-open");root.classList.toggle("kv-lock",open);if(open){var r=hdr.querySelector(".x-wrap")||hdr;root.style.setProperty("--kv-mtop",Math.max(0,Math.round(r.getBoundingClientRect().bottom))+"px");}};new MutationObserver(sync).observe(mnav,{attributes:true,attributeFilter:["class"]});addEventListener("resize",sync);addEventListener("keydown",function(e){if(e.key==="Escape"&&mnav.classList.contains("is-open")){mnav.classList.remove("is-open");var b=document.getElementById("burger");if(b){b.setAttribute("aria-expanded","false");b.focus();}}});sync();}
 document.querySelectorAll(".kv-rail").forEach(function(rail){var bar=rail.nextElementSibling;if(!bar||!bar.classList.contains("kv-bar"))return;var fill=bar.firstElementChild;var paint=function(){var max=rail.scrollWidth-rail.clientWidth;bar.hidden=max<=4;if(max<=4)return;var vis=rail.clientWidth/rail.scrollWidth,p=rail.scrollLeft/max;fill.style.transform="scaleX("+Math.min(1,vis+(1-vis)*p)+")";};rail.addEventListener("scroll",paint,{passive:true});addEventListener("resize",paint);addEventListener("load",paint);paint();
 var down=false,moved=false,sx=0,sl=0;rail.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse"||e.button!==0||rail.scrollWidth<=rail.clientWidth+4)return;down=true;moved=false;sx=e.clientX;sl=rail.scrollLeft;});addEventListener("pointermove",function(e){if(!down)return;var dx=e.clientX-sx;if(!moved&&Math.abs(dx)>5){moved=true;rail.classList.add("is-drag");}if(moved){rail.scrollLeft=sl-dx;e.preventDefault();}});addEventListener("pointerup",function(){if(!down)return;down=false;if(moved){var left=rail.scrollLeft;rail.classList.remove("is-drag");rail.scrollLeft=left;var c=rail.children[0],st=c?c.getBoundingClientRect().width+16:1;rail.scrollTo({left:Math.round(left/st)*st,behavior:"smooth"});}});rail.addEventListener("click",function(e){if(moved){e.preventDefault();moved=false;}},true);});})();</script>
+<script>/* places:ac — Google Places (New) suggestions on pickup / drop-off / via. Dormant until the app sets window.__KURV_MAPS_KEY. */
+(function(){
+  var IDS=["f-pick","f-drop","f-via"],lib=null,loading=null,token=null;
+  function key(){return window.__KURV_MAPS_KEY||"";}
+  function load(){
+    if(lib)return Promise.resolve(lib);
+    if(loading)return loading;
+    loading=new Promise(function(res,rej){
+      function go(){google.maps.importLibrary("places").then(function(l){lib=l;res(l);},rej);}
+      if(window.google&&google.maps&&google.maps.importLibrary)return go();
+      window.__kurvMapsReady=go;
+      var sc=document.createElement("script");sc.async=true;
+      sc.src="https://maps.googleapis.com/maps/api/js?key="+encodeURIComponent(key())+"&libraries=places&loading=async&callback=__kurvMapsReady";
+      sc.onerror=rej;document.head.appendChild(sc);
+    });
+    return loading;
+  }
+  function attach(inp){
+    if(inp._kac)return;inp._kac=1;
+    var box=inp.parentNode;if(getComputedStyle(box).position==="static")box.style.position="relative";
+    var ul=document.createElement("ul");ul.className="k-ac";ul.hidden=true;ul.id=inp.id+"-ac";ul.setAttribute("role","listbox");box.appendChild(ul);
+    inp.setAttribute("role","combobox");inp.setAttribute("aria-autocomplete","list");inp.setAttribute("aria-controls",ul.id);inp.setAttribute("aria-expanded","false");
+    var items=[],act=-1,timer=null,seq=0;
+    function close(){ul.hidden=true;inp.setAttribute("aria-expanded","false");act=-1;}
+    function pick(i){var it=items[i];if(!it)return;inp.value=it;close();token=null;
+      inp.dispatchEvent(new Event("input",{bubbles:true}));inp.dispatchEvent(new Event("change",{bubbles:true}));}
+    function render(){ul.innerHTML="";items.forEach(function(t,i){var li=document.createElement("li");li.setAttribute("role","option");li.id=ul.id+"-"+i;li.textContent=t;
+        li.setAttribute("aria-selected",i===act?"true":"false");li.addEventListener("mousedown",function(e){e.preventDefault();pick(i);});ul.appendChild(li);});
+      if(items.length){var ft=document.createElement("li");ft.className="k-ac__foot";ft.setAttribute("aria-hidden","true");ft.textContent="Powered by Google";ul.appendChild(ft);}
+      ul.hidden=!items.length;inp.setAttribute("aria-expanded",items.length?"true":"false");}
+    function query(){var v=inp.value.trim(),my=++seq;if(v.length<3){items=[];render();return;}
+      load().then(function(l){if(!token)token=new l.AutocompleteSessionToken();
+        return l.AutocompleteSuggestion.fetchAutocompleteSuggestions({input:v,includedRegionCodes:["gb"],language:"en-GB",sessionToken:token});})
+      .then(function(r){if(my!==seq)return;items=(r&&r.suggestions||[]).map(function(s){return s.placePrediction&&s.placePrediction.text&&s.placePrediction.text.toString();}).filter(Boolean).slice(0,6);act=-1;render();})
+      .catch(function(){items=[];render();});}
+    inp.addEventListener("input",function(e){if(!e.isTrusted)return;clearTimeout(timer);timer=setTimeout(query,220);});
+    inp.addEventListener("keydown",function(e){if(ul.hidden)return;
+      if(e.key==="ArrowDown"){e.preventDefault();act=(act+1)%items.length;render();}
+      else if(e.key==="ArrowUp"){e.preventDefault();act=(act-1+items.length)%items.length;render();}
+      else if(e.key==="Enter"&&act>=0){e.preventDefault();pick(act);}
+      else if(e.key==="Escape"){close();}});
+    inp.addEventListener("blur",function(){setTimeout(close,120);});
+  }
+  function init(e){if(!key())return;var t=e&&e.target;if(t&&IDS.indexOf(t.id)>=0)attach(t);}
+  document.addEventListener("focusin",init,true);
+})();
+</script>
 </body>
 </html>
