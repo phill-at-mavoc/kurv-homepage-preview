@@ -1,0 +1,67 @@
+.x-hero { isolation: isolate; }
+.x-hero::before { z-index: 1; }
+.x-hero > .x-wrap { z-index: 2; }
+.hp-fx { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; contain: strict; }
+.hp-fx > div { position: absolute; inset: 0; display: none; }
+.x-hero[data-hp="a"] .hp-a, .x-hero[data-hp="b"] .hp-b, .x-hero[data-hp="c"] .hp-c { display: block; }
+.hp-fx i { position: absolute; display: block; will-change: transform, opacity; }
+.x-hero.hp-paused .hp-fx *, .x-hero.hp-paused .hp-fx *::before { animation-play-state: paused !important; }
+
+/* A: ember orbs + aurora */
+.hp-orb { border-radius: 50%; width: 52vmax; height: 52vmax; }
+.hp-orb--1 { left: -18vmax; top: -26vmax; background: radial-gradient(closest-side, rgba(200,16,46,.26), rgba(200,16,46,.09) 48%, transparent); animation: hpD1 26s ease-in-out infinite alternate; }
+.hp-orb--2 { right: -16vmax; bottom: -30vmax; background: radial-gradient(closest-side, rgba(232,72,40,.17), rgba(200,16,46,.06) 50%, transparent); animation: hpD2 31s ease-in-out infinite alternate; }
+.hp-orb--3 { width: 38vmax; height: 38vmax; left: 46%; top: 8%; background: radial-gradient(closest-side, rgba(160,10,36,.20), transparent); animation: hpD3 23s ease-in-out infinite alternate; }
+.hp-orb--4 { width: 22vmax; height: 22vmax; left: 18%; top: 52%; background: radial-gradient(closest-side, rgba(255,170,140,.07), transparent); animation: hpD4 19s ease-in-out infinite alternate; }
+.hp-aur { left: -20%; top: -30%; width: 140%; height: 100%; background: radial-gradient(48% 26% at 40% 55%, rgba(200,16,46,.13), transparent 70%), radial-gradient(34% 18% at 62% 48%, rgba(255,110,80,.07), transparent 70%); transform: rotate(-9deg); animation: hpAur 24s ease-in-out infinite alternate; }
+@keyframes hpD1 { to { transform: translate3d(14vw, 10vh, 0) scale(1.18); } }
+@keyframes hpD2 { to { transform: translate3d(-12vw, -14vh, 0) scale(.88); } }
+@keyframes hpD3 { 0% { transform: translate3d(0,0,0) scale(1); opacity: .7; } 100% { transform: translate3d(-9vw, 12vh, 0) scale(1.22); opacity: 1; } }
+@keyframes hpD4 { to { transform: translate3d(10vw, -8vh, 0) scale(1.3); opacity: .4; } }
+@keyframes hpAur { 0% { transform: rotate(-9deg) translate3d(-7%, 0, 0); opacity: .55; } 100% { transform: rotate(-5deg) translate3d(7%, 6%, 0); opacity: 1; } }
+
+/* B: route lines with travelling lights (offset-path, no repaints) */
+.hp-b { --m: radial-gradient(85% 100% at 66% 50%, #000 40%, rgba(0,0,0,.5) 70%, transparent 98%); -webkit-mask-image: var(--m); mask-image: var(--m); }
+.hp-b__stage { position: absolute; left: 50%; top: 50%; width: 1440px; height: 800px; margin: -400px 0 0 -720px; transform: scale(var(--k, 1)); }
+.hp-b__stage svg { position: absolute; inset: 0; }
+.hp-b__roads path { stroke: rgba(255,255,255,.06); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.hp-car { left: 0; top: 0; width: 84px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgba(255,236,214,0), rgba(255,236,214,.35) 55%, #fff6ea); box-shadow: 0 0 8px 1px rgba(255,226,190,.28); offset-rotate: auto; offset-distance: 0%; opacity: 0; will-change: offset-distance, opacity; animation: hpRun 14s linear infinite; }
+.hp-car.t { background: linear-gradient(90deg, rgba(240,58,82,0), rgba(240,58,82,.4) 55%, #ff5a70); box-shadow: 0 0 9px 1px rgba(224,33,63,.35); }
+.hp-b .g1 { animation-duration: 13s; animation-delay: -2s; }
+.hp-b .g2 { animation-duration: 17s; animation-delay: -9s; }
+.hp-b .g3 { animation-duration: 15s; animation-delay: -5s; }
+.hp-b .g4 { animation-duration: 19s; animation-delay: -12s; }
+.hp-b .g5 { animation-duration: 21s; animation-delay: -4s; }
+.hp-b .g6 { animation-duration: 16s; animation-delay: -10s; }
+.hp-b .g7 { animation-duration: 18s; animation-delay: -7s; }
+@keyframes hpRun { 0% { offset-distance: 0%; opacity: 0; } 6% { opacity: .9; } 88% { opacity: .9; } 100% { offset-distance: 100%; opacity: 0; } }
+
+/* C: London night skyline, ken burns + parallax + dust */
+.hp-c { will-change: transform; }
+.hp-c__img { inset: -6% -4%; background: #0a0a0c center 62% / cover no-repeat; transform: scale(1.06); animation: hpKB 38s ease-in-out infinite alternate; opacity: .9; }
+.x-hero[data-hp="c"] .hp-c__img { background-image: url(london-night.jpg); }
+.hp-c__shade { inset: 0; background: linear-gradient(90deg, rgba(5,5,6,.9) 0%, rgba(5,5,6,.74) 38%, rgba(5,5,6,.3) 64%, rgba(5,5,6,.45) 100%), linear-gradient(180deg, rgba(5,5,6,.6), rgba(5,5,6,0) 35%, rgba(5,5,6,.1) 70%, rgba(5,5,6,.9) 100%); will-change: auto; }
+@keyframes hpKB { 0% { transform: scale(1.06) translate3d(0,0,0); } 100% { transform: scale(1.14) translate3d(-2.2%, -1.2%, 0); } }
+.hp-c__dust i { bottom: -12px; width: var(--s, 3px); height: var(--s, 3px); border-radius: 50%; background: radial-gradient(closest-side, rgba(255,214,190,.95), rgba(224,33,63,.35) 60%, transparent); opacity: 0; animation: hpRise var(--d, 18s) linear infinite; animation-delay: var(--dl, 0s); }
+@keyframes hpRise { 0% { transform: translate3d(0,0,0); opacity: 0; } 12% { opacity: var(--o, .6); } 80% { opacity: var(--o, .6); } 100% { transform: translate3d(var(--x, 20px), calc(var(--rise, 700px) * -1), 0); opacity: 0; } }
+@media (max-width: 920px) {
+  .hp-c__shade { background: linear-gradient(180deg, rgba(5,5,6,.82), rgba(5,5,6,.72) 40%, rgba(5,5,6,.5) 62%, rgba(5,5,6,.9) 100%); }
+  .hp-c__img { background-position: 18% 50%; inset: -2% -60% -2% -10%; opacity: .85; }
+  .hp-b__stage { top: 39%; }
+  .hp-b { --m: radial-gradient(120% 60% at 50% 40%, #000 25%, rgba(0,0,0,.45) 60%, transparent 92%); }
+  .hp-car { height: 2.5px; }
+  .hp-orb { width: 80vmax; height: 80vmax; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-fx *, .hp-fx *::before { animation: none !important; }
+  .hp-c__dust { display: none; }
+  .hp-car { display: none; }
+}
+
+/* preview switcher */
+.hp-sw { position: fixed; left: 16px; bottom: 16px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(14,14,16,.86); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 10px 30px rgba(0,0,0,.45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font: 600 12px/1 system-ui, -apple-system, Segoe UI, sans-serif; }
+.hp-sw__l { padding: 0 8px 0 10px; color: #8a8a93; letter-spacing: .08em; text-transform: uppercase; font-size: 10px; }
+.hp-sw button { appearance: none; border: 0; background: none; color: #c9c9cf; font: inherit; padding: 8px 12px; border-radius: 999px; cursor: pointer; }
+.hp-sw button:hover { color: #fff; }
+.hp-sw button[aria-pressed="true"] { background: #c8102e; color: #fff; }
