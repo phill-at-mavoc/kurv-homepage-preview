@@ -561,6 +561,7 @@
       .s-hero .x-field input, .s-hero .x-field select { min-width: 0; }
       .s-hero h1 { font-size: clamp(30px, 4vw, 50px); }
       @media (prefers-reduced-motion: reduce) { .a-hero__media img { animation: none; } }
+/* fix:mobile-zoom */@media (max-width:700px) and (prefers-reduced-motion:no-preference){.a-hero__media img{animation:a-kbm 12s cubic-bezier(.2,.7,.2,1) both;will-change:transform;transform-origin:60% 45%}}@keyframes a-kbm{from{transform:scale(1.16)}to{transform:scale(1)}}/* /fix:mobile-zoom */
       .x-hl { color: var(--x-red2); }
 
       /* Booking bar overlapping the banner */

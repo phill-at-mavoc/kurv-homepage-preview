@@ -592,6 +592,7 @@
       .s-hero__p { color: #c9c9cf; font-size: 17px; line-height: 1.7; max-width: 640px; margin-top: 20px; }
       .a-hero__rule { display: block; width: 72px; height: 3px; border-radius: 2px; background: var(--x-red); margin-top: 28px; }
       @media (prefers-reduced-motion: reduce) { .a-hero__media img { animation: none; } }
+/* fix:mobile-zoom */@media (max-width:700px) and (prefers-reduced-motion:no-preference){.a-hero__media img{animation:a-kbm 12s cubic-bezier(.2,.7,.2,1) both;will-change:transform;transform-origin:60% 45%}}@keyframes a-kbm{from{transform:scale(1.16)}to{transform:scale(1)}}/* /fix:mobile-zoom */
       .x-hl { color: var(--x-red2); }
       .x-elfsight { min-height: 420px; opacity: 0; transition: opacity .4s; }
       .x-elfsight.is-ready { opacity: 1; min-height: 0; }
