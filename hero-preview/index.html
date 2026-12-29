@@ -739,62 +739,83 @@ input,textarea,select,[contenteditable]:not([contenteditable="false"]),[contente
 .x-hero { isolation: isolate; }
 .x-hero::before { z-index: 1; }
 .x-hero > .x-wrap { z-index: 2; }
+/* A, B and D draw their own (moving) pattern, so the static dot grid steps aside */
+.x-hero[data-hp="a"]::before, .x-hero[data-hp="b"]::before, .x-hero[data-hp="d"]::before { display: none; }
 .hp-fx { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; contain: strict; }
 .hp-fx > div { position: absolute; inset: 0; display: none; }
-.x-hero[data-hp="a"] .hp-a, .x-hero[data-hp="b"] .hp-b, .x-hero[data-hp="c"] .hp-c { display: block; }
-.hp-fx i { position: absolute; display: block; will-change: transform, opacity; }
-.x-hero.hp-paused .hp-fx *, .x-hero.hp-paused .hp-fx *::before { animation-play-state: paused !important; }
+.x-hero[data-hp="a"] .hp-a, .x-hero[data-hp="b"] .hp-b, .x-hero[data-hp="c"] .hp-c, .x-hero[data-hp="d"] .hp-d { display: block; }
+.hp-fx i { position: absolute; display: block; }
+.x-hero.hp-paused .hp-fx, .x-hero.hp-paused .hp-fx * { animation-play-state: paused !important; }
 
-/* A: ember orbs + aurora */
-.hp-orb { border-radius: 50%; width: 52vmax; height: 52vmax; }
-.hp-orb--1 { left: -18vmax; top: -26vmax; background: radial-gradient(closest-side, rgba(200,16,46,.26), rgba(200,16,46,.09) 48%, transparent); animation: hpD1 26s ease-in-out infinite alternate; }
-.hp-orb--2 { right: -16vmax; bottom: -30vmax; background: radial-gradient(closest-side, rgba(232,72,40,.17), rgba(200,16,46,.06) 50%, transparent); animation: hpD2 31s ease-in-out infinite alternate; }
-.hp-orb--3 { width: 38vmax; height: 38vmax; left: 46%; top: 8%; background: radial-gradient(closest-side, rgba(160,10,36,.20), transparent); animation: hpD3 23s ease-in-out infinite alternate; }
-.hp-orb--4 { width: 22vmax; height: 22vmax; left: 18%; top: 52%; background: radial-gradient(closest-side, rgba(255,170,140,.07), transparent); animation: hpD4 19s ease-in-out infinite alternate; }
-.hp-aur { left: -20%; top: -30%; width: 140%; height: 100%; background: radial-gradient(48% 26% at 40% 55%, rgba(200,16,46,.13), transparent 70%), radial-gradient(34% 18% at 62% 48%, rgba(255,110,80,.07), transparent 70%); transform: rotate(-9deg); animation: hpAur 24s ease-in-out infinite alternate; }
-@keyframes hpD1 { to { transform: translate3d(14vw, 10vh, 0) scale(1.18); } }
-@keyframes hpD2 { to { transform: translate3d(-12vw, -14vh, 0) scale(.88); } }
-@keyframes hpD3 { 0% { transform: translate3d(0,0,0) scale(1); opacity: .7; } 100% { transform: translate3d(-9vw, 12vh, 0) scale(1.22); opacity: 1; } }
-@keyframes hpD4 { to { transform: translate3d(10vw, -8vh, 0) scale(1.3); opacity: .4; } }
-@keyframes hpAur { 0% { transform: rotate(-9deg) translate3d(-7%, 0, 0); opacity: .55; } 100% { transform: rotate(-5deg) translate3d(7%, 6%, 0); opacity: 1; } }
+/* ---------- A: drifting dot grid + red spotlight sweep ---------- */
+.hp-dots { position: absolute; inset: 0; -webkit-mask-image: radial-gradient(75% 75% at 50% 42%, #000 30%, transparent); mask-image: radial-gradient(75% 75% at 50% 42%, #000 30%, transparent); }
+.hp-drift { position: absolute; display: block; left: -48px; top: -48px; width: calc(var(--hw, 1440px) + 96px); height: calc(var(--hh, 900px) + 96px); background-image: radial-gradient(rgba(255,255,255,.075) 1px, transparent 1.4px); background-size: 24px 24px; will-change: transform; animation: hpDrift 9s linear infinite; }
+.hp-drift--lit { background-image: radial-gradient(rgba(255,72,98,.95) 1.25px, transparent 1.75px); }
+@keyframes hpDrift { from { transform: translate3d(0,0,0); } to { transform: translate3d(24px,24px,0); } }
+.hp-a__spot { --r: 300px; position: absolute; left: 0; top: 0; width: calc(var(--r) * 2); height: calc(var(--r) * 2); overflow: hidden; background: radial-gradient(closest-side, rgba(200,16,46,.11), rgba(200,16,46,.04) 55%, transparent); -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgba(0,0,0,.55) 45%, transparent 100%); mask-image: radial-gradient(closest-side, #000 0%, rgba(0,0,0,.55) 45%, transparent 100%); will-change: transform; animation: hpSpot 26s ease-in-out infinite; }
+.hp-a__inv { position: absolute; left: 0; top: 0; width: var(--hw, 1440px); height: var(--hh, 900px); will-change: transform; animation: hpSpotInv 26s ease-in-out infinite; }
+/* the light travels, its dots stay locked to the grid (window moves, contents counter-move) */
+@keyframes hpSpot {
+  0%, 100% { transform: translate3d(calc(var(--hw) * -.05 - var(--r)), calc(var(--hh) * .12 - var(--r)), 0); }
+  33%      { transform: translate3d(calc(var(--hw) * .52 - var(--r)), calc(var(--hh) * .02 - var(--r)), 0); }
+  58%      { transform: translate3d(calc(var(--hw) * 1.02 - var(--r)), calc(var(--hh) * .55 - var(--r)), 0); }
+  80%      { transform: translate3d(calc(var(--hw) * .5 - var(--r)), calc(var(--hh) * .98 - var(--r)), 0); }
+}
+@keyframes hpSpotInv {
+  0%, 100% { transform: translate3d(calc(var(--hw) * .05 + var(--r)), calc(var(--hh) * -.12 + var(--r)), 0); }
+  33%      { transform: translate3d(calc(var(--hw) * -.52 + var(--r)), calc(var(--hh) * -.02 + var(--r)), 0); }
+  58%      { transform: translate3d(calc(var(--hw) * -1.02 + var(--r)), calc(var(--hh) * -.55 + var(--r)), 0); }
+  80%      { transform: translate3d(calc(var(--hw) * -.5 + var(--r)), calc(var(--hh) * -.98 + var(--r)), 0); }
+}
 
-/* B: route lines with travelling lights (offset-path, no repaints) */
-.hp-b { --m: radial-gradient(85% 100% at 66% 50%, #000 40%, rgba(0,0,0,.5) 70%, transparent 98%); -webkit-mask-image: var(--m); mask-image: var(--m); }
-.hp-b__stage { position: absolute; left: 50%; top: 50%; width: 1440px; height: 800px; margin: -400px 0 0 -720px; transform: scale(var(--k, 1)); }
-.hp-b__stage svg { position: absolute; inset: 0; }
-.hp-b__roads path { stroke: rgba(255,255,255,.06); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
-.hp-car { left: 0; top: 0; width: 84px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgba(255,236,214,0), rgba(255,236,214,.35) 55%, #fff6ea); box-shadow: 0 0 8px 1px rgba(255,226,190,.28); offset-rotate: auto; offset-distance: 0%; opacity: 0; will-change: offset-distance, opacity; animation: hpRun 14s linear infinite; }
-.hp-car.t { background: linear-gradient(90deg, rgba(240,58,82,0), rgba(240,58,82,.4) 55%, #ff5a70); box-shadow: 0 0 9px 1px rgba(224,33,63,.35); }
-.hp-b .g1 { animation-duration: 13s; animation-delay: -2s; }
-.hp-b .g2 { animation-duration: 17s; animation-delay: -9s; }
-.hp-b .g3 { animation-duration: 15s; animation-delay: -5s; }
-.hp-b .g4 { animation-duration: 19s; animation-delay: -12s; }
-.hp-b .g5 { animation-duration: 21s; animation-delay: -4s; }
-.hp-b .g6 { animation-duration: 16s; animation-delay: -10s; }
-.hp-b .g7 { animation-duration: 18s; animation-delay: -7s; }
-@keyframes hpRun { 0% { offset-distance: 0%; opacity: 0; } 6% { opacity: .9; } 88% { opacity: .9; } 100% { offset-distance: 100%; opacity: 0; } }
+/* ---------- B: fine chevron stripes scrolling forward, two depths ---------- */
+.hp-b { --m: radial-gradient(70% 95% at 68% 50%, #000 0%, rgba(0,0,0,.7) 50%, transparent 100%); -webkit-mask-image: var(--m); mask-image: var(--m); }
+.hp-b__far, .hp-b__near { left: -96px; top: 0; width: calc(var(--hw, 1440px) + 192px); height: 100%; will-change: transform; }
+.hp-b__far { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='32'%3E%3Cpath d='M4 0 L16 16 L4 32' fill='none' stroke='%23ffffff' stroke-opacity='.11' stroke-width='1'/%3E%3C/svg%3E") 0 0 / 24px 32px; animation: hpSlideS 6s linear infinite; }
+.hp-b__near { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='64'%3E%3Cpath d='M20 0 L44 32 L20 64' fill='none' stroke='%23e0213f' stroke-opacity='.5' stroke-width='1.4'/%3E%3C/svg%3E") 0 0 / 96px 64px; -webkit-mask-image: linear-gradient(180deg, transparent 8%, #000 38%, #000 62%, transparent 92%); mask-image: linear-gradient(180deg, transparent 8%, #000 38%, #000 62%, transparent 92%); animation: hpSlideL 9s linear infinite, hpBreathe 11s ease-in-out infinite alternate; }
+@keyframes hpSlideS { from { transform: translate3d(0,0,0); } to { transform: translate3d(48px,0,0); } }
+@keyframes hpSlideL { from { transform: translate3d(0,0,0); } to { transform: translate3d(96px,0,0); } }
+@keyframes hpBreathe { from { opacity: .45; } to { opacity: 1; } }
 
-/* C: London night skyline, ken burns + parallax + dust */
-.hp-c { will-change: transform; }
-.hp-c__img { inset: -6% -4%; background: #0a0a0c center 62% / cover no-repeat; transform: scale(1.06); animation: hpKB 38s ease-in-out infinite alternate; opacity: .9; }
-.x-hero[data-hp="c"] .hp-c__img { background-image: url(london-night.jpg); }
-.hp-c__shade { inset: 0; background: linear-gradient(90deg, rgba(5,5,6,.9) 0%, rgba(5,5,6,.74) 38%, rgba(5,5,6,.3) 64%, rgba(5,5,6,.45) 100%), linear-gradient(180deg, rgba(5,5,6,.6), rgba(5,5,6,0) 35%, rgba(5,5,6,.1) 70%, rgba(5,5,6,.9) 100%); will-change: auto; }
-@keyframes hpKB { 0% { transform: scale(1.06) translate3d(0,0,0); } 100% { transform: scale(1.14) translate3d(-2.2%, -1.2%, 0); } }
-.hp-c__dust i { bottom: -12px; width: var(--s, 3px); height: var(--s, 3px); border-radius: 50%; background: radial-gradient(closest-side, rgba(255,214,190,.95), rgba(224,33,63,.35) 60%, transparent); opacity: 0; animation: hpRise var(--d, 18s) linear infinite; animation-delay: var(--dl, 0s); }
-@keyframes hpRise { 0% { transform: translate3d(0,0,0); opacity: 0; } 12% { opacity: var(--o, .6); } 80% { opacity: var(--o, .6); } 100% { transform: translate3d(var(--x, 20px), calc(var(--rise, 700px) * -1), 0); opacity: 0; } }
+/* ---------- C / D: living mesh gradient ---------- */
+.hp-mesh { position: absolute; inset: 0; }
+.hp-mesh i { border-radius: 50%; will-change: transform; }
+.hp-m1 { width: 95%; height: 120%; left: 38%; top: -30%; background: radial-gradient(closest-side, rgba(200,16,46,.55), rgba(150,10,32,.28) 45%, transparent); animation: hpM1 22s ease-in-out infinite alternate; }
+.hp-m2 { width: 80%; height: 95%; left: -22%; top: 35%; background: radial-gradient(closest-side, rgba(120,8,26,.5), rgba(80,6,18,.22) 50%, transparent); animation: hpM2 27s ease-in-out infinite alternate; }
+.hp-m3 { width: 70%; height: 80%; left: 15%; top: -35%; background: radial-gradient(closest-side, rgba(52,52,58,.55), rgba(34,34,38,.25) 50%, transparent); animation: hpM3 19s ease-in-out infinite alternate; }
+.hp-m4 { width: 55%; height: 70%; left: 62%; top: 45%; background: radial-gradient(closest-side, rgba(255,70,80,.22), transparent 70%); animation: hpM4 17s ease-in-out infinite alternate; }
+@keyframes hpM1 { 0% { transform: translate3d(0,0,0) rotate(0deg) scale(1); } 100% { transform: translate3d(-34%,22%,0) rotate(35deg) scale(1.15); } }
+@keyframes hpM2 { 0% { transform: translate3d(0,0,0) rotate(0deg) scale(1); } 100% { transform: translate3d(48%,-30%,0) rotate(-30deg) scale(1.2); } }
+@keyframes hpM3 { 0% { transform: translate3d(0,0,0) scale(1); } 100% { transform: translate3d(42%,45%,0) scale(1.25); } }
+@keyframes hpM4 { 0% { transform: translate3d(0,0,0) scale(.9); opacity: .5; } 100% { transform: translate3d(-55%,-40%,0) scale(1.2); opacity: 1; } }
+/* keeps the headline side calm */
+.hp-scrim { inset: 0; background: linear-gradient(90deg, rgba(6,6,7,.62) 0%, rgba(6,6,7,.42) 32%, rgba(6,6,7,0) 58%), linear-gradient(180deg, rgba(6,6,7,.25), transparent 30%, transparent 75%, rgba(6,6,7,.55)); }
+
+/* D: the moving gradient shows through a drifting dot screen */
+.hp-mesh--soft { opacity: .42; }
+.hp-d__dots { position: absolute; left: -48px; top: -48px; width: calc(var(--hw, 1440px) + 96px); height: calc(var(--hh, 900px) + 96px); -webkit-mask-image: radial-gradient(#000 1.35px, transparent 1.9px); mask-image: radial-gradient(#000 1.35px, transparent 1.9px); -webkit-mask-size: 24px 24px; mask-size: 24px 24px; will-change: transform; animation: hpDrift 9s linear infinite; }
+.hp-d__fill { position: absolute; left: 48px; top: 48px; width: var(--hw, 1440px); height: var(--hh, 900px); background: rgba(255,255,255,.07); }
+.hp-d__fill .hp-mesh i { opacity: 1; }
+.hp-d__fill .hp-m1 { background: radial-gradient(closest-side, rgba(255,40,72,.95), rgba(200,16,46,.5) 45%, transparent); }
+.hp-d__fill .hp-m2 { background: radial-gradient(closest-side, rgba(220,20,50,.75), rgba(150,10,32,.3) 50%, transparent); }
+.hp-d__fill .hp-m3 { background: radial-gradient(closest-side, rgba(255,255,255,.18), transparent 70%); }
+
 @media (max-width: 920px) {
-  .hp-c__shade { background: linear-gradient(180deg, rgba(5,5,6,.82), rgba(5,5,6,.72) 40%, rgba(5,5,6,.5) 62%, rgba(5,5,6,.9) 100%); }
-  .hp-c__img { background-position: 18% 50%; inset: -2% -60% -2% -10%; opacity: .85; }
-  .hp-b__stage { top: 39%; }
-  .hp-b { --m: radial-gradient(120% 60% at 50% 40%, #000 25%, rgba(0,0,0,.45) 60%, transparent 92%); }
-  .hp-car { height: 2.5px; }
-  .hp-orb { width: 80vmax; height: 80vmax; }
+  .hp-a__spot { --r: 170px; opacity: .8; }
+  .hp-dots { -webkit-mask-image: radial-gradient(90% 70% at 50% 40%, #000 35%, transparent); mask-image: radial-gradient(90% 70% at 50% 40%, #000 35%, transparent); }
+  .hp-b { --m: linear-gradient(180deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,.1) 25%, rgba(0,0,0,.35) 48%, #000 64%, rgba(0,0,0,.45) 88%, transparent 100%); }
+  .hp-b__near { -webkit-mask-image: none; mask-image: none; }
+  .hp-m1 { width: 160%; height: 55%; left: 0; top: 30%; }
+  .hp-m2 { width: 150%; height: 50%; left: -60%; top: 55%; }
+  .hp-m3 { width: 140%; height: 40%; left: -10%; top: -10%; }
+  .hp-m4 { width: 120%; height: 35%; left: 20%; top: 70%; }
+  .hp-scrim { background: linear-gradient(180deg, rgba(6,6,7,.55) 0%, rgba(6,6,7,.45) 35%, rgba(6,6,7,.1) 60%, rgba(6,6,7,.45) 100%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hp-fx *, .hp-fx *::before { animation: none !important; }
-  .hp-c__dust { display: none; }
-  .hp-car { display: none; }
+  .hp-fx, .hp-fx * { animation: none !important; }
+  .hp-a__spot { transform: translate3d(calc(var(--hw) * .62 - var(--r)), calc(var(--hh) * .18 - var(--r)), 0); }
+  .hp-a__inv { transform: translate3d(calc(var(--hw) * -.62 + var(--r)), calc(var(--hh) * -.18 + var(--r)), 0); }
 }
 
 /* preview switcher */
@@ -803,6 +824,11 @@ input,textarea,select,[contenteditable]:not([contenteditable="false"]),[contente
 .hp-sw button { appearance: none; border: 0; background: none; color: #c9c9cf; font: inherit; padding: 8px 12px; border-radius: 999px; cursor: pointer; }
 .hp-sw button:hover { color: #fff; }
 .hp-sw button[aria-pressed="true"] { background: #c8102e; color: #fff; }
+@media (max-width: 920px) {
+  .hp-sw { left: auto; right: 10px; bottom: auto; top: var(--hp-top, 84px); padding: 3px; font-size: 11px; opacity: .92; }
+  .hp-sw__l { display: none; }
+  .hp-sw button { padding: 6px 9px; }
+}
 </style>
 </head>
   <body>
@@ -843,13 +869,21 @@ input,textarea,select,[contenteditable]:not([contenteditable="false"]),[contente
       <section class="x-hero" data-hp="a">
         <div class="hp-fx" aria-hidden="true">
           <div class="hp-a">
-            <i class="hp-aur"></i>
-            <i class="hp-orb hp-orb--1"></i><i class="hp-orb hp-orb--2"></i><i class="hp-orb hp-orb--3"></i><i class="hp-orb hp-orb--4"></i>
+            <div class="hp-dots"><i class="hp-drift"></i></div>
+            <div class="hp-a__spot"><div class="hp-a__inv"><i class="hp-drift hp-drift--lit"></i></div></div>
           </div>
           <div class="hp-b">
-            <div class="hp-b__stage"><svg width="1440" height="800" viewBox="0 0 1440 800" focusable="false"><g class="hp-b__roads" fill="none"><path d="M-40 700 C 200 690, 360 640, 560 680 S 900 760, 1100 650 S 1330 470, 1500 500"/><path d="M-60 150 C 160 170, 330 120, 520 170 S 760 300, 900 260 S 1200 160, 1500 210"/><path d="M770 -40 C 740 160, 820 300, 760 430 S 700 640, 760 860"/><path d="M980 -40 C 940 140, 1040 260, 1000 420 S 860 680, 900 860"/><path d="M-40 40 C 260 70, 520 0, 760 60 S 1180 120, 1500 40"/><path d="M1500 720 C 1240 700, 1100 760, 860 700 S 420 740, -40 770"/><path d="M1180 -40 C 1240 120, 1180 300, 1300 400 S 1420 600, 1480 860"/></g></svg><i class="hp-car g1 t" style="offset-path:path('M-40 700 C 200 690, 360 640, 560 680 S 900 760, 1100 650 S 1330 470, 1500 500')"></i><i class="hp-car g2" style="offset-path:path('M-60 150 C 160 170, 330 120, 520 170 S 760 300, 900 260 S 1200 160, 1500 210')"></i><i class="hp-car g3 t" style="offset-path:path('M770 -40 C 740 160, 820 300, 760 430 S 700 640, 760 860')"></i><i class="hp-car g4" style="offset-path:path('M980 -40 C 940 140, 1040 260, 1000 420 S 860 680, 900 860')"></i><i class="hp-car g5 t" style="offset-path:path('M-40 40 C 260 70, 520 0, 760 60 S 1180 120, 1500 40')"></i><i class="hp-car g6" style="offset-path:path('M1500 720 C 1240 700, 1100 760, 860 700 S 420 740, -40 770')"></i><i class="hp-car g7 t" style="offset-path:path('M1180 -40 C 1240 120, 1180 300, 1300 400 S 1420 600, 1480 860')"></i></div>
+            <i class="hp-b__far"></i><i class="hp-b__near"></i>
           </div>
-          <div class="hp-c"><i class="hp-c__img"></i><i class="hp-c__shade"></i><div class="hp-c__dust"></div></div>
+          <div class="hp-c">
+            <div class="hp-mesh"><i class="hp-m1"></i><i class="hp-m2"></i><i class="hp-m3"></i><i class="hp-m4"></i></div>
+            <i class="hp-scrim"></i>
+          </div>
+          <div class="hp-d">
+            <div class="hp-mesh hp-mesh--soft"><i class="hp-m1"></i><i class="hp-m2"></i><i class="hp-m3"></i><i class="hp-m4"></i></div>
+            <div class="hp-d__dots"><div class="hp-d__fill"><div class="hp-mesh"><i class="hp-m1"></i><i class="hp-m2"></i><i class="hp-m3"></i><i class="hp-m4"></i></div></div></div>
+            <i class="hp-scrim"></i>
+          </div>
         </div>
 
         <div class="x-wrap x-hero__grid">
@@ -1719,34 +1753,16 @@ var down=false,moved=false,sx=0,sl=0;rail.addEventListener("pointerdown",functio
 <script>/* hero-preview */
 (function(){
   var hero = document.querySelector(".x-hero"); if (!hero) return;
-  var V = ["current","a","b","c"], LBL = {current:"Current",a:"A",b:"B",c:"C"};
-  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var V = ["current","a","b","c","d"], LBL = {current:"Current",a:"A",b:"B",c:"C",d:"D"};
   var q = (new URLSearchParams(location.search).get("v") || "a").toLowerCase();
   if (V.indexOf(q) < 0) q = "a";
 
-  // dust particles for C
-  var dust = hero.querySelector(".hp-c__dust"), made = false;
-  function makeDust(){ if (made || reduce) return; made = true;
-    var n = innerWidth < 700 ? 10 : 18, h = "";
-    for (var i = 0; i < n; i++) {
-      var s = (1.5 + Math.random() * 2.5).toFixed(1), d = (16 + Math.random() * 14).toFixed(1);
-      h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;--s:' + s + 'px;--d:' + d + 's;--dl:-' + (Math.random() * d).toFixed(1) + 's;--x:' + Math.round(Math.random() * 80 - 40) + 'px;--o:' + (.25 + Math.random() * .45).toFixed(2) + '"></i>';
-    }
-    dust.innerHTML = h; }
-  var stage = hero.querySelector(".hp-b__stage");
-  function size(){ var w = hero.offsetWidth, h = hero.offsetHeight;
-    hero.style.setProperty("--rise", Math.round(h * 0.9) + "px");
-    if (stage) stage.style.setProperty("--k", Math.max(w / 1440, (w < 921 ? h * 0.62 : h) / 800).toFixed(4)); }
+  function size(){ hero.style.setProperty("--hw", hero.offsetWidth + "px"); hero.style.setProperty("--hh", hero.offsetHeight + "px"); }
   size(); addEventListener("resize", size, {passive: true});
-
-  // parallax for C (transform only, rAF-throttled, only while hero visible)
-  var layer = hero.querySelector(".hp-c"), inView = true, tick = false;
-  function par(){ tick = false; if (hero.dataset.hp !== "c" || reduce || !inView) return;
-    var y = Math.min(Math.max(-hero.getBoundingClientRect().top, 0), hero.offsetHeight);
-    layer.style.transform = "translate3d(0," + (y * 0.22).toFixed(1) + "px,0)"; }
-  addEventListener("scroll", function(){ if (!tick) { tick = true; requestAnimationFrame(par); } }, {passive: true});
+  if ("ResizeObserver" in window) new ResizeObserver(size).observe(hero);
 
   // pause when tab hidden or hero off-screen
+  var inView = true;
   function pause(){ hero.classList.toggle("hp-paused", document.hidden || !inView); }
   document.addEventListener("visibilitychange", pause);
   if ("IntersectionObserver" in window) new IntersectionObserver(function(e){ inView = e[0].isIntersecting; pause(); }).observe(hero);
@@ -1755,10 +1771,14 @@ var down=false,moved=false,sx=0,sl=0;rail.addEventListener("pointerdown",functio
   var sw = document.createElement("div"); sw.className = "hp-sw"; sw.setAttribute("role", "group"); sw.setAttribute("aria-label", "Hero preview variant");
   sw.innerHTML = '<span class="hp-sw__l">Hero</span>' + V.map(function(v){ return '<button type="button" data-v="' + v + '">' + LBL[v] + '</button>'; }).join("");
   document.body.appendChild(sw);
+  // on mobile the pill sits top-right, just under the sticky header
+  var hdr = document.querySelector(".x-header, header"), tk = false;
+  function place(){ tk = false; if (hdr) sw.style.setProperty("--hp-top", Math.max(0, Math.round(hdr.getBoundingClientRect().bottom)) + 8 + "px"); }
+  place(); addEventListener("scroll", function(){ if (!tk) { tk = true; requestAnimationFrame(place); } }, {passive: true}); addEventListener("resize", place, {passive: true});
+  document.addEventListener("click", function(){ setTimeout(place, 350); }, true);
+
   function set(v, push){ hero.dataset.hp = v;
     [].forEach.call(sw.querySelectorAll("button"), function(b){ b.setAttribute("aria-pressed", b.dataset.v === v); });
-    if (v === "c") makeDust(); else layer.style.transform = "";
-    par();
     if (push) { var u = new URL(location.href); u.searchParams.set("v", v); history.replaceState(null, "", u); } }
   sw.addEventListener("click", function(e){ var b = e.target.closest("button"); if (b) set(b.dataset.v, true); });
   set(q, false);
